@@ -18,7 +18,8 @@ Differences from the real display, because of what iRacing gives as telemetry:
 from dashkit import CORNERS, GREY, LABEL, PRESSURE_SAMPLES, TEL, WHITE, Dash, pressure
 
 d = Dash("gt3-iracing", "audi-r8-lms-gt3-iracing", "iRacing - Audi R8 LMS GT3",
-         "Replica of the Audi R8 LMS EVO II GT3's display in iRacing, made from iRacing's manual. Shapes and text only.")
+         "Replica of the Audi R8 LMS EVO II GT3's display in iRacing, made from iRacing's manual. Shapes and text only.",
+         instruments=20)
 
 # ---- row 1: pressures, gear, TC, ABS, tyre temperatures
 for (n, corner), (x, y) in zip(CORNERS, ((14, 4), (172, 4), (14, 94), (172, 94))):

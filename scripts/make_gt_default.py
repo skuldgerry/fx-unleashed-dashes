@@ -12,6 +12,7 @@ Running this again is the only way to change the dash: don't edit the JSON by ha
 """
 import json
 from pathlib import Path
+from dashkit import set_refresh_rates
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dashes" / "default" / "gt-default.json"
@@ -144,5 +145,6 @@ dash = {
                    "drawn from scratch with shapes and text only.",
     "Elements": els,
 }
+set_refresh_rates(dash, instruments=20)
 OUT.write_text(json.dumps(dash, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"{OUT.relative_to(ROOT)}: {len(els)} elements")

@@ -18,7 +18,7 @@ Differences from the real display:
     tyre's ideal, which the telemetry doesn't give);
   - the light and wiper icons are approximate drawings; the light one lights blue and blinks with the headlight flash
     (dcHeadlightFlash), the wiper one stays dark;
-  - the pit limiter warning is a green band with the speed, instead of the whole screen with approach bars;
+  - the pit limiter warning occupies the empty area below the times and shows the speed;
   - the wheel-lock warnings (a red or orange background per quarter) weren't made;
   - the setting-change popups and the start-up sequence don't come from the manual (which doesn't describe them):
     they are the same in every from-scratch dash, by request.
@@ -48,7 +48,7 @@ TEXT_GREY = "#B8BCC4"
 
 d = Dash("gt3-iracing", "corvette-z06-gt3r-iracing", "iRacing - Corvette Z06 GT3.R",
          "Replica of the Chevrolet Corvette Z06 GT3.R's Race page in iRacing, made from iRacing's manual. "
-         "Panels and labels drawn from scratch, values as screen text.")
+         "Panels and labels drawn from scratch, values as screen text.", instruments=20)
 
 
 def simhub_units():
@@ -177,17 +177,17 @@ ICON = "#4A4E56"
 def headlight(p, ox, oy, color):
     """The headlight icon (four strokes and the lens), its top-left corner at (ox, oy)."""
     for k in range(4):
-        p.line([((ox + 4) * S, (oy + 12 + k * 9) * S), ((ox + 26) * S, (oy + 12 + k * 9) * S)], fill=color, width=2 * S)
-    p.pieslice([((ox + 22) * S, (oy + 4) * S), ((ox + 68) * S, (oy + 48) * S)], -90, 90, outline=color, width=2 * S)
-    p.line([((ox + 45) * S, (oy + 4) * S), ((ox + 45) * S, (oy + 48) * S)], fill=color, width=2 * S)
+        p.line([(ox + 4, oy + 12 + k * 9), (ox + 26, oy + 12 + k * 9)], fill=color, width=2)
+    p.pieslice([(ox + 22, oy + 4), (ox + 68, oy + 48)], -90, 90, outline=color, width=2)
+    p.line([(ox + 45, oy + 4), (ox + 45, oy + 48)], fill=color, width=2)
 
 
-headlight(pen, 668, 200, ICON)
-# aceso (azul) e a piscar quando se fazem sinais de luzes
-lit = Image.new("RGB", (72 * S, 52 * S), BACK)
+# Both states use just two colours at native resolution. Repeated flashes must also fit the
+# standard link when the wheel has to reconstruct every shape from rectangles.
+lit = Image.new("RGB", (72, 52), BACK)
 headlight(ImageDraw.Draw(lit), 0, 0, "#3C9CFF")
 buf = io.BytesIO()
-lit.resize((72, 52), Image.LANCZOS).save(buf, "PNG", optimize=True)
+lit.save(buf, "PNG", optimize=True)
 d.images["headlight-on@72x52"] = base64.b64encode(buf.getvalue()).decode("ascii")
 # iRacing only sets dcHeadlightFlash for about 70 ms per press (measured): it blinks for 2.5 s after each change of it
 FLASHER = ("ncalc:changed(2500, isnull([DataCorePlugin.GameRawData.Telemetry.dcHeadlightFlash], 0)) "
@@ -206,17 +206,23 @@ for text, value, x, color in (("A/C", "Auto", 486, "#3090E0"), ("Fans", "On", 57
     write(x, 408, text, 20, color=color)
     write(x, 434, value, 20, color=color)
 
-d.add(Type="image", Name="Headlight flash", X=668, Y=200, W=72, H=52, Image="headlight-on@72x52", MaxColors=8,
+d.add(Type="image", Name="Headlight flash", X=668, Y=200, W=72, H=52, Image="headlight-on@72x52", MaxColors=2,
       Visible=FLASHER, PreviewVisible=False)
 
-# ---- pit limiter: a green band with the speed, over the corner of fixed functions (only picture under it)
-d.banner("Pit limiter", "PIT LIMITER", 232, 328, 546, 124, "#20A030", WHITE, "pitLimiter", speed=True)
+# Keep the limiter clear of the picture's fixed functions. Only a flat patch needs restoring on exit.
+pit = dict(Visible="pitLimiter", PreviewVisible=False)
+d.add(Type="rect", Name="Pit limiter background", X=232, Y=328, W=209, H=124, Color="#20A030", **pit)
+d.label("Pit limiter", "PIT LIMITER", 232, 334, 209, **pit)
+d.value("Pit limiter speed", "speed", "0", ["388"], "60", 232, 370, 209, h=80, font=90, Background="#20A030", **pit)
 
 # ---- setting-change popups (over the four times) and the start-up sequence
 d.popups(232, 200, 413, 120, ["TC", "ABS", "BB"])
 d.startup("CORVETTE", "Z06 GT3.R", logo="corvette")
 
 buf = io.BytesIO()
-art.resize((790, 460), Image.LANCZOS).save(buf, "PNG", optimize=True)
+# Area averaging keeps the lettering smooth without extra rings around every panel edge.
+output = art.resize((790, 460), Image.BOX)
+headlight(ImageDraw.Draw(output), 668, 200, ICON)
+output.save(buf, "PNG", optimize=True)
 d.images["panels@790x460"] = base64.b64encode(buf.getvalue()).decode("ascii")
 d.save()

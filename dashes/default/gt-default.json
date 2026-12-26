@@ -76,7 +76,8 @@
         "188"
       ],
       "PreviewText": "26.6",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -109,7 +110,8 @@
           "Value": 105,
           "Color": "#FF2020"
         }
-      ]
+      ],
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -129,7 +131,8 @@
         "188"
       ],
       "PreviewText": "26.6",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -162,7 +165,8 @@
           "Value": 105,
           "Color": "#FF2020"
         }
-      ]
+      ],
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -182,7 +186,8 @@
         "188"
       ],
       "PreviewText": "26.6",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -215,7 +220,8 @@
           "Value": 105,
           "Color": "#FF2020"
         }
-      ]
+      ],
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -235,7 +241,8 @@
         "188"
       ],
       "PreviewText": "26.6",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -268,7 +275,8 @@
           "Value": 105,
           "Color": "#FF2020"
         }
-      ]
+      ],
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -299,7 +307,8 @@
       "PreviewText": "-0.07",
       "Empty": "-.--",
       "PositiveColor": "#FF2020",
-      "NegativeColor": "#20E040"
+      "NegativeColor": "#20E040",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -348,7 +357,8 @@
         "18888"
       ],
       "PreviewText": "6085",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 20
     },
     {
       "Type": "bar",
@@ -376,7 +386,8 @@
           "Value": 98,
           "Color": "#FF2020"
         }
-      ]
+      ],
+      "UpdateHz": 20
     },
     {
       "Type": "box",
@@ -407,7 +418,8 @@
       ],
       "PreviewText": "125",
       "Empty": "-",
-      "Background": "#FFFFFF"
+      "Background": "#FFFFFF",
+      "UpdateHz": 20
     },
     {
       "Type": "box",
@@ -724,7 +736,8 @@
         "8:88.888"
       ],
       "PreviewText": "1:44.535",
-      "Empty": "-:--.---"
+      "Empty": "-:--.---",
+      "UpdateHz": 10
     },
     {
       "Type": "label",
@@ -866,7 +879,8 @@
         "188.8"
       ],
       "PreviewText": "14.0",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "label",
@@ -896,7 +910,8 @@
         "88.8"
       ],
       "PreviewText": "5.4",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "rect",
@@ -1218,5 +1233,6 @@
       "Visible": "ncalc:changed(2000, [EngineMap])",
       "PreviewVisible": false
     }
-  ]
+  ],
+  "FrameRate": 60
 }

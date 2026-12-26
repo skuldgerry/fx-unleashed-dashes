@@ -467,7 +467,8 @@
       ],
       "PreviewText": "154",
       "Empty": "-",
-      "Background": "#28A838"
+      "Background": "#28A838",
+      "UpdateHz": 30
     },
     {
       "Type": "box",
@@ -527,7 +528,8 @@
       ],
       "PreviewText": "7207",
       "Empty": "-",
-      "Background": "#D6D6D6"
+      "Background": "#D6D6D6",
+      "UpdateHz": 30
     },
     {
       "Type": "box",
@@ -587,7 +589,8 @@
       ],
       "PreviewText": "1:05.410",
       "Empty": "-:--.---",
-      "Background": "#D6D6D6"
+      "Background": "#D6D6D6",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -649,7 +652,8 @@
       "Empty": "-.--",
       "Background": "#D6D6D6",
       "PositiveColor": "#C00000",
-      "NegativeColor": "#007020"
+      "NegativeColor": "#007020",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -709,7 +713,8 @@
       ],
       "PreviewText": "193",
       "Empty": "-",
-      "Background": "#D6D6D6"
+      "Background": "#D6D6D6",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -769,7 +774,8 @@
       ],
       "PreviewText": "193",
       "Empty": "-",
-      "Background": "#D6D6D6"
+      "Background": "#D6D6D6",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -829,7 +835,8 @@
       ],
       "PreviewText": "193",
       "Empty": "-",
-      "Background": "#D6D6D6"
+      "Background": "#D6D6D6",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -889,7 +896,8 @@
       ],
       "PreviewText": "0.0",
       "Empty": "-",
-      "Background": "#D6D6D6"
+      "Background": "#D6D6D6",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -949,7 +957,8 @@
       ],
       "PreviewText": "64.2",
       "Empty": "-",
-      "Background": "#D6D6D6"
+      "Background": "#D6D6D6",
+      "UpdateHz": 10
     },
     {
       "Type": "rect",
@@ -1310,5 +1319,6 @@
       "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
       "PreviewVisible": false
     }
-  ]
+  ],
+  "FrameRate": 60
 }

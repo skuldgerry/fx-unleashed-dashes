@@ -54,7 +54,8 @@
         "188"
       ],
       "PreviewText": "1.59",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -74,7 +75,8 @@
         "188"
       ],
       "PreviewText": "1.59",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -94,7 +96,8 @@
         "188"
       ],
       "PreviewText": "1.59",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "value",
@@ -114,7 +117,8 @@
         "188"
       ],
       "PreviewText": "1.59",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -210,7 +214,8 @@
         "188.88"
       ],
       "PreviewText": "73.23",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -250,7 +255,8 @@
         "188"
       ],
       "PreviewText": "78",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -290,7 +296,8 @@
         "188"
       ],
       "PreviewText": "78",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -330,7 +337,8 @@
         "188"
       ],
       "PreviewText": "78",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "label",
@@ -380,7 +388,8 @@
         "388"
       ],
       "PreviewText": "109",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 30
     },
     {
       "Type": "rect",
@@ -625,7 +634,8 @@
         "+88.88"
       ],
       "PreviewText": "-0.40",
-      "Empty": "-.--"
+      "Empty": "-.--",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -1169,5 +1179,6 @@
       "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
       "PreviewVisible": false
     }
-  ]
+  ],
+  "FrameRate": 60
 }

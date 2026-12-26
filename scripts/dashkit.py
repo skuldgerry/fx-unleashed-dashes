@@ -5,6 +5,7 @@ A dash is only the screen's own shapes and text. The fonts are the ones chosen o
 frame 2); a box with only a value, 58 px: below that the text's band touches the lines and flickers.
 """
 import json
+import os
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -27,12 +28,34 @@ _widths = {}
 
 
 def text_width(font, text):
-    """Width of a text in one of the screen's fonts, in px (asks the plugin: needs SimHub open)."""
+    """Measure with the selected fxdash build, or with the running plugin."""
     if text not in _widths:
-        url = "http://127.0.0.1:8899/api/fonts?sample=" + urllib.parse.quote(text)
-        with urllib.request.urlopen(url, timeout=20) as r:
-            _widths[text] = {f["id"]: f["sampleWidth"] for f in json.loads(r.read().decode("utf-8"))}
+        if os.environ.get("FXDASH_EXE"):
+            from fx import fxdash
+            code, fonts, _ = fxdash(["fonts", "--sample", text])
+            if code or not fonts:
+                raise RuntimeError(f"Cannot measure {text!r} with FXDASH_EXE")
+        else:
+            url = "http://127.0.0.1:8899/api/fonts?sample=" + urllib.parse.quote(text)
+            with urllib.request.urlopen(url, timeout=20) as r:
+                fonts = json.load(r)
+        _widths[text] = {f["id"]: f["sampleWidth"] for f in fonts}
     return _widths[text][font]
+
+
+def set_refresh_rates(dash, instruments=30):
+    """Run at 60 Hz. Group expensive readouts, leaving gear, overlays and control changes at full rate."""
+    dash["FrameRate"] = 60
+    for e in dash["Elements"]:
+        if e["Type"] not in ("value", "bar") or e.get("Visible"):
+            continue
+        bind = e.get("Bind", "")
+        if bind in ("rpm", "rpmPercent", "speed"):
+            e["UpdateHz"] = instruments
+        elif (bind in ("delta", "currentLapTime", "predictedLap", "fuel", "fuelThisLap",
+                       "fuelRemainingLaps", "oilTemp", "waterTemp", "ncalc:[OilPressure]")
+              or "TyrePressure" in bind or bind.startswith("ncalc:[TyreTemperature")):
+            e["UpdateHz"] = 10
 
 
 # settings changed on track: label, colour, bind, format, widest texts, what the popup watches.
@@ -49,8 +72,9 @@ CORNERS = (("FL", "FrontLeft"), ("FR", "FrontRight"), ("RL", "RearLeft"), ("RR",
 
 
 class Dash:
-    def __init__(self, folder, ident, name, description):
+    def __init__(self, folder, ident, name, description, instruments=30):
         self.out = ROOT / "dashes" / folder / f"{ident}.json"
+        self.instruments = instruments
         self.name, self.description = name, description
         self.els = []
         self.images = {}        # name -> PNG in base64, for image elements
@@ -169,8 +193,9 @@ class Dash:
             text("state", 320, LABEL_H, LABEL, line, color, variant=only)
             if picture:   # with a logo: the picture on top, the model and the state under it
                 name, w, h = picture
+                # The RAM drive keeps the full PNG. Bound the fallback made of USB rectangles.
                 self.add(Type="image", Name=f"{key} logo", X=(790 - w) // 2, Y=30 + (250 - h) // 2, W=w, H=h, Image=name,
-                         MaxColors=32, _variant="logo", **v)
+                         MaxColors=6, Block=4, _variant="logo", **v)
                 text("model (logo)", 300, NUM_H, NUM, model, variant="logo")
                 text("state (logo)", 376, LABEL_H, LABEL, line, color, variant="logo")
 
@@ -200,6 +225,7 @@ class Dash:
         els = [{k: v for k, v in e.items() if k != "_variant"} for e in self.els if e.get("_variant") != other]
         d = {"FormatVersion": 2, "Id": self.out.stem, "Name": self.name, "Author": "skuldgerry",
              "Description": self.description, "Elements": els}
+        set_refresh_rates(d, self.instruments)
         images = dict(self.images, **(self.local_images if variant == "logo" else {}))
         if images:
             d["Images"] = images

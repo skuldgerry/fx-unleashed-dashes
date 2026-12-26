@@ -33,7 +33,8 @@
         "188"
       ],
       "PreviewText": "23.9",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -63,7 +64,8 @@
         "188"
       ],
       "PreviewText": "23.9",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -93,7 +95,8 @@
         "188"
       ],
       "PreviewText": "23.9",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -123,7 +126,8 @@
         "188"
       ],
       "PreviewText": "23.9",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -357,7 +361,8 @@
         "188"
       ],
       "PreviewText": "112",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -385,7 +390,8 @@
         "188"
       ],
       "PreviewText": "112",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -413,7 +419,8 @@
         "188"
       ],
       "PreviewText": "112",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -441,7 +448,8 @@
         "188"
       ],
       "PreviewText": "112",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -469,7 +477,8 @@
         "18888"
       ],
       "PreviewText": "1945",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 20
     },
     {
       "Type": "box",
@@ -549,7 +558,8 @@
         "388"
       ],
       "PreviewText": "14",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 20
     },
     {
       "Type": "box",
@@ -589,7 +599,8 @@
         "8:88.888"
       ],
       "PreviewText": "1:00.000",
-      "Empty": "-:--.---"
+      "Empty": "-:--.---",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -671,7 +682,8 @@
       "PreviewText": "-0.40",
       "Empty": "-.--",
       "PositiveColor": "#FF3030",
-      "NegativeColor": "#30FF40"
+      "NegativeColor": "#30FF40",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -711,7 +723,8 @@
         "188"
       ],
       "PreviewText": "170",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -751,7 +764,8 @@
         "188"
       ],
       "PreviewText": "170",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -791,7 +805,8 @@
         "188"
       ],
       "PreviewText": "170",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -831,7 +846,8 @@
         "18.8"
       ],
       "PreviewText": "0.0",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "box",
@@ -871,7 +887,8 @@
         "188.8"
       ],
       "PreviewText": "13.7",
-      "Empty": "-"
+      "Empty": "-",
+      "UpdateHz": 10
     },
     {
       "Type": "rect",
@@ -1253,5 +1270,6 @@
       "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
       "PreviewVisible": false
     }
-  ]
+  ],
+  "FrameRate": 60
 }
