@@ -221,8 +221,8 @@
       "W": 80,
       "H": 17,
       "Image": "caption-RACE1-24-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -233,8 +233,8 @@
       "W": 75,
       "H": 18,
       "Image": "caption-QUALI-24-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:1"
     },
     {
@@ -501,27 +501,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Fuel frame",
       "X": 3,
       "Y": 264,
       "W": 271,
       "H": 113,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
       "Visible": "page:0"
     },
     {
-      "Type": "image",
-      "Name": "Previous fuel label",
-      "X": 21,
-      "Y": 283,
-      "W": 115,
-      "H": 17,
-      "Image": "caption-FUEL-OLD-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Type": "rect",
+      "Name": "Fuel panel",
+      "X": 4,
+      "Y": 265,
+      "W": 269,
+      "H": 111,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -546,18 +542,6 @@
       "Background": "#101113"
     },
     {
-      "Type": "image",
-      "Name": "Fuel level label",
-      "X": 23,
-      "Y": 336,
-      "W": 112,
-      "H": 17,
-      "Image": "caption-FUEL-STN-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "page:0"
-    },
-    {
       "Type": "value",
       "Name": "Fuel level",
       "X": 156,
@@ -579,27 +563,35 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "image",
+      "Name": "Fuel label",
+      "X": 21,
+      "Y": 283,
+      "W": 115,
+      "H": 70,
+      "Image": "caption-Fuel",
+      "Block": 2,
+      "MaxColors": 2,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
       "Name": "Engine frame",
       "X": 515,
       "Y": 82,
       "W": 272,
       "H": 201,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
       "Visible": "page:0"
     },
     {
-      "Type": "image",
-      "Name": "TMOT label",
-      "X": 559,
-      "Y": 102,
-      "W": 65,
-      "H": 17,
-      "Image": "caption-TMOT-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Type": "rect",
+      "Name": "Engine panel",
+      "X": 516,
+      "Y": 83,
+      "W": 270,
+      "H": 199,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -624,18 +616,6 @@
       "Background": "#101113"
     },
     {
-      "Type": "image",
-      "Name": "TINT label",
-      "X": 566,
-      "Y": 149,
-      "W": 51,
-      "H": 17,
-      "Image": "caption-TINT-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "page:0"
-    },
-    {
       "Type": "value",
       "Name": "TINT",
       "X": 669,
@@ -655,18 +635,6 @@
       "Visible": "page:0",
       "UpdateHz": 10,
       "Background": "#101113"
-    },
-    {
-      "Type": "image",
-      "Name": "TOIL label",
-      "X": 565,
-      "Y": 196,
-      "W": 52,
-      "H": 17,
-      "Image": "caption-TOIL-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "page:0"
     },
     {
       "Type": "value",
@@ -690,18 +658,6 @@
       "Background": "#101113"
     },
     {
-      "Type": "image",
-      "Name": "POIL label",
-      "X": 565,
-      "Y": 243,
-      "W": 53,
-      "H": 17,
-      "Image": "caption-POIL-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "page:0"
-    },
-    {
       "Type": "value",
       "Name": "POIL",
       "X": 669,
@@ -723,27 +679,35 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "image",
+      "Name": "Engine label",
+      "X": 559,
+      "Y": 102,
+      "W": 65,
+      "H": 158,
+      "Image": "caption-Engine",
+      "Block": 2,
+      "MaxColors": 2,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
       "Name": "Qualifying frame",
       "X": 515,
       "Y": 82,
       "W": 272,
       "H": 179,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
       "Visible": "page:1"
     },
     {
-      "Type": "image",
-      "Name": "Qualifying BAL label",
-      "X": 567,
-      "Y": 98,
-      "W": 48,
-      "H": 17,
-      "Image": "caption-BAL-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Type": "rect",
+      "Name": "Qualifying panel",
+      "X": 516,
+      "Y": 83,
+      "W": 270,
+      "H": 177,
+      "Color": "#101113",
       "Visible": "page:1"
     },
     {
@@ -768,18 +732,6 @@
       "Background": "#101113"
     },
     {
-      "Type": "image",
-      "Name": "Qualifying LAP label",
-      "X": 568,
-      "Y": 141,
-      "W": 46,
-      "H": 17,
-      "Image": "caption-LAP-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "page:1"
-    },
-    {
       "Type": "value",
       "Name": "Qualifying LAP",
       "X": 669,
@@ -799,18 +751,6 @@
       "Visible": "page:1",
       "UpdateHz": 10,
       "Background": "#101113"
-    },
-    {
-      "Type": "image",
-      "Name": "Qualifying TYRE label",
-      "X": 561,
-      "Y": 184,
-      "W": 61,
-      "H": 17,
-      "Image": "caption-TYRE-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "page:1"
     },
     {
       "Type": "value",
@@ -834,18 +774,6 @@
       "Background": "#101113"
     },
     {
-      "Type": "image",
-      "Name": "Qualifying FUEL label",
-      "X": 561,
-      "Y": 227,
-      "W": 60,
-      "H": 17,
-      "Image": "caption-FUEL-23-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "page:1"
-    },
-    {
       "Type": "value",
       "Name": "Qualifying FUEL",
       "X": 669,
@@ -865,6 +793,18 @@
       "Visible": "page:1",
       "UpdateHz": 10,
       "Background": "#101113"
+    },
+    {
+      "Type": "image",
+      "Name": "Qualifying label",
+      "X": 561,
+      "Y": 98,
+      "W": 61,
+      "H": 146,
+      "Image": "caption-Qualifying",
+      "Block": 2,
+      "MaxColors": 2,
+      "Visible": "page:1"
     },
     {
       "Type": "box",
@@ -993,15 +933,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Brake balance frame",
       "X": 3,
       "Y": 383,
       "W": 90,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
+      "Name": "Brake balance panel",
+      "X": 4,
+      "Y": 384,
+      "W": 88,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -1012,8 +960,8 @@
       "W": 70,
       "H": 12,
       "Image": "caption-BRKBAL-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -1038,15 +986,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Compound frame",
       "X": 96,
       "Y": 383,
       "W": 78,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
+      "Name": "Compound panel",
+      "X": 97,
+      "Y": 384,
+      "W": 76,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -1057,8 +1013,8 @@
       "W": 44,
       "H": 12,
       "Image": "caption-TYRE-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -1083,15 +1039,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Last frame",
       "X": 177,
       "Y": 383,
       "W": 162,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
+      "Name": "Last panel",
+      "X": 178,
+      "Y": 384,
+      "W": 160,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -1102,8 +1066,8 @@
       "W": 73,
       "H": 12,
       "Image": "caption-LAP-OLD-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -1128,15 +1092,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Delta frame",
       "X": 342,
       "Y": 383,
       "W": 123,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta panel",
+      "X": 343,
+      "Y": 384,
+      "W": 121,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -1147,8 +1119,8 @@
       "W": 92,
       "H": 12,
       "Image": "caption-GAIN-LOSS-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -1175,15 +1147,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Predicted frame",
       "X": 468,
       "Y": 383,
       "W": 162,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
+      "Name": "Predicted panel",
+      "X": 469,
+      "Y": 384,
+      "W": 160,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -1194,8 +1174,8 @@
       "W": 84,
       "H": 12,
       "Image": "caption-LAP-PRED-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -1220,15 +1200,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Consumption frame",
       "X": 633,
       "Y": 383,
       "W": 88,
       "H": 75,
-      "Fill": "#FFB641",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
+      "Name": "Consumption panel",
+      "X": 634,
+      "Y": 384,
+      "W": 86,
+      "H": 73,
+      "Color": "#FFB641",
       "Visible": "page:0"
     },
     {
@@ -1239,8 +1227,8 @@
       "W": 48,
       "H": 12,
       "Image": "caption-CONS-17-000000",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -1265,15 +1253,23 @@
       "Background": "#FFB641"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Lap frame",
       "X": 724,
       "Y": 383,
       "W": 63,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:0"
+    },
+    {
+      "Type": "rect",
+      "Name": "Lap panel",
+      "X": 725,
+      "Y": 384,
+      "W": 61,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:0"
     },
     {
@@ -1284,8 +1280,8 @@
       "W": 33,
       "H": 12,
       "Image": "caption-LAP-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:0"
     },
     {
@@ -1310,15 +1306,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Qualifying LAP OLD frame",
       "X": 3,
       "Y": 383,
       "W": 259,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:1"
+    },
+    {
+      "Type": "rect",
+      "Name": "Qualifying LAP OLD panel",
+      "X": 4,
+      "Y": 384,
+      "W": 257,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:1"
     },
     {
@@ -1329,8 +1333,8 @@
       "W": 73,
       "H": 12,
       "Image": "caption-LAP-OLD-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:1"
     },
     {
@@ -1355,15 +1359,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Qualifying GAIN/LOSS frame",
       "X": 265,
       "Y": 383,
       "W": 259,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:1"
+    },
+    {
+      "Type": "rect",
+      "Name": "Qualifying GAIN/LOSS panel",
+      "X": 266,
+      "Y": 384,
+      "W": 257,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:1"
     },
     {
@@ -1374,8 +1386,8 @@
       "W": 92,
       "H": 12,
       "Image": "caption-GAIN-LOSS-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:1"
     },
     {
@@ -1402,15 +1414,23 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Qualifying LAP PRED frame",
       "X": 527,
       "Y": 383,
       "W": 259,
       "H": 75,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "page:1"
+    },
+    {
+      "Type": "rect",
+      "Name": "Qualifying LAP PRED panel",
+      "X": 528,
+      "Y": 384,
+      "W": 257,
+      "H": 73,
+      "Color": "#101113",
       "Visible": "page:1"
     },
     {
@@ -1421,8 +1441,8 @@
       "W": 84,
       "H": 12,
       "Image": "caption-LAP-PRED-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "page:1"
     },
     {
@@ -1486,15 +1506,24 @@
       "PreviewVisible": false
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit consumption frame",
       "X": 47,
       "Y": 96,
       "W": 129,
       "H": 104,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit consumption panel",
+      "X": 48,
+      "Y": 97,
+      "W": 127,
+      "H": 102,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -1506,8 +1535,8 @@
       "W": 69,
       "H": 15,
       "Image": "caption-FCONS-20-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -1545,15 +1574,24 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit tyres frame",
       "X": 47,
       "Y": 203,
       "W": 241,
       "H": 175,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit tyres panel",
+      "X": 48,
+      "Y": 204,
+      "W": 239,
+      "H": 173,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -1565,8 +1603,8 @@
       "W": 65,
       "H": 15,
       "Image": "caption-TYRES-20-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -1780,15 +1818,24 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit speed frame",
       "X": 304,
       "Y": 51,
       "W": 183,
       "H": 156,
-      "Fill": "#216A21",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit speed panel",
+      "X": 305,
+      "Y": 52,
+      "W": 181,
+      "H": 154,
+      "Color": "#216A21",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -1948,15 +1995,24 @@
       "Background": "#BB171A"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit gear frame",
       "X": 304,
       "Y": 211,
       "W": 183,
       "H": 167,
-      "Fill": "#18191B",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit gear panel",
+      "X": 305,
+      "Y": 212,
+      "W": 181,
+      "H": 165,
+      "Color": "#18191B",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2012,119 +2068,81 @@
       "Background": "#18191B"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit status frame",
       "X": 660,
       "Y": 111,
       "W": 72,
       "H": 165,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
     {
-      "Type": "box",
+      "Type": "rect",
+      "Name": "Pit status panel",
+      "X": 661,
+      "Y": 112,
+      "W": 70,
+      "H": 163,
+      "Color": "#101113",
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
       "Name": "Pit auxiliaries frame",
       "X": 504,
       "Y": 304,
       "W": 248,
       "H": 74,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit auxiliaries panel",
+      "X": 505,
+      "Y": 305,
+      "W": 246,
+      "H": 72,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
     {
       "Type": "image",
-      "Name": "Pit WIPER label",
+      "Name": "Auxiliary label",
       "X": 517,
       "Y": 316,
-      "W": 56,
-      "H": 12,
-      "Image": "caption-WIPER-17-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
+      "W": 207,
+      "H": 43,
+      "Image": "caption-Auxiliary",
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
     {
-      "Type": "image",
-      "Name": "Pit WIPER unavailable label",
-      "X": 539,
-      "Y": 354,
-      "W": 12,
-      "H": 5,
-      "Image": "caption----17-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-      "PreviewVisible": false
-    },
-    {
-      "Type": "image",
-      "Name": "Pit FAN label",
-      "X": 610,
-      "Y": 316,
-      "W": 34,
-      "H": 12,
-      "Image": "caption-FAN-17-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-      "PreviewVisible": false
-    },
-    {
-      "Type": "image",
-      "Name": "Pit FAN unavailable label",
-      "X": 621,
-      "Y": 354,
-      "W": 12,
-      "H": 5,
-      "Image": "caption----17-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-      "PreviewVisible": false
-    },
-    {
-      "Type": "image",
-      "Name": "Pit A/C label",
-      "X": 695,
-      "Y": 316,
-      "W": 29,
-      "H": 12,
-      "Image": "caption-A-C-17-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-      "PreviewVisible": false
-    },
-    {
-      "Type": "image",
-      "Name": "Pit A/C unavailable label",
-      "X": 703,
-      "Y": 354,
-      "W": 12,
-      "H": 5,
-      "Image": "caption----17-FFFFFF",
-      "Block": 3,
-      "MaxColors": 3,
-      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-      "PreviewVisible": false
-    },
-    {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit TCLAT frame",
       "X": 4,
       "Y": 384,
       "W": 76,
       "H": 73,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit TCLAT panel",
+      "X": 5,
+      "Y": 385,
+      "W": 74,
+      "H": 71,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2136,8 +2154,8 @@
       "W": 55,
       "H": 12,
       "Image": "caption-TCLAT-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2174,15 +2192,24 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit ABS frame",
       "X": 83,
       "Y": 384,
       "W": 76,
       "H": 73,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit ABS panel",
+      "X": 84,
+      "Y": 385,
+      "W": 74,
+      "H": 71,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2194,8 +2221,8 @@
       "W": 35,
       "H": 12,
       "Image": "caption-ABS-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2232,15 +2259,24 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit APS frame",
       "X": 631,
       "Y": 384,
       "W": 76,
       "H": 73,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit APS panel",
+      "X": 632,
+      "Y": 385,
+      "W": 74,
+      "H": 71,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2252,8 +2288,8 @@
       "W": 34,
       "H": 12,
       "Image": "caption-APS-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2279,15 +2315,24 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit TCGRIP frame",
       "X": 710,
       "Y": 384,
       "W": 76,
       "H": 73,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit TCGRIP panel",
+      "X": 711,
+      "Y": 385,
+      "W": 74,
+      "H": 71,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2299,8 +2344,8 @@
       "W": 63,
       "H": 12,
       "Image": "caption-TCGRIP-17-D5D5D5",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2337,15 +2382,24 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit ID frame",
       "X": 286,
       "Y": 384,
       "W": 74,
       "H": 73,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit ID panel",
+      "X": 287,
+      "Y": 385,
+      "W": 72,
+      "H": 71,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2372,15 +2426,24 @@
       "Background": "#101113"
     },
     {
-      "Type": "box",
+      "Type": "rect",
       "Name": "Pit compound frame",
       "X": 431,
       "Y": 384,
       "W": 74,
       "H": 73,
-      "Fill": "#101113",
       "Color": "#4C4D50",
-      "Border": 1,
+      "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit compound panel",
+      "X": 432,
+      "Y": 385,
+      "W": 72,
+      "H": 71,
+      "Color": "#101113",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -2436,8 +2499,8 @@
       "W": 166,
       "H": 17,
       "Image": "caption-LAMBORGHINI-23-F3D077",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
       "PreviewVisible": false
     },
@@ -2449,8 +2512,8 @@
       "W": 161,
       "H": 14,
       "Image": "caption-SQUADRA-CORSE-18-F3D077",
-      "Block": 3,
-      "MaxColors": 3,
+      "Block": 2,
+      "MaxColors": 2,
       "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
       "PreviewVisible": false
     }
@@ -2460,6 +2523,7 @@
     "QUALI"
   ],
   "PagedBindings": true,
+  "WideTiles": true,
   "FrameRate": 60,
   "Images": {
     "caption-TCLAT-17-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAADcAAAAMCAYAAADGZiUoAAACDElEQVR42rXVPWiXVxQG8F9MQE2xFBU6CAVHPRYcBFHjIAgOBYe2iBARSy1m1MEvulhEUBAUOjg4uBTRfoiCiCXgIAiKLi0+DgYK0cGp0A7iB0i6XOElRM3/3+SBy+Hc895z73PPuc87kOQnjPowFlfVS0gygv0YwTL8g3v4sap+f7sgyXV8gTtVNTKLPSQ5jJPNPV1VB6fFZ33eBXpEkkO4ja/wKYawvJG4meSoPpFkAN92pvYkWdhvvoFpyRfhRXMPVNXZafFtuNncGziCv7ARF7ACb7CqqiZ6rVySLbiFx3iFzzFaVRff8f17zzvU42V83+xDbK+qN80fT/INjuEcnvR52d81+wteNnJjuNhPsqEeWmYYG5p7uUMMVNU4xv9HSy7Flx1yL3Acm5OsrqpHvebs5c2t6FzGpLnHbizERFX9UVWP8WeL7esnYS/kBt/1VucIe5v9tTP381viSRbPW1viGaYasZVzySrJRlRzj86guJ9gZxOtua9cVf2LB839OsngtAOuT3I/yZ6mYv0Iyfuwbz7bEk40uwZXkqxOMtwk/BLW4Tw+66FqH2NHR84HugO7Wmx9krXz1Zaq6lqSY03yt7fRxRQONTHoYlOSqRlSTuIUhtva32b45iqe46P2Wxibr8qpqh+wFdfxN17jKa5ga1Wd6bMl71bV0xn2e45rzR1NsmS2if8D9ue7jVsI6roAAAAASUVORK5CYII=",
@@ -2469,16 +2533,9 @@
     "caption-RACE1-24-FFFFFF": "iVBORw0KGgoAAAANSUhEUgAAAFAAAAARCAYAAABKFStkAAADTklEQVR42tWYX4hXVRDHv1/XTF3aMJMKgiJ6CEMJMlB2F7fWIF8EIffBtaBMlB5LhQXfih6KUgJ7iIr+UFDJUsRG0VYEWRGEFSiSSIhk2xZirKuVuZ9ezsJwuPd3791+q+y8/ObOfOfMufObOTPnSpKAHlrTRWACOA4MA/epBgFPZOvsVQMC7gJeAA4DZ4C/gTFgFHgMuKbApo/mtKdiH08G7M4iQM8MnD5V4bQDOJnZnAYW1gjcIuCNGnv4A9gwmwEEeoG/ygI4TzOnIaC7hX69pBsz2RJJAxXBWyDpE0lbauxhqaQDQJ9mgYDNkj6WdGUVMM/AnqBzyqZlBSX5Sos13w+4dwL/VcVenst8HAT6gU6gC+hOx0ik71pk4OoZBG4t8FFJtu5sFMAC7E8B92UJ5gbgQsJMpOCfC3YrWtjFcvkMuKIE+ybwObALWN6uAALXZ/an0tHTthLuCPyFEsxDkuYnfsT275JGgn5Hid39Wbk8brvQh+1B23fbfsb2Ec0OjUq6Q9J4GWBejX/EwELgJuBZSbcE9cEivKStQfRu+n07yLYAnQXuegM/ZvuQLj0h6VNJ623fa3u8TtrOpAuPA9cVrNUfMJPA4tBZJ4LukQLbb6qOhxrv0rQLH62x5tF2d+EjktbZ/q1Aty3wI7bPpZI7L+mDoNteYHt14M9rDlDTAH4tqV/SCts/FvxT10raGEQHMkgs41XAnZl+MvCdczmAvekwv13ScJCvkbRJkkvsHpS0IAYs1oqk9zJ8noWnAn9rm95xjVvTbbOSgbb/Sd1tk6QPsw76fInZ1ob+NwNdJU1pWUGGzr0Stj0l6QFJJ4P4UWBjVr7dkpY39N8paTAr+Yvh+WlgfsnBvj8N2UPAyssaxTqDdOpuUwEzBiwJ+leD7lego2ZX+yHTvZTt5Yt0M1gEXAWsTkN0pGPT/tpxE2nShRvdRNKXkUgvJ3lXGlmmaV/FhobKXjJd2Q41GEP+Bdb9z48J31+qMWa3pBPh+eF0kR+UtDjI36pY53VJU0U3E9uTkvqykaeMzkgasD06J8YY22ezOU+SXsy66XHb31as80v64jJNA/E4sP2n7Q2S7pH0mqSf01x4VtKx9IVkm6SbbQ9fzuPvP/eEcuTNLmNDAAAAAElFTkSuQmCC",
     "caption-QUALI-24-FFFFFF": "iVBORw0KGgoAAAANSUhEUgAAAEsAAAASCAYAAAATzyPVAAAC50lEQVR42uWYS0hVURSG/62lUnIvllJRDYoIKwQpEcVGTXpMsklUiBAmJdWgSRA0ECQaRQ2KBhk4CYmighClcRRGRQX2lAhCeoFl2tUy/ZqcC6vNPfdcxXsatEZrr/2vtff5z15rP6QMAtQDF4BnwDDwC/gMPADOAOsVIsA2/pbqEFyphzuiLAJ0ePizEfhKD9+oHAVo8nxXZAKVAbeIlmmgE1gQB1lAIfDeww8DJXGSVWAASUn3JO3MIZ6T1CLpDlCs/Mt2Sf7fLZO0WzFKgdE7JVWa9htJTZKWSCqWtFrScUkjBtMg6XQM82w1+jWjH1LcAlR7y+4RkAjBbgBGDHYCWJqvNASWAZMBZhSoAFLGryruNNzn4Q86575nzD/nBiR1GFNxkCb5kv2S5gV6j3Pui6Sef7G60mRtNrZB59zDCL9ur12TpxWfro1+Cl41tiZgYZxkLTe2gcjq7tyQV7sq8jS/LUGtlKSUpN70CpM0FugJSXvjJMvWp9EcfceMPj0XCymisPc451LBzxqXdNuWjTjJsgQlcvRNGv1TFuJcluOHwvyAckm7jOm6h7epWANsiousIWOryqGWrJFUakz9Rp/w4PNDwvj2n167WVKRJcduT5Ju+ZtSXGTdNbZVQJ1Hzg3gkrnmNJvulKQ+0/7qjVEeMvZir+2nf8sMv2Vf2HFnrnedjd654klwohdQa+yTwGVg3NjavVhJL1Z3yJiHPVy96WtgdtIWy90QuOkBXgN7gJXAAeBdhsm9AOZlGOyxh7sIrANKgCVAK/DD9I/Yex7QZfo+AIVZPuylwT6Ni6wy4NUs/mY/sBsoMrEaZxjjlPFNeESei/iwE16suhCyouTbTF8dFgG3Z0HYNLDWi3UM+J2D7xWP6DavvzaCrOXAlMF3xUKWAdcB5733rI/AfeAkcDR430pLb5Z75CXgeXCvmwLGgLdAN7A1IoUHc0ybPuOTCrIkHrJynGASaAcGgB36D+QPhOf5OY6FF+8AAAAASUVORK5CYII=",
     "caption-TYRES-20-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAAEEAAAAPCAYAAAC7paJZAAADI0lEQVR42s2WX2jXZRTGP9t+Zl2EigpChK4LHT0XkqKhpJYkhELMVFJkiCZORFEQMdTCCxvNdDUoKhVvNlo1okQQoRAxomCpiHsQFE3SLpZ10Vir2WzdnF+8fdmf3/YNtnP1vuc957znfd7zr8z2O8BOSqMrwM/Astg3S6rJCtleApyPbRdQBewA9g5gtyfsXgTqJLUlto4Au0v0b6qkX0KvDFgPbABmAxOBTuAScELSp0WlcoZP24H7sV5ve14GgDLgrYR1UNJPQ9gcDzwOVAPf2F5MDgofWoAm4HlgKjAOmBwf+IntD0cMgqTrwJHYlgENGZG1QBEYA43DvGJcPzaHS2uBl4eQ2WJ7FUBB0i5gV4LiaqA1to1xnqU3ItSmA8/YXiOp1fZ4oC6R2yaptx/9GknNya89ArwINAMVwFzbkyX9mtFbJ+njEkBYmawb4iM6gCdiXUznzcBnI0kHJHWnwAH1AcB2YEbwmiRdKMFWn6TueNz15OjRHJEwKVnXSfpRUo+ka8BGoC/OZgMURnqLpC9snwGWA5XAQaA2jn8D9pSYvxXx4DXArKRQ3skBwpWoBQCnbR8GvpT0e9Sn/3x+IWfu7QCWAg8Dryb8A5I6BtFrst00yPlxSQ/64bfYbhlAp15S0YfGCPUJwALgc+Av223AV0CrpPY83SGNhltAfYZ9GXg/h9lTwP6cft0BXgBuZgruQuB14KrtVtsTcoMQ9CaQtsCdA/xiKSH8tKRqSZ15nZL0Xcwn1cBJ4HZGZDXw0f+RDkj60/Zd4LFg3ShBrSY60Pzo5dOjSG21/b2kvwfQK7U7FH3rjcg6FfWnEngJeC1SZbntJwuMEknqAb62vQJoiza5EbgbITvSQempmAoBzkt6LrnzB+Co7ZnAlmBXlTPKJMmZcXqf7bk5TLYDxfniWdsf2J5p+yHbU2xvANYl8vcKjA16N1rkohiWjtme109aDNYd/k0X2+8l0VSbtO4s3Qa+LR8LCEjqA14B/gjWHGBbDpN1wNkhZLoCtN7yMRIJSLqRqQWHbE/LUW9WAJuAc5EeD2KIuwq8DVRFB+EfNYoY9ntz4gsAAAAASUVORK5CYII=",
-    "caption-FUEL-OLD-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAAHMAAAARCAYAAADuf5O3AAADXklEQVR42u2ZW4hOURTHf8NMBqHIzAhFEvWnhGkol5CkSK4NkTceUOLNAw88SBSJIg9yDQkpIjy4DY1cHhYvU24ZQ2LGJc0MPg/2V9vxfWcOzne+T+Zfp9Zae+1z1tnrrLX3WqcIwMxmAGeJhq+Sit28auCokzdLKs00wcy2Amsde1vSGG9sHnCC6HgqaYCbOw645o31kdRADDCzjsACYDZQCZQBKaABuAkclXQ+y9w/siuwnkF8BpqAh8AR4KCkFl+hA+3ItKiDgPtu0eYDA4AuQFdgELAEOGdmV8ysLCGzOgMVwGRgH3DdzCranRnuyP7ADWBYBPVJwC0z65UHUyuB02ZWnBYUZ1EskfQlH4spqSjP/jwIlHv8OWAzcNfxo4B1wDTHDwT2AzNjtsPfzoqBbsBIYD0wwelUAcuA3WHO/F+jcgow0RPtA5ZJSnmyq2Z2DTgALHayGWZWKak2Rx/4F+AdcNk9+zYwwg2vSjuzPc3+jNke3QisDjgyvbgpYCXwyRNXJ5S5WoCtnmiomfVrd+avmOCnV0mfQha1CbjkicYlaOf1AD86LM22mlkm+QtJ/XKc6lJtqEyVdClHj/f3yocR9B8BsxzdN0Fn1gf43vmKzFQBR2ZPj/4YQd+P3B4JHhJbAf+A2j0OZ37z6LBTaFGWOYUG3zndIuh39+j3CR7USgJZ9XMcpUmzR4edjEs8uqWAS5N6L8KGR9AfFpL6conyAP8mjshs9BsQZtYzi55fVH8o4Mi86dHTzaxHSHSUuW5MGjcStLMqwN+Nw5nPAnx1lpQwPk9f8O/ieCDN7jazDln6tnuATp74WIJ2LvfoOkl1cTQNngDPgf6O3+Ze/qQrcgcDG73xTMfqgoGki2ZWA4x1okVAuZltAmq9qNgQKGMuSKrJ4R5ZBJQCQ4A1wFRveHuUfS7Ky6fMbAuw04lKHb0zJJJP/WVpAlAp6U4G+cssJVUaSyQdauPeC53jejt+iruy4TmwtI17/oldHSOsxS1gb5yN9l3Ajgh6r4E5YYV4gUTnUxd99yLusWMkvcqDqbXAXFemEEtv1rW2VpvZaWCF6+ZXuHs3AXWuWb1DUuO/0AaS9NjMRgFz+fELrIof/zMBXgE1wDFJZxI0qxl4CzwADrvnt/oK3wFquhaR1O2WIQAAAABJRU5ErkJggg==",
-    "caption-FUEL-STN-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAAHAAAAARCAYAAAAFSCi0AAADbElEQVR42u2ZXYiVVRSGn5EZmC7CSTMyE4uSLl6CCMasxsALiUghKkihCEqoC8P8IcEgTySKZmgMIzExUhBFWEqEQTJX/ZIoRPAaEYHOyZ8SnGJGyHQ6XbgGth/nnPnGM59zolmwYa291z57sdfPXu93WgBsLwU+JR+NSGqNfcuBD2L+vKT2ahts7wDWhfidpIXJ2uPAXvLTcUm3xN4u4Mtkbbak0zRItmcBq4CHgFuBDmAY+Bk4CPRIOpXol4BN4zymR9KqKnd/n6Rvq9j0CLA/xK8ldQFMY4qyF/VAOOoVoBO4HmgNJ3YCLwNHbS8uyIRdtlvyKk858HLndQCfANPHUO0A9tm+oQAzFgBP5lVurTHfJuniZFyipJZJ9OHycA7AELAGOACcBW4CXgDWJk5cCWyRVAJKmWB4B3g6xAOSlo7Djq2290k6d6UO/L/S7QnfL6kvkY8B62zfA9yfZEsRNAfYEGV8yoHjoFMJvyyakz5J5aRCdBV4/m/ADKANWG/77fTsqTdwbNoL/JUE9yZgwPYPtnfZfth2e4Hn/wrsDv4aYNuVZuAF29XmT0i6ueBGojKGyhJJ/QW9vwO2nwf2ZIL7zhirgT9t9wElSUMFmPFqNDEzgRW2u6vBisnMwEozp6Ckd4FFQH8NW6dHI3Mk8OJEnz+YwZR1YUWjDvwn4et1jy019jSrE7+RtASYBzwHfAicyajNB7oLMuEt4GgeWNEojDifsyFqS/i/mxhGZG0pA71Ab2TBImAncHeoPGb72okupZJGbK8BPh+FFdGVTngG/pH+lu0ZNfRmJvwQzQniZ9muJOPezKVWJH0BPJMJ2nkFBc9B4LMEVqwvwoEDVYBw9mLaInJH6WSTls0zgfVGaXUN1dsy8nCBZq0FLgR/VxE48BhQBuaG/IbtacDHwGC8E68l6wBfNfHz9z6wMfgnbA9HyfwFuA54EHg90S9XCeKJDKqfbO+uE0yNOVBSxfb25DFvD767TsbubxBGAHRKOlwNiNeAP6P0lKT36qzviBJ5Y8jPxqhFmyUV3ZSlsKIQGNEDvJlD73fg0Tzf9yaxjA5y6S+kcg4otF1S71WyqVQYDozH/UVgMfARcDy60xEufQQ+FAbcIenIfwBCfB+g/aUo92eBi9Gw/Rgt/kJJG66iWSmsuIz+BTkSMJbn758jAAAAAElFTkSuQmCC",
-    "caption-TMOT-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAAEEAAAARCAYAAACCecGyAAACgElEQVR42s2Yy2tTURDGf9aKaNCKYrpQQakb+epCSq2Kr7SCFCJYRPGB2LV04bK4MUv9AyoIggVFqTsXVixaTEpTn7WbqRvBF6hdCCpGFIW6OYHD5d7k2iRwBw6ZmTtz55wvM+fMuYvMLAdc4P9oSNKAmfUD1wLPHko6EHQwsyHgbEB9SdJgiO1i4BjQB3QCaWAe+AwUgVuS7oX4LWgtTdSfdpnZ0hB9Jo6zmbUBM8BN4CiwEVgOpIA24DQwambjZpaux4QbAcIyYGdgYa3AlhgAbAAmgfYYcTLAYzNbU+uEmyXlgFxgMsPAGSfelZSN8a6/QLPju4FHEVng2wXpOtDqyaPARWDayR3AeeCgkzcBw8AhgIWupZ6ZMOPqtgyCT748HZEFPcA+T3UVyEqakFRyowD0Ajc8u6yZdSalHL4As47fbmapkEz4CTyP8O/z+K/AOUnzQSOnGwBKnvp4kvaEgvtdAuxx//B6YLPTTwF/Inz3+mUgqRQVRNI34IGn2p0kEPIhJZCJeB4kfy+YjRHrlcevS2ImRIFQqOC72uN/xIjlZ0pLYkCQ9Al47cRtZrbKA+E38CTmolbECLfS478nrU8oeO/ud80OwFNJvyr4ffT4rTHitEf4JgoEgMGY+wGuHS5Tr5m1VGiq0oFjdzJpIOQjNrtCFb/bgXK4bGZNEfeKK4Dfmo8kCgRJb4H3Id1ksYrfmDtCy3QSGDOz/WaWcqMbGAcOe3b3JU3V1DbTGJoATnnyi0rnvkcngGfAWif3uBFFH7yWOFHlEJb6+ZhZ9A7oAl7GMC8COyTN1XyBahAI+SqgVALijZl1AEfcVbrLfU8AmHMlMyLpTr0m+w8NUMVopk76KwAAAABJRU5ErkJggg==",
-    "caption-TINT-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAADMAAAARCAYAAABwxZQXAAABBklEQVR42t2VoUqFQRCFvysW8RHUJzjFJCg+wg1WQfAFblEuGP1NYhMuitEn0CAa7OITHMGuwSAmkwiWCcsW8XL/hXHS7DDszOEs3w5sd8Ahf4szSSPbI2AStVdJywC2h8BN0b8h6bG+xPYWcB3HB0mbUZ9qpznaxKntQd9DWolZA3b6HjIvqQO6yv5LYDeOt5KGM5h1bPtK0udvjdPu1MoZgCXgIPszewO+Ih/bXsks5gU4j3wBOMkOgCPgPfJt2+tpxUj6qP6NXlDdEgAXwFOfqG4mRtI3sFeiGljM6gyS7oG7AtXjtGIi9gtUr6YWI+m5QDXZnalRnVtMoLr7L87UqJ5J/ADFuU5vIZoY/QAAAABJRU5ErkJggg==",
-    "caption-TOIL-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAADQAAAARCAYAAACSGY9uAAABzElEQVR42s2WP0jVURTHP6nQVELSk8iGcPzqJFKBFOUggg4ShkXS1vSG5pbe0NAeBUGD1BA26VBhBIGiLwhs+tYYEZo2VeRsyw0Oj/ceP/H94H7hwjnfe+7hfLn/zhHbNeAeB8MjSdVI2O4GrgEzwChQAfaBHWADeCHpTbNktqvAw+RuSRpI/BiwFkJPSdppV1gPHYDtQWAJGGoyPZjGvO33wJykn5SErg6IOQOstxDTiMvAB9t9ZQnqkVQDag1FLgC3kvtK0lSbHM+B/uC/Bh4Am8kfAe4CE8k/CywA06UIOuTujAOXAvUUuC1pP3CrtteAZ8DNxE3ZHpX0MbcjNxPsX8CdBjEAJK4K7AV6Lsc7dDEeNUl7rQIl/QbeBWosR0Hx7nwuEP8l2KdzFHQi2H8LxMcd7M1RUCzwWIH448H+k6Og7WAPF4gfarE2G0EbwZ603dvmia8AVwK1nqOglw1H7rHtriZiuoEnwNFAL2b3sUp6a7sOXEjUDaDf9n3g/6d5LjW/8YlfkVTPTlDC9VT8yeSPp9EK30NbdVD8sN1ufv7Qzamkb2kXPhW8c+cl7ZbWnHYiiaSvtkeAq8BsElhJ07tAHViUtEzJ+AddmYPGhxMTjwAAAABJRU5ErkJggg==",
-    "caption-POIL-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAADUAAAARCAYAAAB92+RQAAACSElEQVR42s2Xz0tUURTHPzNJkVaS0UhUULiKYwSFWSBGuQqCkDIqkla1ctF/EFHQrk0hBAX9oB9WmzaGUi0SnSCoNl+FNhFSKRT9YNwkMW3Og8trZnxJ82a+8Jh7vveeuff7zrnn3pcBkHQYeMjfKALzQAGYBu4DV8ysUGIskpYAR4BeoAPI+X/MABPAPTN7UsZ3ALjs5kcz2+B8FzAWDF1nZjNUQJbKyABLgRZgG3AReCZpVYlFtQFvgbtAH7AJaASagDagHxiW9FxSjioiuwifncC5mKCNwDjQnsB/L/BS0ppURZlZxswyQINHqQ/4Egw5JWl5YN8GWgN7GOgGVvizBxgJ+jcDN6olqqFSp5n9Br4BjyQ1Aje9q8kXNimpxxcd4Rpw2syKAfdC0hhwCzjh3AFJHWb2qpbp9zpmR5HpDbjvwJmYoOgFFYEBYC6gj9Z6T22P2V/9tztMOzObqxD5H8DTgOpKPf28RK/2zX0pFpGpWMQAJhPMOQUc9Pb61ERJKi7gN2hm895uCfhCgjnDSDbXS0kfBc6XWeTKBP7hGfcz9fTz28Avr4DvgDvAda+KET4Fb3xrgjnbY77piPIzKikmgC3e3i+p2QtCqbTOAfsCarxe0i+OB7H0G5SULVN0rgLLAnqoFum3IMxsVFIe2O3UcaBV0gUgOlg7gbOx8j9iZvm6FOU45gLWut3jTzlMAycXOddnSZX6+/9H+mFmHzwabxLuwV1mNluTu98/CnsvaQdwyC/Anf49BTAL5IEhM3tMlfEHhL+r3BCo0UkAAAAASUVORK5CYII=",
-    "caption-BAL-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAADAAAAARCAYAAACb8i8UAAACLklEQVR42sWWPWiTURSGn6SpCv7gTwl0EXFSXhcV66Au/iAqUl2kmqZYgou7czdXNxFXXUQ0ARGqBVHEIaBOvlI66aQiotEiVZvW5QYuJd+XtDTJgQ/Oueece8+5573nfBkA2+eAMs1pEfgDfAfeATclVWiDbFeBoSAuADslfUyxPwy8jJYGJX1OOyPbRhwZYB0wCJwAyrYn2gh+dxR846xxVpmyK/SbsL23hc3lJmvjtrPdSKBfUiboc8Am4AIwF1XlYsrt9wHFINaAZ4HfHqq4apRLU0paBOrAL+C+7WGg0MBniuvJSP84JHA0yCXgSa8gtCbiP6TYxVgvAxVgPsjDtge6loDtrO0ttq8A58PyPHAnwX4rcDaIc8CkpG/Ai+gSip2G0D/bST7zwFVJMwn6S8DawE9Jmg38A+BYBKMbvepCb4E3bXafeLY8DLMAQLYP9iqBIaBqu9AEPnuA/UGsA4+ihvAFeBWZlzreRkMrzQGbgQPAVAS9W7bzKY+3D/hqe7HxAUci/Yjt9R2vgKS6pJqk18BI+LUA2AAcj24/B4wu4+yNYbZ0FUJ/owQAtkX8aSC/zP1KHR1k0e32AzuA60uSfp8An0lJpxL2KgB3g3jI9i5J091sow2aAZ6HoAaAM5HuXopfGZgNEGxU4VqC7acWcRRX+mP1ExiTVA/yKNAfwayS8qZ+L9GPhQp37A0shKBqwDRwG9gnqZrQ+59K+tFiz3iK56PJvWz6D03IuAFFMEOvAAAAAElFTkSuQmCC",
-    "caption-LAP-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAAC4AAAARCAYAAACilZ5PAAACAklEQVR42sWWz4vNURjGP/fOnZGfZWg0G8WKHqWosWCDJCQbJIZMN3+AhT9AFnZjIztJKL+vkrpGlGRhY/dEdrJAYzJqSDPGtXknp9vMdX+cybt6n3Pe856n833Oc74FANvbgBf8jX5Jn2gjbL8CBgL+BtZKet+g/iBwZ5apGjAFTAAfgJvARUkTAEUyhu31CemZ/kNttisAPUAvsBE4Dzy1vSw7ceDkLGNDtnPtMwCczUrcdhdwPOA34Fnkq4FdzfaRVJBUAEpx2oeAL0nJKdsLSxlPezfQH/mjIL4jcBl43EozSdPAV+Cu7UXA1ZhaDKzJKZVUyxXgAfAr8AHbKzvo/boOrypmkkkvsD/gT6AqaQx4HmM9iYzaiU11eCyXVI4CCyJ/MmNZwD1gZyKXCy3emeXAdmA4mRoH3hTnwU0qSX4/vBxAtrc0QbhmuxYyGwVuAyuSkkuSpooZZLIB2BxwGniYXLDPwMukvNzhdiPAOcJycl7KLmDU9ly1R2yflvS9ib41YDKc5R1wA7gcbtMZcdslYLCFJUuBw8CVRj7eTKNOpbIX6GtxTTnHpSpllElV0p45vswx4HrArbbXSXo7H8Q/NtAp4clVYF8ydqtBfSX+8pYkp36mE+KdSGUQ6I58Ml7KuXT7o27+hO3u/0U89e4RSeP/qL+W5H3JS9tW/AFQmJbOSVhnOAAAAABJRU5ErkJggg==",
-    "caption-TYRE-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAAD0AAAARCAYAAABuDKSkAAACRElEQVR42t2XP2hTURTGf6kJFUWR6lAVxEGL8oHUQQdxcClYWlBBcBTcrFJw8M9iou2gWGqV4lZFwUkHJ62o4CBCEaUKPXQR0aWIiKAVISQ1LidweSQmeXna0G969zv3nnO/e87981JmdgHI0RhuAF1Aj7eLwA5Js5U6m9lzYJ8354FtwG7gwV9iFIDvwAdgEhiVNB/xexi438C8P0na3EZ8DAB5/04DV6sIPhAIBshKmqvDfwZY54uTA16bWQcJILZoSe+BywG138x6I4IzwJWAegeMxwzZBVxKQnSqSnZuA0e9+VBSf5V+7cAMsMWpWS/zotsHgetuKwF7JE257WCkvDPBuJRXz07gLrDV+/wCVktaqFTeklL/NNMeJA+cCKjtXvaY2RogG9gmyoLr8FuSVJD0ChgOTCuADYtW3sEEnwD3Airne+88sNa5r8C5mCHSFQ64ppAmGZwCeoFVQAcwAfQF9tOSvtXrzMyWASuBbl+8Mj5K+twSoiXNmVkWGHPqUGB+Adypw03BzGr1Ga6xWKUa43skPWsjOYwDbyNcERiQVGrSdx44I+nWol5ZFbK9AByP0NckzTThtgicBTZJGklqrukEM42kqUiJvmxgeAZYDuwFbvopnQYGgUfAlzrip/5rphNatJ+SHgP9wWtvI/DUzDqTitNSogPx05FTu9NvhKUr2jEKhI+ZPjM70nJ7OuFs/zazY8A00O70mJlNSvoR88oC2NXKmcZ/VS8G1HpgaCmXdxkjwJugfdLMuptx+Af9OLIcGZPkfQAAAABJRU5ErkJggg==",
-    "caption-FUEL-23-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAADwAAAARCAYAAACBzs+aAAABRUlEQVR42u2WPUsDQRCGnws5SG0qQcFGLN5asNDCws5KLNL4HwT/gGAnWkjIb7BQsbC100bRcnqj+IGFCmIRNZ7NCovcnQdR4pKbauadD3bY2Xk3AjCzeeCAYtKVVHV5DWDb4R1JtbQEM9sAVpx5ImnK8y0COxSXtqQxlzsNHHm+YUl3eckVBkwGruFqBh5Leu/HgSRF5Q2XDZcN9/yG38wsDb+WNPKXBzKz5IeQOUmHId1wEvJIf3h63naNMnKCo6VOgVoAsae/hkxLT34tMxvKiKt7+nPII335zW6kLKEYmPGgm/840kXlArgCRp29aWYVYA94BMaBNc8PcBxsw5ISM1sHmg6qOb2ZMxH7PdISwKSksxT8NoNOv2TpN2ipBWwViLsHFiS9BP3TkpRIWgZmgV2g7bZ3F3gAToFVYELSeb9/Wp/981v+T3shfgAAAABJRU5ErkJggg==",
+    "caption-Fuel": "iVBORw0KGgoAAAANSUhEUgAAAHMAAABGCAYAAAD/9Kv4AAAGK0lEQVR42u2de4hVVRSHv9EZmgp10kYtFY1JDJaCZNNoqWEiISll9hgjCSosyPBJgoFOJD3MSBHFTMOyErNMCQ1l6g/fZpoFy4iMdKZ8ZOhMKear2x9nX9xzuo8zes+dcVwfXNh7n33uWfess/bZa1/47QIAVR0BfEE0LohIoTuvEljh2s+ISHGqE1R1DjDFVXeKSH/v2MPAKqJzUER6uHMHApu9YzeJyBFygKq2Bh4FRgHlQEcgARwBtgErROTLNOdekl2h+xnmNFAP7AM+BpaLyFm/QyuMVDe1DNjrbtojQA/gOuB6oAwYC6xX1a9VtWOezLoW6AzcCywBtqhqZ3NmZkd2A7YCvSN0HwLsUNUOTWBqObBGVQuTDYVpOhaJyPmmuJkiUtDE/lwOdPLq64HXgT2u3g+YDtzn6rcAy4CRObbDf50VAm2A24EZwGDXpwIYByzM5MyrNSqHAvd4TUuAcSKS8No2qepm4APgCdc2QlXLRWRXTA/4eeAE8JW79k6grzv8QtKZNsw2ZJRXrgMmhhyZvLkJYDxwymuuzNPIdRaY4zXdpqpdzZn/Z7A/vIrIqQw3tR6o9poG5tHOLaH6HZmG2XOqmqr9dxHpGvNQl8jSZZiIVMd0ef9duS9C/x+BB1y5Sx6deShUL22qyEw048hs75VPRujvR267PE4SzwH+BLVtLpz5r1fONAstSHNOc8N3TpsI/dt65b/yOFErCo2qp3ORmpzxyplmxkVe+WwzTk0OeRHWJ0L/3hmGvjjpFKr/mYvIrPMXIFS1fZp+flL9dzOOzG1eebiqtssQHR3dakySrXm0syJU35MLZ9aE6pVphoRBTfQEN5ZPQsPsQlVtlWbd9h3gGq95ZR7tfNYr7xeR/blYNDgA1ALdXP0t9+M/c0luT+AV73iqaXWzQUQ2qup2YIBrehzopKqzgF1eVMwMpTEbRGR7jO/IAqAY6AVMBoZ5h+dGec9F+fEJVZ0NzHdNxa48P0Mkf36ZqQlAuYh8m6L9cJqUKslYEfkwy3ePcY4rdfWh7pOOWuDJLN95KXa1jnAvdgCLc7nQvgCYF6HfH8BDmRLxZhKdB130fRfxHdtfRI42gam7gNEuTSEna7NuaWuiqq4Bnner+Z3dd9cD+91i9TwRqbsSloFE5FdV7QeMJvgLrILg/0yAo8B2YKWIrM2jWWeA48D3wEfu+ucwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMOImYKQbIsJ7ze0t5RAV3Y4geJzCYFA4s/ARmCBiBz2+lcRaAQ1hgUiMj7Fvb8rlbaQqj7IRfmdrSIy0DTasztysHPaDAIFlRsJFFRKXP0lYJ+qDonJhLlOzCky5szUjiwB1pJddrQEWB3TDgp3clE2PBLZdICuVuH9SucoCIQbJwHrCHR4bibQRZ/sOfQZ4FURqQKqQg/GMi4qeK0TkRGNsOM1VV0dVQjLBPdTc6tXrhaRpTTUC5yiqhXA3V4UxUEXYJob6s2Zl8hhrzzSTWyWikitN3LEqcl+lECVugiYqqrv+te2d2bjWAX84z3wM4EaVf1BVeeq6v2qWhzj9X/DbW9BsNPQG7mIzKtSeF9EalT1OeC90APfx30mAPWquhSoEpE4BJFfdhOgDsAYVZ2fTQa1KSMz0czFEN8nED2uTmNrOzcJ2u3y0Vxf/0QoZ82aquTKmS1NeD95Q7eJyDCgO4H68krgWKhbT9Lr614ui7wtObKmKrlKTVqa8H7YlloCkd7FLjoGAW8T7M0FMFpV2+R6uBWRC6o6CdiQTFXc7DbWyGwxwvuqWqqqCe8zIKyvKyKbgKdCD3D3uKTGCfR6k6nK1Lid2WKE90XkmMslk0xI07UsVD8Zo1mTgaRQcN+488wDtCDhfYJNUKe78mOqetINq78ANxBst/gmDXXaa2J8wH5S1YUZHqzcObMFCu/PccNocufYp90nHbNEJO4JnZ+qxJ6atBjhfZcWDHcRly29mi0ii/NkU1Ve8kw3MZhIsHXvp8BBN8u9QLBA/Y0zppeI7L4C0pK9boHgRfdKOE6wmVodwe58iwh2TpiWR7MWZdo98D/cs0cm5jPqhAAAAABJRU5ErkJggg==",
+    "caption-Engine": "iVBORw0KGgoAAAANSUhEUgAAAEEAAACeCAYAAABtn2e/AAAFn0lEQVR42u2dXWgdRRTHf0mvShtttGKCtEIlvpRT8aOktSW2thWkELHFD9pqsC/6IHlQKVh8aURB+yKCNigoVq3VqviBGGmw1aQ0UasxL6dFEfy2jViqkohaJT7shAzL3Xs3ufdm5+aeHyzZmZ3Zj3Nn5syG/5ytU9UuYCdTY7eIdKrqNuD52LGDInJ9vIKq7gbuiWXvEpEdecrOAW4DNgGtQBMwDpwEBoBXROT9PPWm9Sz1lJ9VqnpOnvy1aSqragswDOwDbgUWA/OABqAF6AB6VPWQqjaV44YrYYS5wMrYgzUDS1IY4BLgCLA0xXXWAh+r6oWl3nBORLqArtjN7AHudMn3RKQ9xbn+BXJufx3wUUIr8MvFeQlo9tI9wGPAkEsvAx4EbnDpS4E9wI0A032WcraEYddvJ4zg46eHElrBemCNl/Us0C4ih0VkzG39wAZgr1euXVVbQ+kOp4Bjbn+5qjbkaQl/Ap8l1N/k7f8G3Csi4/FCLq8TGPOyN4c0JvS7v2cB17pfeBFwmcsfBM4k1F3tdwMRGUu6iIj8DnzgZbWFZIS+PF1gbcLxOP5YcCzFtY57+wtDbAlJRugvUHeBtz+a4lp+S2kMxggicgL42iWvUtXzPSP8DXyS8qHOS3G5+d7+H6HNE/q9c29zkx2AT0XkrwL1fvb2L09xnaUJdYMyAsCOlOMBbjo8wQZVbSwwqWqKud0joRmhL2Gw6y9S77VYd+hW1fqE94pnAH9qvj8oI4jIt8D3eWaTA0Xq9ToXOsFWoFdVr1PVBretAw4BG71yB0RksKRpM5XhMHC7l/68kN/32AIcBS5y6fVuS+IHb0ocVHfI1/T7Urai74AVwBcpig8A14jISMkvUBUyQl8RoxQyxDequgy42b1Kr3D/TwAYcV1mv4i8g2EYhmEYhmEYhmEYhmEYhmEYhmEYhmEETx2FBdddTH8ZQCfwpMv7SUQWuXO2A+965VflU5qo6kbgLZc8IiJtpd4TMyzSmApPqGpdljcQghGWA3dkeQO5IqqRLsqzDKAYj6rqm2l0TZW4p/pAxqaFwAO12h1GmFS9b3crX2rOCD8C3UwuG9pVqwPjQ0QLRgC2qOrKmjOCiJyO+f0Zd5mhDIxP4y0dmmmXGYQRROQ/4D7fZRKtg6ypljAh8O7xXOb2mjOC437PZV5Zk0YQkS89l0mttoS4y6xNIziX2VXrLSHuMg3DMAzDMAzDMAzDMAzDMAzDMAzDMAyDWSj1L5ekfroR+l3dpOUCbUQxHye4WEROElgoQj9C/9vkD1Df4rYOVf0Q2CwivzCbFK1ZRegva0sog6S+pAj9wax3KKEV5IvQf3csQH2/qh4GXmRSwdquqq0icnQ2dIfMIvSHZITMIvSHZITMIvSHZITMIvSHZITMIvSHZITMIvSHZITMIvSHZITMIvQHM1kSkV5VHWTyo1hbgWZVfYQoYD1E4cl3xtxpyRH6Q3uBmskI/SdUtdDxDhHZO+MvUFlF6A/uVdoi9BuGYRiGYRiGYRiGYRiGYRiGYRiGYRhGsaj+twCv5zk0ThRBc5RIXPEq8JSIjCacJ2i5f30JxjubSK94BVFg2YOqOj9B7j8M7CPSKCwG5hEFom0BOoAeVT3kRFxUs3BrOVFUzaqT+9dPUXlSJyJ1RAqXBe6X/dUrcpeqzqWw3H81cK7b1gAHvOMTcn+Cl+u4OMungTdUdR7wgjvU4B7kWDXJ/cvRHYbIL+6uGrl/OYxwdSx9qtrk/rlprmyZA1zgBrPHY7/48RLk/jeRgdw/N8WHHy9SpFtEzlSb3L+cLrIXeLga5f7TFXOOA/84D/EV8DLwnPMaeJL9xmqQ++emOk9ganL/JXhyfzcABif3r2QE76qR++cq+b2GapH75yp8/qqQ+9dXWOVeFXL/3Ax8qiB4uf//5y5Gy5bvYd4AAAAASUVORK5CYII=",
+    "caption-Qualifying": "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",
     "caption-POS-17-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAACMAAAAMCAYAAADoIwS6AAACWUlEQVR42p3VS6iXZRAG8N+5LLoQRBFIQkFEqc/CXRkHIsOwhWFCK6GFUVEZFFR02QS5KCQILNpJqEWLEtQgolyUhNhlEcVEF+kYGkVIFxNOZeecNiN9HP5HOA18zPvOPO988808835jUFUfYsp/Mo8z+A3v48kk3w38qmo97sMaXIo/8Bl2Y0+SuQX4m/AorsfF+BVH8FySwzC2SDIL5SesSPJ745/FE+fAv4eNSWYavwlvYnwEdhYbkryz0Lk/yRgmcRmeafsybO7AmweJHO6PuAgr8XLbb8GLg7hPdyIHcQ3O6wodxwResEimkswmOYlt3TK4svVTZyuPtUkOJzmd5KskW7Gn/Vuq6uyZ5a2P4WiSv5J8jOfbvqKqlk2OSqaqJnBJ93iszdNVtRzp/c4kf484vgN39oeuw06825W9G1NV9QreSLKj8XQ7hrKxquZHvGAar2PVwPbNInz5drC+ovVDuBrXdTu3Y3tVHenWvppkfnyRgPP4E9/jJUwlObUg+QsWOTus1li3/SRuwB3Yj5n2r+npO1BVE5MjCHz7OabkxGB97SKYlYP18QEP57AXe6vqfKzH1m7lBtw2bgmS5BiO9vb+qrpwBOzB1nM4WFVrq2q+n9UdZybJPmwaDMiqSUuXbdiFy/F2VT2CL3BVE35L415LMl1VJ/BLD8SuqroXn/f+scGAfD2+1EyS7G4Cwo34pPn1Je5q+wd4oPFnOsF5rMZHzZkf8HDjD2Hf+P+ojCSP4+bmwI/4p38dh3AP1iU5PcAfaPxb+Llv3VP4tC/QW5PM/gvwnM15Wpto5QAAAABJRU5ErkJggg==",
     "caption-INC-17-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAAB0AAAAMCAYAAACeGbYxAAABgklEQVR42q3RzYvOYRTG8c+YWUyTnSkL8rLQlDNZKdFYyMRCzYaFZDH+ApIeSYpErEYsZSEbkikl0chCUl5WuEo2QlJqCvUsKLH5qadpXp6puTbnPvd16tu5Tg8keYchXK+q8ebvEXbiC4aqqq1RkoO4gemqGtShJCM4ghGswHc8x5WqegjLLKxVaHUxJ0kLT7AXK9GHQezBgyQnuoXCsSSrFwDuxkX04D42YTl2NWnB2SQbuoF+xAAuLDB3sqlvMVZVb6qqXVVTOIRnGMenvi6gd7AdB5JcrqoXs2w5gK1Ne6uq/nT6DXjqf9/Npn9xtIltYp6793UkM6+6umlVPcVtbEuyf5aR3o53z5JAGx3Hr+a2/TO8r00isH7JoFX1AZewFodneD/wqmn3JemdcfMtSV4mGU/Sv5hN4Ty+YXgW71xThzGZZGOSgSQ7cBObcRVrFgWtqp84NYd3F6ebdgxBG4+xrom/VVXvF7spXMPrOcBnMIp7mMZvfMYkRqtqAv4Bbzx+o1y8YP8AAAAASUVORK5CYII=",
     "caption-LAPS-17-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAACwAAAAMCAYAAAAZKF83AAACUUlEQVR42qXUTYjWVRQG8N/rvPhRmDKoCC1cGeVZ5E5zFFQEBRUzIyJJijQFFyH4NStBNyqCIu6lEAR1YNRWoRKipeLCiiNkkYq7EBVBLGycNkd4GV7HmdezOfeee865z//8n+c2IDO/x3Jcjoj5RmCZuQN7a3sgIra1ybmEnpbQIJ7hEX5Eb0T81ZK/EFsxB5PxEFewNyJ+gjE6sMxs4KuW0BeZOW4EpQ2MxTR8gsuZOal6rsb5GtwUNDEVK3ExM5d1DBgLMRO38FtdsGaY/NMR0WgBsbvi0/FZrXcVnnN4B+Nr0vfQhYOvA3hD+ZM4UetNryqKiIGIuI89RQ+YUf7t8nfwZ0T8GxHXcKDi72bm9GYHdOjGRy2AnxaABZk5KyJuDlPbhe7iaaPCt8v/UNNej57MPIqTEXEYh1/06GTC6zAOf0TELxFxC7/W2caX1KzKzEH8h7+xvQXs8Vp/g2u1fg/7cTszf87Mz0s3HQFeX/5US+wFLdZl5oRhagfxD+7iCHoi4nHR5T4+wMc4XX8O5uI7nMnMruYo6TAPUdvezOwdkjIZn+JoG9F9OAKOP0cf+urDl2IzlmAFVjY7FNtwtrEN4FcNYhEu1HZ2Ue0p+jPzHB4X52c1R9H0rXo7YUtEHBpyvhbHMCczZ0fEjVFgvoQHJchvM/Pr0kU3trUI9PehgHtKHEPtLvbhjeJhX5ucfjzBm/XEbRop2oh4lplfVo/3cbVN2kX0j+mADlci4l6bS5+UWGBtZk4cDS0i4gwW42y9JANFhevYiWURMfA/JEDQtEySP4EAAAAASUVORK5CYII=",
@@ -2490,10 +2547,7 @@
     "caption-CONS-17-000000": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAMCAYAAAAkuj5RAAACV0lEQVR42o3WS4iOYRQH8N9cGIZsbOQ+C9eSjcYlC0Ni4RoLaVyKLIlCpGTlEllZuSzEikkz2LiUESk2ZKJYuF+HZCHNGPPZnK8eb+/7ffPU1/e85/zfc57/ec7l5f81H5fxGX/QjWtYIn8twRV8Qi++4zY2oTaDvYUS3mNYRtcaum8Z+YLw3x3n+YoOzMs7zB70h6G8374M/nAFbAk3MDSHQAmHBkBgNf4W2O7D0mwky8rrmBFRWhwRK780KfDrE/z9iMhwTMWpRHemgMAvjK1C4HHIbobfBjTjbcifpwTuhvAp6jLRWRyHbA0j0BX4LgzOuc3zof+LCRkCr+P/QhUC3SE7jZpEvj0JxChojPwq4YDqa0xiYGcBZlaC2ZIhcAIPI12bKxC4mNh4ht2YmHVUGweqj+c3AyAwLtm/KMC8TPbjM7oSdkVUT1bwsyOIwjQcwys8wIbyrdRmUqZmAATqk31jAaa3is17uBS1s67AxjfMxVq043fI50SKdqCuNlpgKZRNAyDwPtlPKcBMS/bvCjB70YMjGFKA6UcbVmFkdKZboVuG5WXgwwpFPBuPsDlx9DLwH3J6OpxLirgpUwPHE9yRxG9aAy1J/s/M2B6etPv9ZeHK5IV2TI/0aIm8K0WhTw78xgTfGUXbEJE/m+jO57TRlMAIfEnwZQKDYiiWop02R/BGR92U8WtSZgcrDKX+nI5ztMoguxPRqkQAtuUQgBVVBmtnTrZYhKthqCeGRhsWFuRoS3x6fIwb+hGGt2aKvRKBOjyp8CnREbfUh5+RznvLU/4fRx7q5VHMGSoAAAAASUVORK5CYII=",
     "caption-LAP-17-D5D5D5": "iVBORw0KGgoAAAANSUhEUgAAACEAAAAMCAYAAADs1tSHAAABbklEQVR42q3Uv2sUcRAF8M+eh0GDP5BE7KxsHBA7wVOwTxFREFEJQpSkEwuRaxVBwdLeUjARDPgHWBiwTWQaBUOwtRAhEAhyNl9hCZvL3eLA8t15O28Y3pvvVpCZHzCD1Yi4ZITIzMd4XtKXEfGooeYTejVogB38wkf0I+J7R4vIzArzNehuZk6MQK1wECdxA6uZeazVELiCM/iKL5jC9SH1KxFRoYtpPCn4KdxqO8T9ci7hbXlf3I8UEX8i4ieeFmvgdKeFFSdwrWGIy5l5dh/ugcycxrNiDWx0W6gwhwl8i4i10nwd57CABw2c2cwcNOAbeNPGjnvlXK5h/9SYy8xDQ7gDbGMTr9CLiN/dMa24iChpPzP7u0qO4yZeNyzm1b36dlou5LBYGFfazhgqHC13Gx5GRFV/cKd8u5CZ58cZYrcdvT0WaBMvcLj4+q6h5j22MFmu6+J/V6JmxeeI+NHwD9jCSklvZ+aRURv/BTIKbuH2RbylAAAAAElFTkSuQmCC",
     "caption-FCONS-20-FFFFFF": "iVBORw0KGgoAAAANSUhEUgAAAEUAAAAPCAYAAACyTgIjAAADaElEQVR42qWXTYiWVRTH/2d0ZgwJbRIXfgRTYTq9QYFZRhKZ0ZfhgGITGRFCbVy0cNGmxKiohSNCoEUfUJRmYVaLAS3KRWAuBGszBTUxatAXfsSI7zD1a9F54HB57vM8887ZvOc553/uPff/nnvuvZIk4BWayXolAtwDHATOAm3gHHAMeBroVkaAh4ADwDhwGTgPnAReAhZmYl4MubyWwYy6fzSxG7AFOAr8DkwCfwJHgM1lA02bFGA28GYN/gQwP5mr18mokovAwzWkTAE3NiHFCamb8/UC36XOZVjS1hrMrZLeSWxvSHqkJu5KSYeANRWYWZJ2N8x1qMGcTwEbc5WypW4G4OaE5b3A9V4FK4D3Ev+Ax61N7IeBlR53FbAZGAv+H4GuTKWUbulMpRwM+F3ANSHXI8E3MhNS9paVXYI57CW7Aehx2/4Q92EmbjHwV8A9UEPKD7F3ZUg5GvBXl8z3r/t+ncn2uSvoe8oAZjZoZkNm9qmZTbr53gB5LhN31rdYIXdncvjEf5dJ2laT76mgfw4MAnOL+cysy/6XRdNttEMB33ZbG7AmLAJXhLH+qMFuCNiPM5WyCjjj+jlgQUWlLPXTLcok8A2wE2jF+addKUCvpB7/vGRmNAztC/r5GuyFoM/LYC5Jetb1+ZJeyA1mZqcl3S/pp2DulnSHpOclfQ98BMzriBQza0ua8s+5sRHWyESGoDoCL1bg3pf0bTg9bqrI+7ik5ZIGJb0t6ZcEsknSBzlSHrdyORAwpwPbAw1JuRAqpC8t2UTuDPpYxUKR9Iwk/IgervlDp7zHbTWzfknXStoeKvNBYKDTRnss6Nsy2+xd4BCwEZjjC4hxL5f1I6A/uf98XbPQ48U/LGmdpOuS8W4JfeSrJHbMzHZJiifh8k6P5NVJ09oD9AM9wA3AvsS/2uPuS+wjwG1+Z+gDHvPnQiE/A7MyjbYV7EuAiWTsUfd1+3W+kH3AMs91AfCE36ALWdMRKR7zVsOnwUgSt79h3D/A2oprfivx7SgjxX07G845BsyeCSm9DRZ4sjgqQ9ycBnETwKaat0+r5Mgfz5DS61VZJX8Dt3d8o02SWQ98Bvzm95Zx4AvfClWv5HXhldz2Ej4FvAosavBKbpX4Hy0jxX1dwJPAl76dpvzu8h0wDCwusP8BvFtz9ZvYSXIAAAAASUVORK5CYII=",
-    "caption-WIPER-17-FFFFFF": "iVBORw0KGgoAAAANSUhEUgAAADgAAAAMCAYAAAA3bX6lAAACTUlEQVR42s2WTUhVURSFv/U0zSAciBYE9h80KSgDJYoKG0U4a2CTiGgW5KxmkdQkmjWSBs6iCKKBg8zCZz84aVKQRZQYgYhRECbZz1sN2peOj6e9F6+fNTln773uuXudffa5F9uP/QM3SGC71z9xvSh2MfyTYT8Luz/h3Pd8FGzP2Z6yfdX2ukW4pdAZ3OESsYLtj7af2z5vuyFbOweMxLyD+ehM5ntsK7Ezbp7yIaAOaAEOAQ9sN1IdCFgGbAJOA32lBK6wvTZ2qRHYkSzQBGyJWB2wrQKBNyUJqAWagbPhXwl0l+IugKEi7kAWAGpivVsR67bdlAnMl6jMvnhoGngavr0xbgfqK62gpG+S3gK9gMO9uirlkwqSpoBrSeFaAHIReBGB9hj3xzgEDCai002YBsbKTcJ2je1m4FwcKYDxagi0XWu7FTgarhngFXFsiGO6MUk+EzgITAEngd22axLOiCSX8f4u26V448CVMrmPJLUV+Q4swC0APZLmslKS9OFW25uBDUkF88BnoDF673cuGOJYfgImgEvATkkfqC76gXZJl9NLJk12CXAq5mOS3kiaBR6G7wiwqkKB2cWRk9QgaY2kE5ImF+EWo60EdyDy7QBeJm00b9Ny0aQTwOvwHY7xdsLL5tkZfw884R9D0ldJo8BBYBZoBQZsLy+uIMC9GGsWEbi0wv77W0LHgJ4w1wMXSgkcSeZfgOG0yYF3iZ3/Q7l2LfInc+YXIvuAO2Eet72rWGCa9KikmfQ7A9xdYDP+JxyLT4SAPtv13wEOp1a09O1kjwAAAABJRU5ErkJggg==",
-    "caption----17-FFFFFF": "iVBORw0KGgoAAAANSUhEUgAAAAwAAAAFCAYAAABxeg0vAAAAF0lEQVR42mP4//8/z39M0IFLnIlh6AMAvlMs/9k7IfwAAAAASUVORK5CYII=",
-    "caption-FAN-17-FFFFFF": "iVBORw0KGgoAAAANSUhEUgAAACIAAAAMCAYAAAAH4W+EAAABWklEQVR42q2TvyuFYRTHP8dyQwyyUTJYZDBRt5TdRkncbuTe3E0kJqsUxWjxD/hRFJvBYFAs2K4BMcmkbtm+luett6f3V++93+V5n+d7znm/nXO+AEi6VTKO8CBpK8TvEQFJN47/ktTpcSXH/QC0kQOSDFgOPS1KKiSk9AGbSTV9IdcWjZoXNwkMAXXgBegFZlL0b0jqzyokK6ruPAVO3HctIf4D6AB2WyZEUg8wHSFkQtJwTNo58ADMSxrLImQqYlEfvZgyUABezezJzOrAs+NW4vQD64ABB60aTcWdZ6G3oCtlSe1RSWZ25zpYlDQX1+7AvlcpYykqHUsR9t1390FJf5LeJVWasW81Q0zceDCzN+AQGABWc41GUjcw665rvr+BkuPGJY0mlNoBvoGRvDuy4Cwo5wIfF0Ajzcpm9gtsN7OswVjuzewz4gcN4DIQLakrodZxyGkA/AMt1/0qw5LergAAAABJRU5ErkJggg==",
-    "caption-A-C-17-FFFFFF": "iVBORw0KGgoAAAANSUhEUgAAAB0AAAAMCAYAAACeGbYxAAABi0lEQVR42pXUT4iOURTH8fOgBlPU7CTLGTUldkoWXppmKUt/EkXYsSE1NRs7OwvJxoo0jYWwlikSJWYWMhYipMYORaP3Y3OeXE/v887rbO45v/O953e7z+2JaAQu+BuXoyUwmsz1hr4bs/iCZSzhPibbBlVYLEyXMNTCnkzmYKGdR1d7XOw1qJPNN5jP/FCL6c3sb8p6shj+ANswjAl8TP03RpuDbmXzEqYyn2sx/YTXRT2X/AJWN9gJPMaRf24OI/iZG7djrDj5eGNI3bua9fr8fjAVK8SqIj8aEUMR8baqqldVVS1GxHz2TjX27cn1Ya6bI2JN5u//x/RErrOFNlMfCOsKvRMRIuJR1uV1VjFIYJeV43jBf8ZCUW8sXu30oKY3BjB9muzWrK80Zjzr85B24jmOYW1gA37khrM9DnS4MN6B05kfaHD7C+4uxvOBdfAu9WWMBc6k0MWWHqbD+J7MNdxOdqQHO93npro4V4MvUnzS5/rrH8G3/L297MPuwz18xS98wB3srZk/1x6YALDOJ3wAAAAASUVORK5CYII=",
+    "caption-Auxiliary": "iVBORw0KGgoAAAANSUhEUgAAAM8AAAArCAYAAADfVNzLAAAFFUlEQVR42u2cXYhVVRTHf+uOqGk1UKaYoVlpJJZRkaYZM6H4IClUSKiIlmU+hT0YElEiimBRDwUxFRgUZZkpjCBq+ZGFYD2k5WdkamSmGYUTmjr/HmYd2h7u3LlXpnLuXb+XffZaa5+5Z9299tp7neEiaafa+JgESYv0DytzupdcftT7e72/PLHZpgtplXRG0jFJKyTdUMK2GOPcdnMRXaukFkn7JC2RdBmXOO08R8rrRcY8k+iXtXPfja7/UVLvnG66605Q5ZTjK7cb4jZNOfm9klZK+lnSWUnHJTVLmpDZFICtfn1P7r7jkusGSZb0M9stFTyPAd2BvsAU4HNJ9Z3kKwN6AUOBBUBTFU4GAx5LRDMl9SgxZAAwnxqkQl81eLspGT/f4+IhoB/QDegDTATWSVqQGU5JInSwy+olncuthCNc113SaZfNLSPzrPZ+naQ+khYm95xbzLbMFbs5kRUk9ZO0znXnJV3dRTJPc5n2jW6/L9ktTC2ReeTZ+Lpayzzl+spt33V9f+9PSPy3VtKtknpLGu/ZXB4bQwq57JFllPuBOuA4sNtljd7eCfSoNPOY2XkzOwEsAuTiQZ2SdsxazewY8EGSUftW2Zx43NsPk+d8soT9Ic/GS2sw+VTiqwZgr5kd9f6z3n4DTDKzXWbWYmYbgFnAF8BM4HDBJ90BHzDK2/HebgTWJwGVBthxYE8Fq0GdpGuAxb7NAjjYSStNN0kDgUdddAr4vopW0quAB4tMiLGShrUz7CNgBzBV0t01tGUr21eShgLXZls2Sb2S+b3CzM7nFukNZjbGzN4xszMFl+fPPVnwrE+C5z5JdYnNVjNTGc8zWZKAc8AvyT78IPBeMdsifFnkvhMzJXDWV9oxQCswz8zOdJHve2IZzzvDs/0BM/vazPYDO103p715BDztC9XLNZR1KvFV/rwzwM83WeYuST54Rki6BbgpyTxbgL+AeuCOiywWZF/maf9QrwJjzOyPTnbccmCUmb1ZZRNitrdp1TNbUWe0V100s22++o6W9EiNBE8lvmr0eZnN5bpcEaqsVDcoWfXe9nZ3ot/kstcSu9sSfYcFgw7+/kUVDHy7NkrSdy47JOnmLrK9KKtgIGl0GWX8WUUKBi96f7AXeH6QNLuaCwYX4aufJO1K+vX+2kOSni8r85jZIeCwy6Z5uyGxy66zM8VvwK7/21lmds7MtgMPAH8CA4G1kq6owsNvKeaU8NFB4BUvzjxVI4WCDn3li2z/tERtZr8D2Zb5YT+mpME5UtIOSTMl9Swkus9yqatY8PSs8LzzXwXRHmCed28EllXJSnolbe/E8HPcBQDTXTdS0u0lbrXEz5vDq7hQUKmvGvPvd5zF3g4HVkkaJqmXpEbgfeAu4A1gYBo8W5Prs8DmpP8VcDLpb/mXfDC5RLp9oYMAagI+8e4TksZWwZyYRlu5WV49y7MaaKGDsrWfLZ+r8qxTqa8acuedzFdrgGyuTQK+9XGfAtf7mPlmtr/QTkBsN7NT6XsUH1ws0C61w+IpP+w1dfAGvittQ7ab2ZEiQdECrMkmTwfb1beSqlM1b9nK8pUHz04zO1nEdiFt/2HTDPzqBbMjwCpgnJnVUvUyCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCIIgCGodSZcX+b3ppe3Jw2Phx67mx0K4NQiCIAiCIAiCKuZvVo5BMwAVWRoAAAAASUVORK5CYII=",
     "caption-LAMBORGHINI-23-F3D077": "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",
     "caption-SQUADRA-CORSE-18-F3D077": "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"
   }

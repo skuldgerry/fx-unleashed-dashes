@@ -19,6 +19,9 @@ The visual reference is the [Temerario display gallery by Elsinnombre](https://w
 The generator draws the layout and fixed captions locally. It fits an 800 × 480 reference into 790 × 460 at a
 10 × 20 offset. Numbers use the FX Pro fonts. The speed background in PIT is solid to limit redraw cost.
 The optional crest comes from a local file. The repository includes no game textures, dashboard downloads or badges.
+Fixed titles on a common background share a picture. Separate frames keep their own titles to preserve the dividers.
+On Enhanced 0.8.11, `WideTiles` reduces the number of pictures needed to restore a complete page. The dash also
+supports drawing without screen RAM, with less detail in the labels.
 
 - The dash requests 60 updates per second. Gear and selector changes can appear on the next update. Speed and RPM
   sample at 30 Hz on track, speed at 20 Hz in PIT, and most other values at 10 Hz. Actual throughput depends on

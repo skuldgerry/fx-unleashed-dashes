@@ -4,6 +4,11 @@
 RACE1 and QUALI share the driving instruments. The pit display and ignition sequence
 are automatic. See docs/temerario-gt3.md for measured bindings and reference notes.
 """
+from base64 import b64encode
+from io import BytesIO
+
+from PIL import Image, ImageFont, ImageDraw
+
 from dashkit import BLACK, WHITE, Dash
 
 PANEL, EDGE, MUTED = "#101113", "#4C4D50", "#D5D5D5"
@@ -13,6 +18,8 @@ d = Dash("gt3-iracing", "lamborghini-temerario-gt3-iracing", "iRacing - Lamborgh
          "Temerario GT3. RACE1 and QUALI, automatic pit view and 60 Hz gear and warning checks. "
          "Pressure in bar, speed in km/h, temperatures in C. Tyre data can be stale between stops.")
 d.pages = ["RACE1", "QUALI"]
+d.wide_tiles = True
+caption_groups = {}
 race, quali = {"Visible": "page:0"}, {"Visible": "page:1"}
 
 RAW = "DataCorePlugin.GameRawData.Telemetry."
@@ -39,18 +46,20 @@ def stops(key, *points):
 
 
 def panel(name, x, y, w, h, fill=PANEL, **when):
-    d.add(Type="box", Name=name+" frame", X=x, Y=y, W=w, H=h, Fill=fill, Color=EDGE, Border=1, **when)
+    if when.get("Visible"):
+        # Two solid rectangles restore a panel in two screen commands.
+        d.add(Type="rect",Name=name+" frame",X=x,Y=y,W=w,H=h,Color=EDGE,**when)
+        d.add(Type="rect",Name=name+" panel",X=x+1,Y=y+1,W=w-2,H=h-2,Color=fill,**when)
+    else:
+        d.add(Type="box", Name=name+" frame", X=x, Y=y, W=w, H=h, Fill=fill, Color=EDGE, Border=1, **when)
 
 
-def text(name, caption, x, y, w, h=32, font=94, color=MUTED, **when):
+def text(name, caption, x, y, w, h=32, font=94, color=MUTED, group=None, **when):
     # A caption is fixed ink. Draw its glyphs once at build time instead of squeezing
     # a limited device font into a narrow selector. Live values stay native text.
     if name == "Pit":
         d.label(name,caption,x,y,w,h=h,font=font,color=color,**when)
         return
-    from PIL import Image, ImageFont, ImageDraw
-    from base64 import b64encode
-    from io import BytesIO
     px = 17 if font == 107 else (23 if h >= 38 else 20)
     if caption in ("QUALI","RACE1"):
         px = 24
@@ -66,12 +75,37 @@ def text(name, caption, x, y, w, h=32, font=94, color=MUTED, **when):
     width,height = c-a, f-b
     canvas = Image.new("RGBA",(width,height),(0,0,0,0))
     ImageDraw.Draw(canvas).text((-a,-b),caption,fill=color,font=face)
+    # Each group lives inside one flat panel. Keep separate pictures across borders:
+    # compressing different backgrounds into a strip can tint the thin dividers.
+    x += (w-width)//2
+    y += (h-height)//2
+    if group:
+        caption_groups.setdefault(group,[]).append((canvas,x,y,when))
+        return
+    tag = "caption-"+caption.replace("/","-").replace(" ","-")+"-"+str(px)+"-"+color.lstrip("#")
+    put_caption(name,tag,canvas,x,y,when)
+
+
+def put_caption(name,tag,canvas,x,y,when):
     buf = BytesIO()
     canvas.save(buf,"PNG",optimize=True)
-    tag = "caption-"+caption.replace("/","-").replace(" ","-")+"-"+str(px)+"-"+color.lstrip("#")
     d.images[tag] = b64encode(buf.getvalue()).decode("ascii")
-    d.add(Type="image",Name=name+" label",X=x+(w-width)//2,Y=y+(h-height)//2,W=width,H=height,
-          Image=tag,Block=3 if when.get("Visible") else 1,MaxColors=3,**when)
+    d.add(Type="image",Name=name+" label",X=x,Y=y,W=canvas.width,H=canvas.height,
+          Image=tag,Block=2 if when.get("Visible") else 1,MaxColors=2 if when.get("Visible") else 3,**when)
+
+
+def finish_captions(group):
+    items = caption_groups.pop(group)
+    when = items[0][3]
+    assert all(flags == when for _,_,_,flags in items)
+    left = min(x for _,x,_,_ in items)
+    top = min(y for _,_,y,_ in items)
+    width = max(x + part.width for part,x,_,_ in items) - left
+    height = max(y + part.height for part,_,y,_ in items) - top
+    strip = Image.new("RGBA",(width,height))
+    for part,x,y,_ in items:
+        strip.alpha_composite(part,dest=(x-left,y-top))
+    put_caption(group,"caption-"+group.replace(" ","-"),strip,left,top,when)
 
 
 def value(name, key, x, y, w, h, font, preview, samples=("88",), fmt="0", ink=WHITE, bg=PANEL, rate=10, **extra):
@@ -131,8 +165,8 @@ def pressure_grid(x, y, w, h, pit=False, **when):
               "1.59" if pit else ("1.82","1.83","1.84","1.82")[i],["2.88"],"0.00",ICE,**when)
 
 
-def pair(tag,caption,bind,x,y,w,pv,fmt="0",sample="888",ink=WHITE,**when):
-    text(tag,caption,x+4,y,w//2+9,43,94,MUTED,**when)
+def pair(tag,caption,bind,x,y,w,pv,fmt="0",sample="888",ink=WHITE,group=None,**when):
+    text(tag,caption,x+4,y,w//2+9,43,94,MUTED,group=group,**when)
     value(tag,bind,x+w//2+18,y,w//2-24,43,116 if fmt != "text" else 22,pv,[sample],fmt,ink,**when)
 
 
@@ -157,18 +191,21 @@ value("Gear","gearText",282,140,225,173,84,"3",["8","N","R"],"text",bg=CORE,rate
 value("RPM","rpm",282,320,225,55,110,"6850",["18888"],bg=CORE,rate=30)
 pressure_grid(3,82,271,179)
 panel("Fuel",3,264,271,113,**race)
-pair("Previous fuel","FUEL OLD","fuelLastLap",3,270,271,"2.87","0.00","88.88",**race)
-pair("Fuel level","FUEL STN","fuel",3,323,271,"47.2","0.0","188.8",**race)
+pair("Previous fuel","FUEL OLD","fuelLastLap",3,270,271,"2.87","0.00","88.88",group="Fuel",**race)
+pair("Fuel level","FUEL STN","fuel",3,323,271,"47.2","0.0","188.8",group="Fuel",**race)
+finish_captions("Fuel")
 panel("Engine",515,82,272,201,**race)
 for i,(cap,key,pv,fmt,wide,fg) in enumerate((
         ("TMOT","waterTemp","84","0","188",ICE), ("TINT","prop:"+RAW+"IntakeAirTemp","30","0","188",GREEN),
         ("TOIL","oilTemp","92","0","188",ICE), ("POIL","prop:"+RAW+"OilPress","4.4","0.0","18.8",GREEN))):
-    pair(cap,cap,key,515,89+47*i,272,pv,fmt,wide,fg,**race)
+    pair(cap,cap,key,515,89+47*i,272,pv,fmt,wide,fg,group="Engine",**race)
+finish_captions("Engine")
 panel("Qualifying",515,82,272,179,**quali)
 for i,(cap,key,pv,fmt,wide) in enumerate((
         ("BAL","brakeBias","58.1","0.0","88.8"),("LAP","lap","5","0","888"),
         ("TYRE",TYRE,"DRY","text","WET"),("FUEL","fuel","12.4","0.0","188.8"))):
-    pair("Qualifying "+cap,cap,key,515,85+43*i,272,pv,fmt,wide,**quali)
+    pair("Qualifying "+cap,cap,key,515,85+43*i,272,pv,fmt,wide,group="Qualifying",**quali)
+finish_captions("Qualifying")
 for x,cap,key,pv in ((515,"POS",POS,"3"),(606,"INC","prop:"+RAW+"PlayerCarMyIncidentCount","0"),
                      (697,"LAPS","fuelRemainingLaps","16")):
     panel(cap,x,289,89,88)
@@ -216,8 +253,9 @@ value("Pit gear","gearText",313,235,165,120,117,"N",["8","N","R"],"text",bg=CORE
 panel("Pit status",660,111,72,165,**pit)
 panel("Pit auxiliaries",504,304,248,74,**pit)
 for i,caption in enumerate(("WIPER","FAN","A/C")):
-    text("Pit "+caption,caption,505+i*82,309,81,27,107,WHITE,**pit)
-    text("Pit "+caption+" unavailable","--",505+i*82,342,81,30,107,WHITE,**pit)
+    text("Pit "+caption,caption,505+i*82,309,81,27,107,WHITE,group="Auxiliary",**pit)
+    text("Pit "+caption+" unavailable","--",505+i*82,342,81,30,107,WHITE,group="Auxiliary",**pit)
+finish_captions("Auxiliary")
 selectors(True,**pit)
 panel("Pit ID",286,384,74,73,**pit)
 value("Pit set","prop:"+RAW+"PlayerTireCompound",288,404,70,32,101,"ID 0",["ID 0"],"'ID '0",**pit)
@@ -238,4 +276,5 @@ if badge("Startup crest",395,149,150,**boot):
 else:
     text("Brand","LAMBORGHINI",130,170,530,80,90,"#F3D077",**boot)
 text("Division","SQUADRA CORSE",245,300,300,27,107,"#F3D077",**boot)
+assert not caption_groups
 d.save()

@@ -77,6 +77,7 @@ class Dash:
         self.instruments = instruments
         self.name, self.description = name, description
         self.pages = []
+        self.wide_tiles = False
         self.els = []
         self.images = {}        # name -> PNG in base64, for image elements
         self.local_images = {}  # the same, for the local version only (logos)
@@ -228,6 +229,8 @@ class Dash:
              "Description": self.description, "Elements": els}
         if self.pages:
             d.update(FormatVersion=3, Pages=self.pages, PagedBindings=True)
+        if self.wide_tiles:
+            d["WideTiles"] = True
         set_refresh_rates(d, self.instruments)
         images = dict(self.images, **(self.local_images if variant == "logo" else {}))
         if images:
