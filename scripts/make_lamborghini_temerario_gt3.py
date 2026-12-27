@@ -236,15 +236,22 @@ text("Pit use","FCONS",49,100,125,34,94,WHITE,**pit)
 d.add(Type="rect",Name="Consumption line",X=48,Y=138,W=127,H=1,Color=EDGE,**pit)
 value("Pit consumption",consumption,49,141,125,55,110,"0.0",["88.8"],"0.0",**pit)
 pressure_grid(47,203,241,175,True,**pit)
-panel("Pit speed",304,51,183,156,"#216A21",**pit)
-hazard = dict(Visible=[PIT,f"ncalc:({PIT_SPEED[6:]})=2"], PreviewVisible=False)
-for tag,state,paper in (("Pit",pit,"#216A21"),("Excess",hazard,"#BB171A")):
-    if tag=="Excess":
-        d.add(Type="rect",Name="Speed excess",X=305,Y=52,W=181,H=154,Color=paper,**state)
-    value(tag+" offset",f"ncalc:if(({LIMIT})>0,round(max(0,isnull([SpeedKmh],0)-({LIMIT})),0),'-')",
-          409,53,72,32,101,"0",["188"],bg=paper,align="right",**state)
-    value(tag+" speed","speed",310,85,171,76,122,"0",["388"],empty="0",bg=paper,rate=20,**state)
-    value(tag+" limit",PIT_LIMIT,310,161,171,45,96,"60",["188"],bg=paper,**state)
+# The pit background follows speed continuously. A separate excess overlay can
+# be switched off by the showcase while the car is already over the limit.
+d.add(Type="rect",Name="Pit speed frame",X=304,Y=51,W=183,H=156,Color=EDGE,**pit)
+# The public file also works on the standard plugin. Read its three values
+# together on the formula clock. The local Enhanced build reads a live sample.
+excess = f"ncalc:if(({LIMIT})>0,round(max(0,isnull([SpeedKmh],0)-({LIMIT})),0),'-')"
+for variant, speed, gap, limit, colour in (
+        ("text","ncalc:isnull([SpeedKmh],0)",excess,PIT_LIMIT,
+         stops(PIT_SPEED,(0,"#27292C"),(1,"#216A21"),(2,"#BB171A"))),
+        ("logo","speed","pitSpeedExcess","pitSpeedLimit",
+         stops("pitSpeeding",(0,"#216A21"),(1,"#BB171A")))):
+    show = dict(pit,_variant=variant)
+    d.add(Type="rect",Name="Pit speed panel",X=305,Y=52,W=181,H=154,Color="#27292C",**colour,**show)
+    value("Pit offset",gap,409,53,72,32,101,"0",["188"],bg=None,rate=20,align="right",**show)
+    value("Pit speed",speed,310,85,171,76,122,"0",["388"],empty="0",bg=None,rate=20,**show)
+    value("Pit limit",limit,310,161,171,45,96,"60",["188"],bg=None,**show)
 panel("Pit gear",304,211,183,167,CORE,**pit)
 d.add(Type="gradient",Name="Gear top",X=305,Y=212,W=181,H=22,Colors=["#2E3032",CORE],**pit)
 d.add(Type="gradient",Name="Gear base",X=305,Y=356,W=181,H=21,Colors=[CORE,"#08090A"],**pit)

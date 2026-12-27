@@ -24,14 +24,18 @@ On Enhanced 0.8.11, `WideTiles` reduces the number of pictures needed to restore
 supports drawing without screen RAM, with less detail in the labels.
 
 - The dash requests 60 updates per second. Gear and selector changes can appear on the next update. Speed and RPM
-  sample at 30 Hz on track, speed at 20 Hz in PIT, and most other values at 10 Hz. Actual throughput depends on
+  sample at 30 Hz on track. The local Enhanced variant samples speed and excess together at 20 Hz in PIT.
+  The public file reads the pit instruments together on the formula clock, typically 10 Hz. Actual throughput depends on
   telemetry, USB transfers and screen work.
 - The observed car publishes one TC setting. TCLAT and TCGRIP show that selector. APS follows
   `dcThrottleShape`. ABS and TC activity change their selector colours when available.
 - Pressures are converted from the SimHub unit to bar. Tyre data can remain unchanged between pit stops.
   Compound IDs 0 and 1 map to DRY and WET. Configure SimHub for metric speed, fuel and temperature.
 - The pit limit comes from `WeekendInfo.TrackPitSpeedLimit`. A limit in mph is converted to km/h. A valid limit
-  turns the speed field red when exceeded. With no limit available, the limit and excess fields show dashes.
+  turns the speed field red when exceeded. The speed and excess refresh together. The warning colour follows
+  speed even in the overlay demo. With no limit available the field is grey and the limit and excess show dashes.
+  The local file requires Enhanced 0.8.11 with `pitSpeedLimit`, `pitSpeedExcess` and `pitSpeeding`. It compares
+  unrounded speeds, including limits in mph, and displays the gap between the rounded readings in km/h.
 - TINT expects `IntakeAirTemp`. It stays empty when unavailable. The observed data did not supply the three
   auxiliary settings in PIT. Their labels show placeholders. Lap and fuel predictions need enough recorded running.
 

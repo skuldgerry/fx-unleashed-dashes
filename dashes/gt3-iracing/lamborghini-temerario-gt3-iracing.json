@@ -1835,7 +1835,22 @@
       "Y": 52,
       "W": 181,
       "H": 154,
-      "Color": "#216A21",
+      "Color": "#27292C",
+      "ColorBind": "ncalc:if((if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))>0,if(isnull([SpeedKmh],0)>(if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0))),2,1),0)",
+      "ColorStops": [
+        {
+          "Value": 0,
+          "Color": "#27292C"
+        },
+        {
+          "Value": 1,
+          "Color": "#216A21"
+        },
+        {
+          "Value": 2,
+          "Color": "#BB171A"
+        }
+      ],
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false
     },
@@ -1858,8 +1873,7 @@
       "Empty": "-",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false,
-      "UpdateHz": 10,
-      "Background": "#216A21"
+      "UpdateHz": 20
     },
     {
       "Type": "value",
@@ -1868,7 +1882,7 @@
       "Y": 85,
       "W": 171,
       "H": 76,
-      "Bind": "speed",
+      "Bind": "ncalc:isnull([SpeedKmh],0)",
       "Format": "0",
       "Font": 122,
       "Color": "#FFFFFF",
@@ -1880,8 +1894,7 @@
       "Empty": "0",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false,
-      "UpdateHz": 20,
-      "Background": "#216A21"
+      "UpdateHz": 20
     },
     {
       "Type": "value",
@@ -1902,97 +1915,7 @@
       "Empty": "-",
       "Visible": "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
       "PreviewVisible": false,
-      "UpdateHz": 10,
-      "Background": "#216A21"
-    },
-    {
-      "Type": "rect",
-      "Name": "Speed excess",
-      "X": 305,
-      "Y": 52,
-      "W": 181,
-      "H": 154,
-      "Color": "#BB171A",
-      "Visible": [
-        "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-        "ncalc:(if((if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))>0,if(isnull([SpeedKmh],0)>(if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0))),2,1),0))=2"
-      ],
-      "PreviewVisible": false
-    },
-    {
-      "Type": "value",
-      "Name": "Excess offset",
-      "X": 409,
-      "Y": 53,
-      "W": 72,
-      "H": 32,
-      "Bind": "ncalc:if((if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))>0,round(max(0,isnull([SpeedKmh],0)-(if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))),0),'-')",
-      "Format": "0",
-      "Font": 101,
-      "Color": "#FFFFFF",
-      "Align": "right",
-      "Samples": [
-        "188"
-      ],
-      "PreviewText": "0",
-      "Empty": "-",
-      "Visible": [
-        "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-        "ncalc:(if((if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))>0,if(isnull([SpeedKmh],0)>(if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0))),2,1),0))=2"
-      ],
-      "PreviewVisible": false,
-      "UpdateHz": 10,
-      "Background": "#BB171A"
-    },
-    {
-      "Type": "value",
-      "Name": "Excess speed",
-      "X": 310,
-      "Y": 85,
-      "W": 171,
-      "H": 76,
-      "Bind": "speed",
-      "Format": "0",
-      "Font": 122,
-      "Color": "#FFFFFF",
-      "Align": "center",
-      "Samples": [
-        "388"
-      ],
-      "PreviewText": "0",
-      "Empty": "0",
-      "Visible": [
-        "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-        "ncalc:(if((if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))>0,if(isnull([SpeedKmh],0)>(if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0))),2,1),0))=2"
-      ],
-      "PreviewVisible": false,
-      "UpdateHz": 20,
-      "Background": "#BB171A"
-    },
-    {
-      "Type": "value",
-      "Name": "Excess limit",
-      "X": 310,
-      "Y": 161,
-      "W": 171,
-      "H": 45,
-      "Bind": "ncalc:if((if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))>0,if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)),'-')",
-      "Format": "0",
-      "Font": 96,
-      "Color": "#FFFFFF",
-      "Align": "center",
-      "Samples": [
-        "188"
-      ],
-      "PreviewText": "60",
-      "Empty": "-",
-      "Visible": [
-        "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0",
-        "ncalc:(if((if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0)))>0,if(isnull([SpeedKmh],0)>(if(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')!=isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' mph','')*1.609344,0),round(replace(isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph'),' kph',''),0))),2,1),0))=2"
-      ],
-      "PreviewVisible": false,
-      "UpdateHz": 10,
-      "Background": "#BB171A"
+      "UpdateHz": 10
     },
     {
       "Type": "rect",
