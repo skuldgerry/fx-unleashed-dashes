@@ -1,6 +1,6 @@
 """dashkit.py - the parts shared by the generators of the from-scratch dashes (make_*.py).
 
-A dash is only the screen's own shapes and text. The fonts are the ones chosen on the wheel: 94 (32 px) for labels,
+Most fields use the screen's own shapes and text. Typical fonts are 94 (32 px) for labels and
 110 (50 px) for numbers. A box with a label and a value needs 88 px of height (frame 2 + label 32 + value 50 + gap 2 +
 frame 2); a box with only a value, 58 px: below that the text's band touches the lines and flickers.
 """
@@ -76,6 +76,7 @@ class Dash:
         self.out = ROOT / "dashes" / folder / f"{ident}.json"
         self.instruments = instruments
         self.name, self.description = name, description
+        self.pages = []
         self.els = []
         self.images = {}        # name -> PNG in base64, for image elements
         self.local_images = {}  # the same, for the local version only (logos)
@@ -199,8 +200,8 @@ class Dash:
                 text("model (logo)", 300, NUM_H, NUM, model, variant="logo")
                 text("state (logo)", 376, LABEL_H, LABEL, line, color, variant="logo")
 
-    def _logo(self, key):
-        """Reads reference/logos/<key>.png, fits it in 420 x 250 on black and keeps it for the local version."""
+    def _logo(self, key, size=(420, 250)):
+        """Fit a local badge on black. Keep image data out of the public version."""
         path = ROOT / "reference" / "logos" / f"{key}.png"
         if not path.exists():
             return None
@@ -210,7 +211,7 @@ class Dash:
         sys.path.insert(0, str(ROOT / ".deps" / "pylib"))   # Pillow, installed for the project only
         from PIL import Image
         im = Image.open(path).convert("RGBA")
-        im.thumbnail((420, 250), Image.LANCZOS)
+        im.thumbnail(size, Image.LANCZOS)
         flat = Image.new("RGB", im.size, BLACK)
         flat.paste(im, mask=im.split()[3])
         buf = io.BytesIO()
@@ -225,6 +226,8 @@ class Dash:
         els = [{k: v for k, v in e.items() if k != "_variant"} for e in self.els if e.get("_variant") != other]
         d = {"FormatVersion": 2, "Id": self.out.stem, "Name": self.name, "Author": "skuldgerry",
              "Description": self.description, "Elements": els}
+        if self.pages:
+            d.update(FormatVersion=3, Pages=self.pages, PagedBindings=True)
         set_refresh_rates(d, self.instruments)
         images = dict(self.images, **(self.local_images if variant == "logo" else {}))
         if images:

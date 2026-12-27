@@ -6,7 +6,7 @@
 # with SimHub CLOSED; it keeps a copy next to it first (.bak-<date>).
 # It never touches a car that already has dashes, or anything else in the settings.
 #
-# The car ids are those of the car light database the plugin uses (never invented).
+# Use the car IDs from the plugin's light database or the simulator's session data.
 param(
     [switch]$WhatIf,
     # id of a dash to make the default dash (first in the list); empty = leave it
@@ -26,6 +26,7 @@ $cars = [ordered]@{
     'mclaren720sgt3'    = @('McLaren 720S GT3', 'lmgt3-mclaren-720s-iracing')
     'audir8lmsevo2gt3'  = @('Audi R8 LMS EVO II GT3', 'audi-r8-lms-gt3-iracing')
     'lamborghinievogt3' = @('Lamborghini Huracan GT3 EVO', 'lamborghini-huracan-gt3-iracing')
+    'lamborghinitemerariogt3' = @('Lamborghini Temerario GT3', 'lamborghini-temerario-gt3-iracing')
     'chevyvettez06rgt3' = @('Chevrolet Corvette Z06 GT3.R', 'corvette-z06-gt3r-iracing')
 }
 
