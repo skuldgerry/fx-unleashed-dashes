@@ -7,7 +7,7 @@
 # (mPitState, mVirtualEnergy, mWheelsNN...), so in iRacing some elements stay hidden for good
 # (in the Mercedes-AMG GT3: the gear itself).
 #
-# What changes (only the binds; layout, pictures and credits stay the same):
+# The layout and pictures stay the same. Source credits the original dashboard.
 #   1. LMU properties with an iRacing/SimHub equivalent are swapped (tyre temperatures and pressures, TC2,
 #      anti-roll bars, delta, yellow flag per sector);
 #   2. the remaining LMU-only properties become isnull([P], neutral value) inside conditions and formulas, so the
@@ -19,7 +19,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Dash,
     [string]$Out,
     [string]$Id,
-    [string]$Author = 'skuldgerry'
+    [string]$Author = 'Skuldgerry'
 )
 $ErrorActionPreference = 'Stop'
 
@@ -133,10 +133,17 @@ foreach ($e in $j.Elements) {
 }
 
 $j.Id = $Id
-# the name and author say this version is ours; the original's credit stays in the author, Source and description
+# Credit the adaptation in Author and preserve the original creator in Source.
 $j.Name = "iRacing - " + ($j.Name -replace '^(iRacing - )+', '' -replace '^LMGT3 ', '' -replace ' \(iRacing\)$', '')
-if ($j.Author -and $j.Author -notmatch [regex]::Escape($Author)) { $j.Author = "$Author (iRacing) / original: $($j.Author)" }
-elseif (-not $j.Author) { $j | Add-Member -NotePropertyName Author -NotePropertyValue "$Author (iRacing)" -Force }
+$credit = ([string]$j.Author -replace '^.+? \(iRacing\) / original: ', '').Trim()
+if ($credit -and $credit -ne $Author -and $credit -ne "$Author (iRacing)") {
+    $creator = $credit -replace ' \([^)]+\)$', ''
+    if ($j.Source -notmatch ('(?<!\w)' + [regex]::Escape($creator) + '(?!\w)')) {
+        $source = if ($j.Source) { "$($j.Source) / $credit" } else { $credit }
+        $j | Add-Member -NotePropertyName Source -NotePropertyValue $source -Force
+    }
+}
+$j | Add-Member -NotePropertyName Author -NotePropertyValue $Author -Force
 $note = "iRacing: LMU-only properties swapped or made neutral (scripts/patch-iracing.ps1). "
 $oldNote = "iRacing: propriedades exclusivas do LMU trocadas ou neutralizadas (scripts/patch-iracing.ps1). "   # earlier copies
 if ("$($j.Description)".StartsWith($oldNote)) { $j.Description = "$($j.Description)".Substring($oldNote.Length) }

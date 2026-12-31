@@ -217,7 +217,7 @@ d.value("Pit limiter speed", "speed", "0", ["388"], "60", 232, 370, 209, h=80, f
 
 # ---- setting-change popups (over the four times) and the start-up sequence
 d.popups(232, 200, 413, 120, ["TC", "ABS", "BB"])
-d.startup("CORVETTE", "Z06 GT3.R", logo="corvette")
+d.startup("CORVETTE", "Z06 GT3.R", logo="corvette", car="corvette")
 
 buf = io.BytesIO()
 # Area averaging keeps the lettering smooth without extra rings around every panel edge.

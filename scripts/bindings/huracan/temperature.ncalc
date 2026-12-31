@@ -1,0 +1,1 @@
+isnull([DataCorePlugin.GameRawData.Telemetry.@wheel@tempM],isnull([DataCorePlugin.GameRawData.Telemetry.@wheel@tempCM],isnull([TyreTemperature@corner@],0)))

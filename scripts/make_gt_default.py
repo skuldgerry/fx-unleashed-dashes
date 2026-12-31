@@ -12,7 +12,7 @@ Running this again is the only way to change the dash: don't edit the JSON by ha
 """
 import json
 from pathlib import Path
-from dashkit import set_refresh_rates
+from dashkit import AUTHOR, set_refresh_rates
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dashes" / "default" / "gt-default.json"
@@ -140,7 +140,7 @@ dash = {
     "FormatVersion": 2,
     "Id": OUT.stem,
     "Name": "GT default (based on the Lovely Dashboard)",
-    "Author": "skuldgerry",
+    "Author": AUTHOR,
     "Description": "Default dash for any game. Layout after the Lovely Dashboard (Lovely Sim Racing), "
                    "drawn from scratch with shapes and text only.",
     "Elements": els,

@@ -11,6 +11,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+AUTHOR = "Skuldgerry"
 TEL = "DataCorePlugin.GameRawData.Telemetry."
 
 WHITE, BLACK, GREY = "#FFFFFF", "#000000", "#909090"
@@ -44,10 +45,10 @@ def text_width(font, text):
 
 
 def set_refresh_rates(dash, instruments=30):
-    """Run at 60 Hz. Group expensive readouts, leaving gear, overlays and control changes at full rate."""
+    """Set 60 Hz defaults for expensive readouts. Keep explicit rates chosen by the dash."""
     dash["FrameRate"] = 60
     for e in dash["Elements"]:
-        if e["Type"] not in ("value", "bar") or e.get("Visible"):
+        if e["Type"] not in ("value", "bar") or e.get("Visible") or "UpdateHz" in e:
             continue
         bind = e.get("Bind", "")
         if bind in ("rpm", "rpmPercent", "speed"):
@@ -78,6 +79,8 @@ class Dash:
         self.name, self.description = name, description
         self.pages = []
         self.wide_tiles = False
+        self.native_background = False
+        self.explicit_rates = False
         self.els = []
         self.images = {}        # name -> PNG in base64, for image elements
         self.local_images = {}  # the same, for the local version only (logos)
@@ -167,9 +170,9 @@ class Dash:
                 self.value(f"{key} popup value", bind, fmt, samples, samples[0], x + 6 + half, y + (h - NUM_H) // 2,
                            half, Background=fill, **v)
 
-    def startup(self, brand, model, logo=None):
+    def startup(self, brand, model, logo=None, *, car=None):
         """The start-up sequence, as in the converted dashes: the whole screen with the car while the ignition is off,
-        and for 2 s after it comes on.
+        and during the model-specific ignition sequence.
         logo = the name of a file in reference/logos/<logo>.png (outside git: logos are other people's marks).
         If it exists, the dash is saved in two versions: the repository's, text only, and out/local/'s with the logo,
         which is the one installed (see save).
@@ -177,9 +180,13 @@ class Dash:
         brand_font, brand_h = next(((f, fh) for f, fh in ((47, 112), (19, 90), (90, 80), (99, 64))
                                     if text_width(f, brand) <= 760), (99, 64))
         picture = self._logo(logo) if logo else None
+        off, boot = ("ncalc:![EngineIgnitionOn]", "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]")
+        if car:
+            from gt3 import ignition
+            off, boot = ignition(car)
         for key, cond, line, color in (
-                ("Ignition off", "ncalc:![EngineIgnitionOn]", "IGNITION OFF", GREY),
-                ("Startup", "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]", "SYSTEM CHECK", "#30FF40")):
+                ("Standby", off, "STANDBY", GREY),
+                ("Startup", boot, "SYSTEM CHECK", "#30FF40")):
             v = dict(Visible=cond, PreviewVisible=False)
             self.add(Type="rect", Name=f"{key} background", X=0, Y=0, W=790, H=460, Color=BLACK, **v)
 
@@ -225,13 +232,18 @@ class Dash:
         """Saves one version's elements: "text" (repository) or "logo" (local)."""
         other = "logo" if variant == "text" else "text"
         els = [{k: v for k, v in e.items() if k != "_variant"} for e in self.els if e.get("_variant") != other]
-        d = {"FormatVersion": 2, "Id": self.out.stem, "Name": self.name, "Author": "skuldgerry",
+        d = {"FormatVersion": 2, "Id": self.out.stem, "Name": self.name, "Author": AUTHOR,
              "Description": self.description, "Elements": els}
         if self.pages:
             d.update(FormatVersion=3, Pages=self.pages, PagedBindings=True)
         if self.wide_tiles:
             d["WideTiles"] = True
-        set_refresh_rates(d, self.instruments)
+        if self.native_background:
+            d["NativeBackground"] = True
+        if self.explicit_rates:
+            d["FrameRate"] = 60
+        else:
+            set_refresh_rates(d, self.instruments)
         images = dict(self.images, **(self.local_images if variant == "logo" else {}))
         if images:
             d["Images"] = images

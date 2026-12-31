@@ -1,0 +1,1 @@
+(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],1)!=0) and (isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],1)!=2) and (isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],1)!=3)

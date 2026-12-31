@@ -2,7 +2,7 @@
   "FormatVersion": 2,
   "Id": "audi-r8-lms-gt3-iracing",
   "Name": "iRacing - Audi R8 LMS GT3",
-  "Author": "skuldgerry",
+  "Author": "Skuldgerry",
   "Description": "Replica of the Audi R8 LMS EVO II GT3's display in iRacing, made from iRacing's manual. Shapes and text only.",
   "Elements": [
     {
@@ -1166,18 +1166,18 @@
     },
     {
       "Type": "rect",
-      "Name": "Ignition off background",
+      "Name": "Standby background",
       "X": 0,
       "Y": 0,
       "W": 790,
       "H": 460,
       "Color": "#000000",
-      "Visible": "ncalc:![EngineIgnitionOn]",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<3);",
       "PreviewVisible": false
     },
     {
       "Type": "label",
-      "Name": "Ignition off brand",
+      "Name": "Standby brand",
       "X": 10,
       "Y": 84,
       "W": 770,
@@ -1186,12 +1186,12 @@
       "Font": 47,
       "Color": "#FFFFFF",
       "Align": "center",
-      "Visible": "ncalc:![EngineIgnitionOn]",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<3);",
       "PreviewVisible": false
     },
     {
       "Type": "label",
-      "Name": "Ignition off model",
+      "Name": "Standby model",
       "X": 10,
       "Y": 230,
       "W": 770,
@@ -1200,21 +1200,21 @@
       "Font": 110,
       "Color": "#FFFFFF",
       "Align": "center",
-      "Visible": "ncalc:![EngineIgnitionOn]",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<3);",
       "PreviewVisible": false
     },
     {
       "Type": "label",
-      "Name": "Ignition off state",
+      "Name": "Standby state",
       "X": 10,
       "Y": 320,
       "W": 770,
       "H": 32,
-      "Text": "IGNITION OFF",
+      "Text": "STANDBY",
       "Font": 94,
       "Color": "#909090",
       "Align": "center",
-      "Visible": "ncalc:![EngineIgnitionOn]",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<3);",
       "PreviewVisible": false
     },
     {
@@ -1225,7 +1225,7 @@
       "W": 790,
       "H": 460,
       "Color": "#000000",
-      "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
+      "Visible": "js:// audi\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<3;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+2:0;}\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
       "PreviewVisible": false
     },
     {
@@ -1239,7 +1239,7 @@
       "Font": 47,
       "Color": "#FFFFFF",
       "Align": "center",
-      "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
+      "Visible": "js:// audi\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<3;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+2:0;}\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
       "PreviewVisible": false
     },
     {
@@ -1253,7 +1253,7 @@
       "Font": 110,
       "Color": "#FFFFFF",
       "Align": "center",
-      "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
+      "Visible": "js:// audi\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<3;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+2:0;}\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
       "PreviewVisible": false
     },
     {
@@ -1267,7 +1267,7 @@
       "Font": 94,
       "Color": "#30FF40",
       "Align": "center",
-      "Visible": "ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]",
+      "Visible": "js:// audi\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<3;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+2:0;}\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
       "PreviewVisible": false
     }
   ],

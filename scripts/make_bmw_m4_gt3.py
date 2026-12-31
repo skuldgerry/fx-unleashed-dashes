@@ -1,99 +1,185 @@
 #!/usr/bin/env python3
-"""make_bmw_m4_gt3.py - writes dashes/gt3-iracing/bmw-m4-gt3-iracing.json.
+"""BMW M4 GT3. All coordinates are on the 790 x 460 active canvas.
 
-A replica of the BMW M4 GT3's display in iRacing (the car's Bosch), from a frame of the sim taken on 2026-10-12
-(reference/iracing/m4-dash-real.png, outside git). iRacing's 2024 manual describes an earlier display: don't use it.
-One page. Drawn with the screen's own shapes and text only, no pictures.
-
-The boxes' positions and widths come from the frame, scaled to the wheel. The heights are 88-90 px instead of the
-original's ~84, because the fonts chosen on the wheel (94 for labels, 110 for numbers, 90 for the speed) need 32 + 50 px
-plus margins. The gear uses font 11 (128 px, bold), by request.
-
-Differences from the real display, because of what iRacing gives as telemetry:
-  - TGEAR (gearbox oil) isn't in the telemetry: the cell shows the oil pressure (POIL);
-  - ALS ("AIR") and MAP ("1") don't move in this car in iRacing: fixed text, like the AC and FAN 1 tags;
-  - MIN: in the car it seems to be the time elapsed in minutes (0 leaving the pits, next to LAP 0). Here it shows the
-    session's minutes; an interpretation, to be confirmed;
-  - the tyre pressures only change in the pits (iRacing doesn't give them on track);
-  - the fuel boxes are wider than the original's, so the label carries the unit ("[L]");
-  - the TC warnings at the sides of the display and the shift lights are LEDs, not part of the dash;
-  - the setting-change popups and the start-up sequence don't exist in the car: they are the same in every
-    from-scratch dash, by request.
-
-Running this again is the only way to change the dash: don't edit the JSON by hand.
+Edit the instruments here, the formula bodies in bindings/m4 and the authored faces
+in faces/m4. The generator embeds both in one portable dashboard.
 """
-from dashkit import CORNERS, NUM, NUM_H, PRESSURE_SAMPLES, TEL, WHITE, Dash, pressure
-
-# the car's display colours, taken from the frame
-ALS_GREY, ALS_CYAN, INK = "#C8C8C8", "#40C0C8", "#101010"
-MAP_RED, TC_BLUE, ABS_GREEN = "#C02830", "#2838C8", "#3C9C44"
-FAN_YELLOW = "#A8C030"
-LIVE_GREEN = "#48C830"      # tyre pressures and gear
-MAGENTA = "#D030D0"
-
-d = Dash("gt3-iracing", "bmw-m4-gt3-iracing", "iRacing - BMW M4 GT3",
-         "Replica of the BMW M4 GT3's display in iRacing, made from a frame of the sim. Shapes and text only.")
+from gt3 import Panel, when
 
 
-def fuel_label(liters, other):
-    """The label with SimHub's fuel unit, like the real display's "[kg]"."""
-    texts = [f"{liters}[L]", f"{other}[KG]", f"{other}[GAL]"]
-    return (f"ncalc:if([FuelUnit]='Liters','{texts[0]}',if([FuelUnit]='Kg','{texts[1]}','{texts[2]}'))", texts)
+d = Panel('m4', 'bmw-m4-gt3-iracing', 'iRacing - BMW M4 GT3',
+          'BMW M4 GT3. DDU 10. km/h, litres, Celsius, bar. Live pressure availability depends on the '
+          'sim. TGEAR shows a dash without a gearbox temperature. ALS, MAP, AC and FAN follow the '
+          'reference.',
+          native=True)
 
+draw = d.draw
 
-def chip(name, text, x, y, w, fill):
-    """A fixed tag with a coloured background and black text (AC, FAN 1)."""
-    d.add(Type="rect", Name=f"{name} background", X=x, Y=y, W=w, H=36, Color=fill)
-    d.label(name, text, x, y + 2, w, color=INK)
+live_pressure = when(d.formula('live-pressure.ncalc'), preview=True)
+cold_pressure = when(d.formula('cold-pressure.ncalc'))
+running = when('ncalc:isnull([EngineIgnitionOn],1)>0', preview=True)
+beam = when(d.formula('beam.js'))
+pit = when('pitLimiter')
+lap_result = when(d.formula('lap-result.js'))
 
+# Live pressure or cold setup, in bar
+draw('box', 'Tyres rim', (6, 2, 242, 196), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Tyres caption', (9, 5, 236, 30), Image='tyres-caption', MaxColors=4, Block=2, **live_pressure)
+draw('image', 'Cold pressure caption', (9, 5, 236, 30), Image='cold-pressure-caption', MaxColors=4, Block=2,
+     **cold_pressure)
+draw('rect', 'Tyres separator', (8, 35, 238, 2), Color='#9A999C')
+draw('value', 'Pressure FL', (14, 52, 108, 52), Color='#5DCD28', Font=110, Align='center',
+     Background='#000000', Bind=d.formula('pressure.js', corner='FrontLeft', wheel='LF'), Format='0.00',
+     UpdateHz=3, Samples=['8.88'], PreviewText='1.59')
+draw('value', 'Pressure FR', (129, 52, 108, 52), Color='#5DCD28', Font=110, Align='center',
+     Background='#000000', Bind=d.formula('pressure.js', corner='FrontRight', wheel='RF'), Format='0.00',
+     UpdateHz=3, Samples=['8.88'], PreviewText='1.59')
+draw('value', 'Pressure RL', (14, 127, 108, 52), Color='#5DCD28', Font=110, Align='center',
+     Background='#000000', Bind=d.formula('pressure.js', corner='RearLeft', wheel='LR'), Format='0.00',
+     UpdateHz=3, Samples=['8.88'], PreviewText='1.59')
+draw('value', 'Pressure RR', (129, 127, 108, 52), Color='#5DCD28', Font=110, Align='center',
+     Background='#000000', Bind=d.formula('pressure.js', corner='RearRight', wheel='RR'), Format='0.00',
+     UpdateHz=3, Samples=['8.88'], PreviewText='1.59')
 
-# ---- left: pressures (green), fuel, temperatures
-d.frame("Tyres", 15, 4, 236, 178)
-d.label("Tyres", "TYRE PRESSURE", 17, 7, 232)
-d.add(Type="rect", Name="Tyres divider", X=15, Y=40, W=236, H=2, Color=WHITE)
-for (n, corner), (x, y) in zip(CORNERS, ((30, 48), (143, 48), (30, 118), (143, 118))):
-    d.value(f"P {n}", pressure(corner), "text", PRESSURE_SAMPLES, "1.59", x, y, 92, color=LIVE_GREEN)
-d.cell("Lap fuel", fuel_label("LAP FUEL ", "LAP FUEL "), 15, 184, 205, 90, "fuelLastLap", "0.00", ["18.88"], "0.00")
-d.cell("Fuel", fuel_label("FUEL REMAIN", "FUEL REM "), 15, 276, 205, 90, "fuel", "0.00", ["188.88"], "73.23")
-for name, text, x, bind in (("Water", "TMOT", 15, "waterTemp"), ("Oil", "TOIL", 92, "oilTemp"),
-                            ("Oil pressure", "POIL", 169, "ncalc:[OilPressure]")):
-    d.cell(name, text, x, 368, 74, 90, bind, samples=["188"], preview="78")
+# Last lap and remaining fuel in litres
+draw('box', 'Lap fuel rim', (4, 205, 174, 79), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Lap fuel caption', (7, 208, 168, 23), Image='lap-fuel-caption', MaxColors=4, Block=2,
+     **running)
+draw('value', 'Lap fuel', (8, 231, 166, 51), Color='#F1F1F2', Font=110, Align='center', Background='#000000',
+     Bind=d.formula('lap-fuel.js'), Format='0.00', UpdateHz=30, Empty='0.00', Samples=['18.88'],
+     PreviewText='0.00')
+draw('box', 'Fuel left rim', (4, 289, 174, 79), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Fuel left caption', (7, 292, 168, 23), Image='fuel-left-caption', MaxColors=4, Block=2,
+     **running)
+draw('value', 'Fuel left', (8, 315, 166, 51), Color='#F1F1F2', Font=110, Align='center',
+     Background='#000000', Bind='prop:DataCorePlugin.GameRawData.Telemetry.FuelLevel', Format='0.00',
+     UpdateHz=4, Samples=['188.88'], PreviewText='98.00')
 
-# ---- middle: gear (green, bold), speed, the AC and FAN tags
-d.label("Gear", "GEAR", 300, 8, 154)
-d.value("Gear", "gearText", "text", ["8", "N", "R"], "2", 300, 42, 154, h=130, font=11, color=LIVE_GREEN, empty="N")
-d.value("Speed", "speed", "0", ["388"], "109", 290, 178, 260, h=84, font=90)
-chip("AC", "AC", 226, 328, 70, ALS_CYAN)
-chip("Fan", "FAN 1", 300, 328, 92, FAN_YELLOW)
+# Temperatures
+draw('box', 'Engine rim', (4, 375, 76, 80), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Engine caption', (7, 378, 70, 22), Image='engine-caption', MaxColors=4, Block=2, **running)
+draw('value', 'Engine', (7, 402, 70, 49), Color='#F1F1F2', Font=44, Align='center', Background='#000000',
+     Bind='waterTemp', UpdateHz=2, Samples=['188'], PreviewText='78')
+draw('box', 'Oil rim', (84, 375, 76, 80), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Oil caption', (87, 378, 70, 22), Image='oil-caption', MaxColors=4, Block=2, **running)
+draw('value', 'Oil', (87, 402, 70, 49), Color='#F1F1F2', Font=44, Align='center', Background='#000000',
+     Bind='oilTemp', UpdateHz=2, Samples=['188'], PreviewText='85')
+draw('box', 'Transmission rim', (164, 375, 76, 80), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Transmission caption', (167, 378, 70, 22), Image='transmission-caption', MaxColors=4, Block=2,
+     **running)
+draw('value', 'Transmission', (167, 402, 70, 49), Color='#F1F1F2', Font=44, Align='center',
+     Background='#000000', Bind='prop:DataCorePlugin.GameRawData.Telemetry.GearboxOilTemp', UpdateHz=2,
+     Samples=['188'], PreviewText='-')
 
-# ---- top cells: ALS grey with its label in cyan and "AIR" in black, MAP red, TC blue, ABS green
-d.frame("ALS", 454, 2, 78, 88, fill=ALS_GREY)
-d.add(Type="rect", Name="ALS header", X=456, Y=4, W=74, H=32, Color=ALS_CYAN)
-d.label("ALS", "ALS", 456, 4, 74, color=INK)
-d.label("ALS fixed", "AIR", 456, 36, 74, h=NUM_H, font=NUM, color=INK)
-for name, x, fill, bind, preview in (("MAP", 535, MAP_RED, None, "1"), ("TC", 616, TC_BLUE, "tcLevel", "2"),
-                                     ("ABS", 697, ABS_GREEN, "absLevel", "4")):
-    d.cell(name, name, x, 2, 78, 88, bind, preview=preview, fill=fill)
+# Gear, speed and switches
+draw('image', 'Gear caption', (315, 4, 154, 28), Image='gear-caption', MaxColors=4, Block=2, **running)
+draw('value', 'Gear', (312, 34, 155, 128), Color='#5DCD28', Font=11, Align='center', Background='#000000',
+     Bind='gearText', Format='text', Empty='N', Samples=['N', 'R', '6'], PreviewText='4')
+draw('value', 'Speed', (252, 162, 286, 128), Color='#F1F1F2', Font=95, Align='center', Background='#000000',
+     Bind='speed', UpdateHz=30, Samples=['388'], PreviewText='257')
+draw('image', 'AC', (214, 328, 76, 37), Image='ac', MaxColors=4, Block=2, **running)
+draw('image', 'BEAM', (214, 289, 76, 37), Image='beam', MaxColors=4, Block=2, **beam)
+draw('image', 'Fan', (294, 328, 94, 37), Image='fan', MaxColors=4, Block=2, **running)
+draw('box', 'ALS rim', (468, 2, 77, 84), Color='#9A999C', Fill='#DEDEDF', Border=2)
+draw('image', 'ALS header', (470, 4, 73, 26), Image='als-header', MaxColors=4, Block=2, **running)
+draw('image', 'ALS setting', (470, 31, 73, 51), Image='als-setting', MaxColors=4, Block=2, **running)
 
-# ---- right: difference, last lap, best lap
-d.cell("Delta", "GAIN/LOSS", 560, 92, 215, 90, "delta", "delta", ["+88.88"], "-0.40", empty="-.--")
-d.cell("Last lap", "LAST LAP", 560, 184, 215, 90, "lastLapTime", "laptime", ["8:88.888"], "1:00.000", empty="-:--.---")
-d.cell("Best lap", "BEST LAP", 560, 276, 215, 90, "bestLapTime", "laptime", ["8:88.888"], "1:00.000", empty="-:--.---")
+# Map, traction control and ABS
+draw('box', 'MAP rim', (547, 2, 77, 84), Color='#9A999C', Fill='#D32227', Border=2)
+draw('image', 'MAP caption', (550, 5, 71, 24), Image='map-caption', MaxColors=4, Block=2, **running)
+draw('image', 'MAP setting', (551, 31, 69, 51), Image='map-setting', MaxColors=4, Block=2, **running)
+draw('box', 'TC rim', (626, 2, 77, 84), Color='#9A999C', Fill='#253CCF', Border=2)
+draw('image', 'TC caption', (629, 5, 71, 24), Image='tc-caption', MaxColors=4, Block=2, **running)
+draw('value', 'TC', (630, 30, 69, 52), Color='#F1F1F2', Font=110, Align='center', Background='#253CCF',
+     Bind='tcLevel', Samples=['18'], PreviewText='4')
+draw('box', 'ABS rim', (705, 2, 77, 84), Color='#9A999C', Fill='#3B9E41', Border=2)
+draw('image', 'ABS caption', (708, 5, 71, 24), Image='abs-caption', MaxColors=4, Block=2, **running)
+draw('value', 'ABS', (709, 30, 69, 52), Color='#F1F1F2', Font=110, Align='center', Background='#3B9E41',
+     Bind='absLevel', Samples=['18'], PreviewText='3')
 
-# ---- bottom row: tyre, brake bias, lap, minutes
-d.cell("Tyre", "TYRE", 284, 368, 194, 90, f"ncalc:'TYRE ' + format([{TEL}PlayerTireCompound]+1, '0')", "text", ["TYRE 8"],
-       "TYRE 1", empty="TYRE")
-d.cell("Brake bias", "BRKB", 485, 368, 124, 90, "brakeBias", "0.0", ["88.8"], "52.5")
-d.cell("Lap", "LAP", 615, 368, 78, 90, "completedLaps", samples=["188"], preview="0")
-d.cell("Minutes", "MIN", 698, 368, 77, 90, f"ncalc:truncate([{TEL}SessionTime]/60)", samples=["188"], preview="0")
+# Delta sign, gain or loss and timing
+draw('box', 'Gain rim', (564, 93, 220, 85), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Gain caption', (567, 96, 214, 25), Image='gain-caption', MaxColors=4, Block=2, **running)
+draw('value', 'Delta sign', (570, 122, 41, 52), Color='#F1F1F2', Font=110, Align='center',
+     Background='#000000', Bind=d.formula('delta-sign.ncalc'), Format='text', UpdateHz=10, Empty='',
+     Samples=['-', '+'], PreviewText='-')
+draw('value', 'Gain loss', (615, 122, 158, 52), Color='#F1F1F2', Font=110, Align='right',
+     Background='#000000', Bind=d.formula('gain-loss.ncalc'), Format='time:ss\\:ff', UpdateHz=10,
+     Empty='00:00', Samples=['40:00'], PreviewText='00:32')
+draw('box', 'Last lap rim', (565, 183, 219, 88), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Last lap caption', (568, 186, 213, 25), Image='last-lap-caption', MaxColors=4, Block=2,
+     **running)
+draw('value', 'Last lap', (571, 213, 207, 54), Color='#F1F1F2', Font=110, Align='center',
+     Background='#000000',
+     Bind='ncalc:round(isnull([DataCorePlugin.GameRawData.Telemetry.LapLastLapTime],0)*100,0)/100.0',
+     Format='time:mm\\:ss\\:ff', UpdateHz=4, Empty='00:01:00', Samples=['88:88:88'], PreviewText='08:15:32')
+draw('box', 'Best lap rim', (566, 276, 219, 88), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Best lap caption', (569, 279, 213, 25), Image='best-lap-caption', MaxColors=4, Block=2,
+     **running)
+draw('value', 'Best lap', (571, 306, 207, 54), Color='#F1F1F2', Font=110, Align='center',
+     Background='#000000',
+     Bind='ncalc:round(isnull([DataCorePlugin.GameRawData.Telemetry.LapBestLapTime],0)*100,0)/100.0',
+     Format='time:mm\\:ss\\:ff', UpdateHz=4, Empty='00:01:00', Samples=['88:88:88'], PreviewText='08:15:32')
 
-# ---- pit limiter: the PSL box shows under the cells (the bold gear takes the place on the left)
-PIT = dict(Visible="pitLimiter", PreviewVisible=False)
-d.add(Type="rect", Name="PSL background", X=458, Y=96, W=98, H=58, Color=MAGENTA, **PIT)
-d.add(Type="label", Name="PSL", X=460, Y=100, W=94, H=NUM_H, Text="PSL", Font=NUM, Color=WHITE, Align="center", **PIT)
+# Compound, brake balance and lap counter
+draw('box', 'Compound rim', (282, 372, 197, 86), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Compound caption', (285, 375, 191, 23), Image='compound-caption', MaxColors=4, Block=2,
+     **running)
+draw('image', 'Compound prefix', (296, 401, 106, 50), Image='compound-prefix', MaxColors=4, Block=2,
+     **running)
+draw('value', 'Compound', (409, 400, 56, 52), Color='#F1F1F2', Font=110, Align='center',
+     Background='#000000',
+     Bind='ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.PlayerTireCompound],0)+1', UpdateHz=2,
+     Samples=['8'], PreviewText='1')
+draw('box', 'Bias rim', (487, 372, 125, 86), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Bias caption', (490, 375, 119, 23), Image='bias-caption', MaxColors=4, Block=2, **running)
+draw('value', 'Bias', (492, 400, 115, 52), Color='#F1F1F2', Font=110, Align='center', Background='#000000',
+     Bind='ncalc:truncate([DataCorePlugin.GameRawData.Telemetry.dcBrakeBias]*10)/10.0', Format='0.0',
+     UpdateHz=15, Samples=['88.8'], PreviewText='51.2')
+draw('box', 'Lap rim', (619, 372, 80, 86), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Lap caption', (622, 375, 74, 23), Image='lap-caption', MaxColors=4, Block=2, **running)
+draw('value', 'Lap', (623, 400, 71, 52), Color='#F1F1F2', Font=110, Align='right', Background='#000000',
+     Bind='prop:DataCorePlugin.GameRawData.Telemetry.Lap', UpdateHz=4, Empty='0', Samples=['88'],
+     PreviewText='1')
+draw('box', 'Minutes rim', (703, 372, 82, 86), Color='#9A999C', Fill='#000000', Border=2)
+draw('image', 'Minutes caption', (706, 375, 76, 23), Image='minutes-caption', MaxColors=4, Block=2,
+     **running)
+draw('value', 'Minutes', (707, 399, 73, 53), Color='#F1F1F2', Font=44, Align='right', Background='#000000',
+     Bind=d.formula('minutes.js'), UpdateHz=4, Empty='0', Samples=['188'], PreviewText='5')
 
-# ---- setting-change popups (over the speed) and the start-up sequence
-d.popups(286, 174, 268, 152, ["TC", "ABS", "BB"])
-d.startup("BMW", "M4 GT3", logo="bmw")
+# Speed limiter
+draw('box', 'PSL edge', (469, 92, 77, 46), Color='#9A999C', Fill='#CA21BC', Border=2, **pit)
+draw('image', 'PSL indicator', (472, 95, 71, 40), Image='psl-indicator', MaxColors=4, Block=2, **pit)
+draw('rect', 'Limiter panel', (241, 292, 324, 165), Color='#5DCD28', **pit)
+draw('image', 'Limiter heading', (247, 295, 312, 29), Image='limiter-heading', MaxColors=4, Block=2, **pit)
+draw('value', 'Limiter speed', (246, 327, 314, 128), Color='#060708', Font=95, Align='center',
+     Background='#5DCD28', Bind='speed', UpdateHz=30, Samples=['188'], PreviewText='60', **pit)
 
+# Last lap card
+draw('rect', 'Lap result panel', (564, 93, 220, 180), Color='#B01BAD', **lap_result)
+draw('image', 'Result time heading', (568, 95, 212, 31), Image='result-time-heading', MaxColors=4, Block=2,
+     **lap_result)
+draw('value', 'Result time', (568, 128, 212, 52), Color='#F1F1F2', Font=110, Align='center',
+     Background='#B01BAD',
+     Bind='ncalc:round(isnull([DataCorePlugin.GameRawData.Telemetry.LapLastLapTime],0)*100,0)/100.0',
+     Format='time:mm\\:ss\\:ff', UpdateHz=5, Empty='00:01:00', Samples=['88:88:88'], PreviewText='07:52:38',
+     **lap_result)
+draw('image', 'Result fuel heading', (568, 180, 212, 31), Image='result-fuel-heading', MaxColors=4, Block=2,
+     **lap_result)
+draw('value', 'Result fuel', (568, 213, 212, 53), Color='#F1F1F2', Font=110, Align='center',
+     Background='#B01BAD', Bind=d.formula('lap-fuel.js'), Format='0.00', UpdateHz=10, Empty='0.00',
+     Samples=['88.88'], PreviewText='13.48', **lap_result)
+
+# One popup shared by the three selectors
+draw('popup', 'Driver setting', (4, 37, 249, 167), Color='#F1F1F2', Font=2,
+     Watch=[{'Bind': 'absLevel', 'Label': 'ABS', 'Color': '#3B9E41', 'Format': '0'},
+            {'Bind': 'tcLevel', 'Label': 'TC', 'Color': '#253CCF', 'Format': '0'},
+            {'Bind': 'ncalc:truncate([DataCorePlugin.GameRawData.Telemetry.dcBrakeBias]*10)/10.0',
+             'Label': 'BRKB',
+             'Color': '#C15700',
+             'Format': '0.0',
+             'ValueFont': 35}], Duration=1.0, ValueFont=117)
+
+# Keep the power masks above every data field and popup.
+d.startup("BMW", "M4 GT3", logo="bmw", car="m4")
 d.save()

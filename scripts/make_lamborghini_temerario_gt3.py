@@ -1,287 +1,522 @@
 #!/usr/bin/env python3
-"""Build a native FX Pro dash for iRacing's Lamborghini Temerario GT3.
+"""Lamborghini Temerario GT3. All coordinates are on the 790 x 460 active canvas.
 
-RACE1 and QUALI share the driving instruments. The pit display and ignition sequence
-are automatic. See docs/temerario-gt3.md for measured bindings and reference notes.
+Edit the instruments here, the formula bodies in bindings/tem and the authored faces
+in faces/tem. The generator embeds both in one portable dashboard.
 """
-from base64 import b64encode
-from io import BytesIO
-
-from PIL import Image, ImageFont, ImageDraw
-
-from dashkit import BLACK, WHITE, Dash
-
-PANEL, EDGE, MUTED = "#101113", "#4C4D50", "#D5D5D5"
-ICE, GREEN, AMBER, RED = "#70E1D2", "#9EDD5A", "#FFB641", "#FF4545"
-CORE = "#18191B"
-d = Dash("gt3-iracing", "lamborghini-temerario-gt3-iracing", "iRacing - Lamborghini Temerario GT3",
-         "Temerario GT3. RACE1 and QUALI, automatic pit view and 60 Hz gear and warning checks. "
-         "Pressure in bar, speed in km/h, temperatures in C. Tyre data can be stale between stops.")
-d.pages = ["RACE1", "QUALI"]
-d.wide_tiles = True
-caption_groups = {}
-race, quali = {"Visible": "page:0"}, {"Visible": "page:1"}
-
-RAW = "DataCorePlugin.GameRawData.Telemetry."
-PIT = "ncalc:isnull([PitLimiterOn],0)>0 or isnull([IsInPitLane],0)>0"
-LIMIT_RAW = "isnull([DataCorePlugin.GameRawData.SessionData.WeekendInfo.TrackPitSpeedLimit],'0 kph')"
-LIMIT = (f"if(replace({LIMIT_RAW},' mph','')!={LIMIT_RAW},"
-         f"round(replace({LIMIT_RAW},' mph','')*1.609344,0),round(replace({LIMIT_RAW},' kph',''),0))")
-PIT_LIMIT = f"ncalc:if(({LIMIT})>0,{LIMIT},'-')"
-PIT_SPEED = f"ncalc:if(({LIMIT})>0,if(isnull([SpeedKmh],0)>({LIMIT}),2,1),0)"
-COMPOUND = f"isnull([{RAW}PlayerTireCompound],-1)"
-TYRE = f"ncalc:if({COMPOUND}=0,'DRY',if({COMPOUND}=1,'WET','-'))"
-POS = "ncalc:if(isnull([Position],0)>0,[Position],'-')"
+from gt3 import Panel, when
 
 
-def pressure_bar(corner):
-    p = f"isnull([TyrePressure{corner}],0)"
-    k = "isnull([TyrePressureUnit],'')"
-    return (f"ncalc:if({p}>0,if({k}='Psi',{p}*0.06894757,"
-            f"if({k}='Kpa' or {k}='kPa',{p}/100,if({k}='Bar' or {k}='bar',{p},'-'))),'-')")
+d = Panel('tem', 'lamborghini-temerario-gt3-iracing', 'iRacing - Lamborghini Temerario GT3',
+          'Temerario GT3 · iRacing follows RACE1 and QUALI. Manual QUALI retained. PIT only with the '
+          'limiter. Metric units, bar.',
+          pages=['iRacing', 'QUALI'], wide=True)
 
+draw = d.draw
 
-def stops(key, *points):
-    return dict(ColorBind=key, ColorStops=[dict(Value=n, Color=c) for n, c in points])
+abs_active = when('absActive')
+race = when(['page:0', 'ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)'], preview=True)
+quali = when(['page:0', 'ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1'])
+manual = when('page:1')
+in_car = when('ncalc:true', preview=True)
+beam = when('temerarioHighBeam')
+wiper = when('temerarioWiper')
+pit = when('pitLimiter')
+pit_beam = when(['pitLimiter', 'temerarioHighBeam'])
+pit_wiper = when(['pitLimiter', 'temerarioWiper'])
+pit_abs = when(['pitLimiter', 'absActive'])
 
+# Selector housings and the full ABS warning
+draw('box', 'TCLAT key', (3, 4, 81, 88), Color='#515355', Fill='#141516', Border=2, Radius=5)
+draw('rect', 'TCLAT divider', (11, 37, 65, 1), Color='#95979A')
+draw('image', 'TCLAT face', (5, 6, 77, 31), Image='key-tclat-81-33', MaxColors=5)
+draw('value', 'TCLAT', (7, 39, 73, 50), ColorBind='tcActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#FFFFFF'}, {'Value': 1.0, 'Color': '#EFAB25'}], Font=110,
+     Align='center', Background='#141516', Bind='tcLevel', Samples=['88'], PreviewText='4')
+draw('box', 'ABS frame', (86, 4, 88, 88), Color='#515355', Fill='#141516', Border=2, Radius=5)
+draw('rect', 'ABS warning', (88, 6, 84, 84), Color='#EFAB25', **abs_active)
+draw('rect', 'ABS shade 0', (88, 6, 84, 10), Color='#414346', ColorBind='absActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#414346'}, {'Value': 1.0, 'Color': '#A36012'}])
+draw('rect', 'ABS shade 1', (88, 16, 84, 10), Color='#2B2D2F', ColorBind='absActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#2B2D2F'}, {'Value': 1.0, 'Color': '#C78218'}])
+draw('rect', 'ABS shade 2', (88, 26, 84, 11), Color='#191B1D', ColorBind='absActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#191B1D'}, {'Value': 1.0, 'Color': '#DF991F'}])
+draw('label', 'ABS label', (89, 5, 82, 32), Color='#E8EAEC', Text='ABS', Font=94, Align='center')
+draw('rect', 'ABS divider', (94, 37, 72, 1), Color='#95979A', ColorBind='absActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#95979A'}, {'Value': 1.0, 'Color': '#FFDE88'}])
+draw('value', 'ABS', (90, 39, 80, 50), Font=110, Align='center', Bind='absLevel', Samples=['88'],
+     PreviewText='4')
+draw('box', 'APS key', (615, 4, 84, 88), Color='#515355', Fill='#141516', Border=2, Radius=5)
+draw('rect', 'APS divider', (623, 37, 68, 1), Color='#95979A')
+draw('image', 'APS face', (617, 6, 80, 31), Image='key-aps-84-33', MaxColors=5)
+draw('value', 'APS', (619, 39, 76, 50), Font=110, Align='center', Background='#141516',
+     Bind='prop:DataCorePlugin.GameRawData.Telemetry.dcThrottleShape', Samples=['88'], PreviewText='1')
+draw('box', 'TCGRIP key', (701, 4, 85, 88), Color='#515355', Fill='#141516', Border=2, Radius=5)
+draw('rect', 'TCGRIP divider', (709, 37, 69, 1), Color='#95979A')
+draw('image', 'TCGRIP face', (703, 6, 81, 31), Image='key-tcgrip-85-33', MaxColors=5)
+draw('value', 'TCGRIP', (705, 39, 77, 50), ColorBind='tcActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#FFFFFF'}, {'Value': 1.0, 'Color': '#EFAB25'}], Font=110,
+     Align='center', Background='#141516', Bind='tcLevel', Samples=['88'], PreviewText='4')
 
-def panel(name, x, y, w, h, fill=PANEL, **when):
-    if when.get("Visible"):
-        # Two solid rectangles restore a panel in two screen commands.
-        d.add(Type="rect",Name=name+" frame",X=x,Y=y,W=w,H=h,Color=EDGE,**when)
-        d.add(Type="rect",Name=name+" panel",X=x+1,Y=y+1,W=w-2,H=h-2,Color=fill,**when)
-    else:
-        d.add(Type="box", Name=name+" frame", X=x, Y=y, W=w, H=h, Fill=fill, Color=EDGE, Border=1, **when)
+# Automatic RACE1 and QUALI, with a manual QUALI override
+draw('gradient', 'Mode', (346, 5, 96, 40), Color='#515355', Border=2, Radius=5,
+     Colors=['#3B3E41', '#242628', '#141516', '#0B0B0C'])
+draw('label', 'Race mode label', (348, 7, 92, 36), Text='RACE1', Font=94, Align='center', **race)
+draw('label', 'Qualifying mode label', (348, 7, 92, 36), Text='QUALI', Font=94, Align='center', **quali)
+draw('label', 'Manual Qualifying mode label', (348, 7, 92, 36), Text='QUALI', Font=94, Align='center',
+     **manual)
+d.badge("Mode badge", 395, 48, 54, "lamborghini")
 
+# Gear well, speed, RPM and pressures
+draw('box', 'Centre well', (305, 108, 177, 260), Color='#515355', Fill='#141516', Border=2, Radius=6)
+draw('image', 'Centre relief', (307, 110, 173, 256), Image='gear-well', MaxColors=7, Block=2)
+draw('value', 'Speed', (359, 117, 69, 32), Font=101, Align='center', Background='#282A2C', Bind='speed',
+     UpdateHz=30, Samples=['388'], PreviewText='182')
+draw('value', 'Gear', (344, 157, 99, 160), Font=84, Align='center', Background='#18191A', Bind='gearText',
+     Format='text', Empty='N', Samples=['8', 'N', 'R'], PreviewText='3')
+draw('value', 'RPM', (330, 317, 127, 44), ColorBind='rpm',
+     ColorStops=[{'Value': 0.0, 'Color': '#FFFFFF'}, {'Value': 7989.0, 'Color': '#FFFFFF'},
+                 {'Value': 7990.0, 'Color': '#FF442F'}], Font=96, Align='center', Background='#18191A',
+     Bind='rpm', UpdateHz=30, Samples=['18888'], PreviewText='6850')
+draw('box', 'Tyres frame', (47, 106, 244, 174), Color='#515355', Fill='#101112', Border=1)
+draw('image', 'Tyres label', (129, 115, 80, 19), Image='legend-tyres-27-d8dadc', MaxColors=3)
+draw('rect', 'Tyres heading', (48, 144, 242, 1), Color='#515355')
+draw('rect', 'Tyres rows', (48, 212, 242, 1), Color='#515355')
+draw('rect', 'Tyres columns', (169, 145, 1, 134), Color='#515355')
+draw('value', 'Tyres FrontLeft temp', (51, 146, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureFrontLeft]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Background='#101112', Bind='ncalc:[TyreTemperatureFrontLeft]', UpdateHz=2, Samples=['188'],
+     PreviewText='64')
+draw('value', 'Tyres FrontLeft bar', (69, 179, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='FrontLeft'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.82')
+draw('value', 'Tyres FrontRight temp', (227, 146, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureFrontRight]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Align='right', Background='#101112', Bind='ncalc:[TyreTemperatureFrontRight]', UpdateHz=2,
+     Samples=['188'], PreviewText='65')
+draw('value', 'Tyres FrontRight bar', (174, 179, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='FrontRight'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.83')
+draw('value', 'Tyres RearLeft temp', (51, 246, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureRearLeft]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Background='#101112', Bind='ncalc:[TyreTemperatureRearLeft]', UpdateHz=2, Samples=['188'],
+     PreviewText='57')
+draw('value', 'Tyres RearLeft bar', (69, 213, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='RearLeft'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.84')
+draw('value', 'Tyres RearRight temp', (227, 246, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureRearRight]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Align='right', Background='#101112', Bind='ncalc:[TyreTemperatureRearRight]', UpdateHz=2,
+     Samples=['188'], PreviewText='56')
+draw('value', 'Tyres RearRight bar', (174, 213, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='RearRight'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.82')
 
-def text(name, caption, x, y, w, h=32, font=94, color=MUTED, group=None, **when):
-    # A caption is fixed ink. Draw its glyphs once at build time instead of squeezing
-    # a limited device font into a narrow selector. Live values stay native text.
-    if name == "Pit":
-        d.label(name,caption,x,y,w,h=h,font=font,color=color,**when)
-        return
-    px = 17 if font == 107 else (23 if h >= 38 else 20)
-    if caption in ("QUALI","RACE1"):
-        px = 24
-    if caption == "SQUADRA CORSE":
-        px = 18
-    while px >= 12:
-        face = ImageFont.truetype("arialbi.ttf" if caption == "SQUADRA CORSE" else "arialbd.ttf",px)
-        a,b,c,f = face.getbbox(caption)
-        if c-a <= w-3 and f-b <= h-2:
-            break
-        px -= 1
-    assert px >= 12, caption
-    width,height = c-a, f-b
-    canvas = Image.new("RGBA",(width,height),(0,0,0,0))
-    ImageDraw.Draw(canvas).text((-a,-b),caption,fill=color,font=face)
-    # Each group lives inside one flat panel. Keep separate pictures across borders:
-    # compressing different backgrounds into a strip can tint the thin dividers.
-    x += (w-width)//2
-    y += (h-height)//2
-    if group:
-        caption_groups.setdefault(group,[]).append((canvas,x,y,when))
-        return
-    tag = "caption-"+caption.replace("/","-").replace(" ","-")+"-"+str(px)+"-"+color.lstrip("#")
-    put_caption(name,tag,canvas,x,y,when)
+# Fuel and engine readouts
+draw('rect', 'Fuel frame', (47, 284, 244, 83), Color='#515355', **race)
+draw('rect', 'Fuel inset', (48, 285, 242, 81), Color='#101112', **race)
+draw('rect', 'Fuel rows', (48, 325, 242, 1), Color='#515355', **race)
+draw('label', 'FUEL OLD label', (53, 289, 139, 32), Color='#D8DADC', Text='FUEL OLD', Font=94, **race)
+draw('value', 'FUEL OLD', (194, 285, 91, 40), Font=22, Align='right', Background='#101112',
+     Bind=d.formula('consumption.js', reading='root.previous'), Format='0.00', UpdateHz=5, Samples=['88.88'],
+     PreviewText='2.87', **race)
+draw('label', 'FUEL STN label', (53, 330, 139, 32), Color='#D8DADC', Text='FUEL STN', Font=94, **race)
+draw('value', 'FUEL STN', (194, 326, 91, 40), Font=22, Align='right', Background='#101112',
+     Bind=d.formula('consumption.js', reading='root.complete'), UpdateHz=5, Samples=['188'],
+     PreviewText='15', **race)
+draw('box', 'Qualification three-row frame', (496, 107, 166, 124), Color='#515355', Fill='#101112', Border=1,
+     **quali)
+draw('box', 'Manual Qualification three-row frame', (496, 107, 166, 124), Color='#515355', Fill='#101112',
+     Border=1, **manual)
+draw('box', 'Engine frame', (496, 107, 166, 165), Color='#515355', Fill='#101112', Border=1, **race)
+draw('rect', 'Engine row 1', (497, 148, 164, 1), Color='#515355', **in_car)
+draw('rect', 'Engine row 2', (497, 189, 164, 1), Color='#515355', **in_car)
+draw('rect', 'Engine row 3', (497, 230, 164, 1), Color='#515355', **race)
+draw('label', 'TMOT label', (499, 112, 69, 32), Color='#D8DADC', Text='TMOT', Font=94, **race)
+draw('value', 'TMOT', (569, 108, 88, 40), Color='#22C0CB', ColorBind='waterTemp',
+     ColorStops=[{'Value': 78.99, 'Color': '#22C0CB'}, {'Value': 79.0, 'Color': '#81D64A'}], Font=22,
+     Align='right', Background='#101112', Bind='waterTemp', UpdateHz=2, Samples=['188'], PreviewText='78',
+     **race)
+draw('label', 'TINT label', (499, 153, 69, 32), Color='#D8DADC', Text='TINT', Font=94, **race)
+draw('value', 'TINT', (569, 149, 88, 40), Color='#81D64A', Font=22, Align='right', Background='#101112',
+     Bind='prop:DataCorePlugin.GameRawData.Telemetry.IntakeAirTemp', UpdateHz=2, Samples=['188'],
+     PreviewText='30', **race)
+draw('label', 'TOIL label', (499, 194, 69, 32), Color='#D8DADC', Text='TOIL', Font=94, **race)
+draw('value', 'TOIL', (569, 190, 88, 40), Color='#22C0CB', ColorBind='oilTemp',
+     ColorStops=[{'Value': 86.99, 'Color': '#22C0CB'}, {'Value': 87.0, 'Color': '#81D64A'}], Font=22,
+     Align='right', Background='#101112', Bind='oilTemp', UpdateHz=2, Samples=['188'], PreviewText='80',
+     **race)
+draw('label', 'POIL label', (499, 235, 69, 32), Color='#D8DADC', Text='POIL', Font=94, **race)
+draw('value', 'POIL', (569, 231, 88, 40), Color='#81D64A', Font=22, Align='right', Background='#101112',
+     Bind='prop:DataCorePlugin.GameRawData.Telemetry.OilPress', Format='0.0', UpdateHz=10, Samples=['18.8'],
+     PreviewText='4.4', **race)
+draw('label', 'Qualifying BAL label', (499, 112, 69, 32), Color='#D8DADC', Text='BAL', Font=94, **quali)
+draw('label', 'Manual Qualifying BAL label', (499, 112, 69, 32), Color='#D8DADC', Text='BAL', Font=94,
+     **manual)
+draw('value', 'Qualifying BAL', (569, 108, 88, 40), Font=22, Align='right', Background='#101112',
+     Bind='brakeBias', Format='0.0', UpdateHz=10, Samples=['88.8'], PreviewText='58.1', **quali)
+draw('value', 'Manual Qualifying BAL', (569, 108, 88, 40), Font=22, Align='right', Background='#101112',
+     Bind='brakeBias', Format='0.0', UpdateHz=10, Samples=['88.8'], PreviewText='58.1', **manual)
+draw('label', 'Qualifying LAP label', (499, 153, 69, 32), Color='#D8DADC', Text='LAP', Font=94, **quali)
+draw('label', 'Manual Qualifying LAP label', (499, 153, 69, 32), Color='#D8DADC', Text='LAP', Font=94,
+     **manual)
+draw('value', 'Qualifying LAP', (569, 149, 88, 40), Font=22, Align='right', Background='#101112',
+     Bind='ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.Lap],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.Lap],0),0)',
+     UpdateHz=10, Samples=['888'], PreviewText='5', **quali)
+draw('value', 'Manual Qualifying LAP', (569, 149, 88, 40), Font=22, Align='right', Background='#101112',
+     Bind='ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.Lap],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.Lap],0),0)',
+     UpdateHz=10, Samples=['888'], PreviewText='5', **manual)
+draw('label', 'Qualifying TYRE label', (499, 194, 69, 32), Color='#D8DADC', Text='TYRE', Font=94, **quali)
+draw('label', 'Manual Qualifying TYRE label', (499, 194, 69, 32), Color='#D8DADC', Text='TYRE', Font=94,
+     **manual)
+draw('value', 'Qualifying TYRE', (569, 190, 88, 40), Font=22, Align='right', Background='#101112',
+     Bind=d.formula('qualifying-tyre.ncalc'), Format='text', UpdateHz=10, Samples=['WET'], PreviewText='DRY',
+     **quali)
+draw('value', 'Manual Qualifying TYRE', (569, 190, 88, 40), Font=22, Align='right', Background='#101112',
+     Bind=d.formula('qualifying-tyre.ncalc'), Format='text', UpdateHz=10, Samples=['WET'], PreviewText='DRY',
+     **manual)
+draw('box', 'Telltales frame', (668, 109, 71, 160), Color='#515355', Fill='#101112', Border=1)
 
+# Auxiliary controls
+draw('box', 'Auxiliaries frame', (497, 293, 244, 73), Color='#515355', Fill='#101112', Border=1)
+draw('image', 'Wiper idle', (516, 309, 36, 36), Image='wiper-idle', MaxColors=4, **in_car)
+draw('image', 'FAN label', (604, 315, 44, 16), Image='legend-fan-23-d8dadc', MaxColors=3)
+draw('rect', 'FAN inactive', (604, 347, 21, 6), Color='#D8DADC')
+draw('rect', 'FAN inactive', (627, 347, 21, 6), Color='#D8DADC')
+draw('image', 'A/C label', (685, 314, 40, 18), Image='legend-a-c-23-d8dadc', MaxColors=3)
+draw('rect', 'A/C inactive', (683, 347, 21, 6), Color='#D8DADC')
+draw('rect', 'A/C inactive', (706, 347, 21, 6), Color='#D8DADC')
+draw('image', 'Beam 0', (685, 118, 36, 36), Image='beam-on', MaxColors=4, **beam)
+draw('image', 'Wiper active', (516, 309, 36, 36), Image='wiper-on', MaxColors=4, **wiper)
 
-def put_caption(name,tag,canvas,x,y,when):
-    buf = BytesIO()
-    canvas.save(buf,"PNG",optimize=True)
-    d.images[tag] = b64encode(buf.getvalue()).decode("ascii")
-    d.add(Type="image",Name=name+" label",X=x,Y=y,W=canvas.width,H=canvas.height,
-          Image=tag,Block=2 if when.get("Visible") else 1,MaxColors=2 if when.get("Visible") else 3,**when)
+# RACE1 timing strip and consumption
+draw('box', 'Brake balance key', (2, 382, 77, 75), Color='#515355', Fill='#141516', Border=2, Radius=4,
+     **race)
+draw('image', 'Brake balance light', (4, 384, 73, 30), Image='plate-77-30', MaxColors=3, Block=3, **race)
+draw('rect', 'Brake balance divider', (9, 414, 63, 1), Color='#95979A', **race)
+draw('image', 'Brake balance label', (6, 391, 69, 14), Image='legend-brkbal-19-d8dadc', MaxColors=3, Block=2,
+     **race)
+draw('value', 'Brake balance', (5, 415, 71, 40), Font=22, Align='center', Background='#141516',
+     Bind='brakeBias', Format='0.0', UpdateHz=10, Samples=['88.8'], PreviewText='58.1', **race)
+draw('box', 'Compound key', (81, 382, 84, 75), Color='#515355', Fill='#141516', Border=2, Radius=4, **race)
+draw('image', 'Compound light', (83, 384, 80, 13), Image='plate-84-13', MaxColors=3, Block=3, **race)
+draw('value', 'Compound', (84, 398, 78, 40), Font=22, Align='center', Background='#141516',
+     Bind=d.formula('qualifying-tyre.ncalc'), Format='text', UpdateHz=10, Samples=['WET'], PreviewText='DRY',
+     **race)
+draw('box', 'Last key', (167, 382, 141, 75), Color='#515355', Fill='#141516', Border=2, Radius=4, **race)
+draw('image', 'Last light', (169, 384, 137, 30), Image='plate-141-30', MaxColors=3, Block=3, **race)
+draw('rect', 'Last divider', (181, 414, 113, 1), Color='#95979A', **race)
+draw('label', 'Last label', (170, 382, 135, 32), Color='#D8DADC', Text='LAP OLD', Font=94, Align='center',
+     **race)
+draw('value', 'Last', (170, 415, 135, 40), Font=22, Align='center', Background='#141516', Bind='lastLapTime',
+     Format='time:mm\\:ss\\:ff', UpdateHz=10, Empty='00:01:00', Samples=['88:88:88'], PreviewText='07:57:02',
+     **race)
+draw('box', 'Delta key', (310, 382, 164, 75), Color='#515355', Fill='#141516', Border=2, Radius=4,
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#196817'}, {'Value': 0.0, 'Color': '#141516'},
+                 {'Value': 1.0, 'Color': '#8C1D22'}], **race)
+draw('rect', 'Delta light shade 0', (312, 384, 160, 5), Color='#464746', ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#092408'}, {'Value': 0.0, 'Color': '#464746'},
+                 {'Value': 1.0, 'Color': '#340F13'}], **race)
+draw('rect', 'Delta light shade 1', (312, 389, 160, 5), Color='#363839', ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#0B300A'}, {'Value': 0.0, 'Color': '#363839'},
+                 {'Value': 1.0, 'Color': '#441215'}], **race)
+draw('rect', 'Delta light shade 2', (312, 394, 160, 5), Color='#2A2C2C', ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#0F3C0F'}, {'Value': 0.0, 'Color': '#2A2C2C'},
+                 {'Value': 1.0, 'Color': '#501316'}], **race)
+draw('rect', 'Delta light shade 3', (312, 399, 160, 5), Color='#202224', ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#114811'}, {'Value': 0.0, 'Color': '#202224'},
+                 {'Value': 1.0, 'Color': '#5F1719'}], **race)
+draw('rect', 'Delta light shade 4', (312, 404, 160, 5), Color='#191B1C', ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#155315'}, {'Value': 0.0, 'Color': '#191B1C'},
+                 {'Value': 1.0, 'Color': '#701A1D'}], **race)
+draw('rect', 'Delta light shade 5', (312, 409, 160, 5), Color='#151617', ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#185F15'}, {'Value': 0.0, 'Color': '#151617'},
+                 {'Value': 1.0, 'Color': '#801C20'}], **race)
+draw('rect', 'Delta divider', (326, 414, 132, 1), Color='#95979A', **race)
+draw('label', 'Delta label', (313, 382, 158, 32), Color='#D8DADC', Text='GAIN/LOSS', Font=94, Align='center',
+     **race)
+draw('value', 'Delta', (313, 415, 158, 40), Font=22, Align='center', Bind='temerarioGainLoss', Format='text',
+     Empty='000:00', PositiveColor='#FF442F', NegativeColor='#81D64A',
+     Samples=['-888:88', '888:88', '000:00'], PreviewText='-0.12', **race)
+draw('box', 'Predicted key', (476, 382, 141, 75), Color='#515355', Fill='#141516', Border=2, Radius=4,
+     **race)
+draw('image', 'Predicted light', (478, 384, 137, 30), Image='plate-141-30', MaxColors=3, Block=3, **race)
+draw('rect', 'Predicted divider', (490, 414, 113, 1), Color='#95979A', **race)
+draw('label', 'Predicted label', (479, 382, 135, 32), Color='#D8DADC', Text='LAP PRED', Font=94,
+     Align='center', **race)
+draw('value', 'Predicted', (479, 415, 135, 40), Font=22, Align='center', Background='#141516',
+     Bind='temerarioPredictedLap', Format='time:mm\\:ss\\:ff', UpdateHz=20, Empty='00:01:00',
+     Samples=['88:88:88'], PreviewText='07:57:02', **race)
+draw('box', 'Consumption key', (619, 382, 86, 75), Color='#946015', Fill='#EFAB25', Border=2, Radius=4,
+     **race)
+draw('image', 'Consumption light', (621, 384, 82, 30), Image='plate-86-30', MaxColors=3, Block=3, **race)
+draw('rect', 'Consumption divider', (627, 414, 70, 1), Color='#FFDE88', **race)
+draw('label', 'Consumption label', (622, 382, 80, 32), Color='#000000', Text='CONS', Font=94, Align='center',
+     **race)
+draw('value', 'Consumption', (622, 415, 80, 40), Color='#000000', Font=22, Align='center',
+     Background='#EFAB25', Bind=d.formula('consumption.js', reading='used>0 && used<200?used:root.spent'),
+     Format='0.0', UpdateHz=10, Samples=['88.8'], PreviewText='2.9', **race)
+draw('box', 'Lap key', (707, 382, 81, 75), Color='#515355', Fill='#141516', Border=2, Radius=4, **race)
+draw('image', 'Lap light', (709, 384, 77, 30), Image='plate-81-30', MaxColors=3, Block=3, **race)
+draw('rect', 'Lap divider', (715, 414, 65, 1), Color='#95979A', **race)
+draw('label', 'Lap label', (710, 382, 75, 32), Color='#D8DADC', Text='LAP', Font=94, Align='center', **race)
+draw('value', 'Lap', (710, 415, 75, 40), Font=22, Align='center', Background='#141516',
+     Bind='ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.Lap],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.Lap],0),0)',
+     UpdateHz=10, Samples=['888'], PreviewText='5', **race)
 
+# QUALI timing on both automatic and manual pages
+draw('box', 'Qualifying LAP OLD key', (3, 382, 259, 75), Color='#515355', Fill='#141516', Border=2, Radius=4,
+     **quali)
+draw('box', 'Manual Qualifying LAP OLD key', (3, 382, 259, 75), Color='#515355', Fill='#141516', Border=2,
+     Radius=4, **manual)
+draw('image', 'Qualifying LAP OLD light', (5, 384, 255, 30), Image='plate-259-30', MaxColors=3, Block=3,
+     **quali)
+draw('image', 'Manual Qualifying LAP OLD light', (5, 384, 255, 30), Image='plate-259-30', MaxColors=3,
+     Block=3, **manual)
+draw('rect', 'Qualifying LAP OLD divider', (28, 414, 209, 1), Color='#95979A', **quali)
+draw('rect', 'Manual Qualifying LAP OLD divider', (28, 414, 209, 1), Color='#95979A', **manual)
+draw('label', 'Qualifying LAP OLD label', (6, 382, 253, 32), Color='#D8DADC', Text='LAP OLD', Font=94,
+     Align='center', **quali)
+draw('label', 'Manual Qualifying LAP OLD label', (6, 382, 253, 32), Color='#D8DADC', Text='LAP OLD', Font=94,
+     Align='center', **manual)
+draw('value', 'Qualifying LAP OLD', (6, 415, 253, 40), Font=116, Align='center', Background='#141516',
+     Bind='lastLapTime', Format='time:mm\\:ss\\:ff', UpdateHz=10, Empty='00:01:00', Samples=['88:88:88'],
+     PreviewText='07:57:02', **quali)
+draw('value', 'Manual Qualifying LAP OLD', (6, 415, 253, 40), Font=116, Align='center', Background='#141516',
+     Bind='lastLapTime', Format='time:mm\\:ss\\:ff', UpdateHz=10, Empty='00:01:00', Samples=['88:88:88'],
+     PreviewText='07:57:02', **manual)
+draw('box', 'Qualifying GAIN/LOSS key', (265, 382, 259, 75), Color='#515355', Fill='#141516', Border=2,
+     Radius=4, ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#196817'}, {'Value': 0.0, 'Color': '#141516'},
+                 {'Value': 1.0, 'Color': '#8C1D22'}], **quali)
+draw('box', 'Manual Qualifying GAIN/LOSS key', (265, 382, 259, 75), Color='#515355', Fill='#141516',
+     Border=2, Radius=4, ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#196817'}, {'Value': 0.0, 'Color': '#141516'},
+                 {'Value': 1.0, 'Color': '#8C1D22'}], **manual)
+draw('rect', 'Qualifying GAIN/LOSS light shade 0', (267, 384, 255, 5), Color='#464746',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#092408'}, {'Value': 0.0, 'Color': '#464746'},
+                 {'Value': 1.0, 'Color': '#340F13'}], **quali)
+draw('rect', 'Qualifying GAIN/LOSS light shade 1', (267, 389, 255, 5), Color='#363839',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#0B300A'}, {'Value': 0.0, 'Color': '#363839'},
+                 {'Value': 1.0, 'Color': '#441215'}], **quali)
+draw('rect', 'Qualifying GAIN/LOSS light shade 2', (267, 394, 255, 5), Color='#2A2C2C',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#0F3C0F'}, {'Value': 0.0, 'Color': '#2A2C2C'},
+                 {'Value': 1.0, 'Color': '#501316'}], **quali)
+draw('rect', 'Qualifying GAIN/LOSS light shade 3', (267, 399, 255, 5), Color='#202224',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#114811'}, {'Value': 0.0, 'Color': '#202224'},
+                 {'Value': 1.0, 'Color': '#5F1719'}], **quali)
+draw('rect', 'Qualifying GAIN/LOSS light shade 4', (267, 404, 255, 5), Color='#191B1C',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#155315'}, {'Value': 0.0, 'Color': '#191B1C'},
+                 {'Value': 1.0, 'Color': '#701A1D'}], **quali)
+draw('rect', 'Qualifying GAIN/LOSS light shade 5', (267, 409, 255, 5), Color='#151617',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#185F15'}, {'Value': 0.0, 'Color': '#151617'},
+                 {'Value': 1.0, 'Color': '#801C20'}], **quali)
+draw('rect', 'Manual Qualifying GAIN/LOSS light shade 0', (267, 384, 255, 5), Color='#464746',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#092408'}, {'Value': 0.0, 'Color': '#464746'},
+                 {'Value': 1.0, 'Color': '#340F13'}], **manual)
+draw('rect', 'Manual Qualifying GAIN/LOSS light shade 1', (267, 389, 255, 5), Color='#363839',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#0B300A'}, {'Value': 0.0, 'Color': '#363839'},
+                 {'Value': 1.0, 'Color': '#441215'}], **manual)
+draw('rect', 'Manual Qualifying GAIN/LOSS light shade 2', (267, 394, 255, 5), Color='#2A2C2C',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#0F3C0F'}, {'Value': 0.0, 'Color': '#2A2C2C'},
+                 {'Value': 1.0, 'Color': '#501316'}], **manual)
+draw('rect', 'Manual Qualifying GAIN/LOSS light shade 3', (267, 399, 255, 5), Color='#202224',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#114811'}, {'Value': 0.0, 'Color': '#202224'},
+                 {'Value': 1.0, 'Color': '#5F1719'}], **manual)
+draw('rect', 'Manual Qualifying GAIN/LOSS light shade 4', (267, 404, 255, 5), Color='#191B1C',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#155315'}, {'Value': 0.0, 'Color': '#191B1C'},
+                 {'Value': 1.0, 'Color': '#701A1D'}], **manual)
+draw('rect', 'Manual Qualifying GAIN/LOSS light shade 5', (267, 409, 255, 5), Color='#151617',
+     ColorBind='temerarioDeltaSign',
+     ColorStops=[{'Value': -1.0, 'Color': '#185F15'}, {'Value': 0.0, 'Color': '#151617'},
+                 {'Value': 1.0, 'Color': '#801C20'}], **manual)
+draw('rect', 'Qualifying GAIN/LOSS divider', (290, 414, 209, 1), Color='#95979A', **quali)
+draw('rect', 'Manual Qualifying GAIN/LOSS divider', (290, 414, 209, 1), Color='#95979A', **manual)
+draw('label', 'Qualifying GAIN/LOSS label', (268, 382, 253, 32), Color='#D8DADC', Text='GAIN/LOSS', Font=94,
+     Align='center', **quali)
+draw('label', 'Manual Qualifying GAIN/LOSS label', (268, 382, 253, 32), Color='#D8DADC', Text='GAIN/LOSS',
+     Font=94, Align='center', **manual)
+draw('value', 'Qualifying GAIN/LOSS', (268, 415, 253, 40), Font=98, Align='center', Bind='temerarioGainLoss',
+     Format='text', Empty='000:00', PositiveColor='#FF442F', NegativeColor='#81D64A',
+     Samples=['-888:88', '888:88', '000:00'], PreviewText='-0.123', **quali)
+draw('value', 'Manual Qualifying GAIN/LOSS', (268, 415, 253, 40), Font=98, Align='center',
+     Bind='temerarioGainLoss', Format='text', Empty='000:00', PositiveColor='#FF442F',
+     NegativeColor='#81D64A', Samples=['-888:88', '888:88', '000:00'], PreviewText='-0.123', **manual)
+draw('box', 'Qualifying LAP PRED key', (527, 382, 259, 75), Color='#515355', Fill='#141516', Border=2,
+     Radius=4, **quali)
+draw('box', 'Manual Qualifying LAP PRED key', (527, 382, 259, 75), Color='#515355', Fill='#141516', Border=2,
+     Radius=4, **manual)
+draw('image', 'Qualifying LAP PRED light', (529, 384, 255, 30), Image='plate-259-30', MaxColors=3, Block=3,
+     **quali)
+draw('image', 'Manual Qualifying LAP PRED light', (529, 384, 255, 30), Image='plate-259-30', MaxColors=3,
+     Block=3, **manual)
+draw('rect', 'Qualifying LAP PRED divider', (552, 414, 209, 1), Color='#95979A', **quali)
+draw('rect', 'Manual Qualifying LAP PRED divider', (552, 414, 209, 1), Color='#95979A', **manual)
+draw('label', 'Qualifying LAP PRED label', (530, 382, 253, 32), Color='#D8DADC', Text='LAP PRED', Font=94,
+     Align='center', **quali)
+draw('label', 'Manual Qualifying LAP PRED label', (530, 382, 253, 32), Color='#D8DADC', Text='LAP PRED',
+     Font=94, Align='center', **manual)
+draw('value', 'Qualifying LAP PRED', (530, 415, 253, 40), Font=116, Align='center', Background='#141516',
+     Bind='temerarioPredictedLap', Format='time:mm\\:ss\\:ff', UpdateHz=20, Empty='00:01:00',
+     Samples=['88:88:88'], PreviewText='07:57:02', **quali)
+draw('value', 'Manual Qualifying LAP PRED', (530, 415, 253, 40), Font=116, Align='center',
+     Background='#141516', Bind='temerarioPredictedLap', Format='time:mm\\:ss\\:ff', UpdateHz=20,
+     Empty='00:01:00', Samples=['88:88:88'], PreviewText='07:57:02', **manual)
 
-def finish_captions(group):
-    items = caption_groups.pop(group)
-    when = items[0][3]
-    assert all(flags == when for _,_,_,flags in items)
-    left = min(x for _,x,_,_ in items)
-    top = min(y for _,_,y,_ in items)
-    width = max(x + part.width for part,x,_,_ in items) - left
-    height = max(y + part.height for part,_,y,_ in items) - top
-    strip = Image.new("RGBA",(width,height))
-    for part,x,y,_ in items:
-        strip.alpha_composite(part,dest=(x-left,y-top))
-    put_caption(group,"caption-"+group.replace(" ","-"),strip,left,top,when)
+# Limiter page, independent of pit lane entry
+draw('rect', 'Pit background', (0, 0, 790, 460), Color='#000000', **pit)
+draw('gradient', 'Pit flag', (636, 9, 132, 45), Color='#582039', Border=1, Radius=5,
+     Colors=['#200F19', '#AC205C'], **pit)
+draw('label', 'Pit label', (638, 10, 128, 44), Text='PIT', Font=96, Align='center', **pit)
+draw('rect', 'Pit consumption frame', (47, 95, 122, 98), Color='#515355', **pit)
+draw('rect', 'Pit consumption inset', (48, 96, 120, 96), Color='#101112', **pit)
+draw('image', 'Pit use label', (68, 106, 79, 18), Image='legend-fcons-26-d8dadc', MaxColors=3, Block=2,
+     **pit)
+draw('rect', 'Consumption line', (48, 136, 120, 1), Color='#515355', **pit)
+draw('value', 'Pit consumption', (49, 138, 118, 52), Font=110, Align='center', Background='#101112',
+     Bind=d.formula('consumption.js', reading='used>0 && used<200?used:root.spent'), Format='0.0',
+     UpdateHz=10, Samples=['88.8'], PreviewText='0.0', **pit)
+draw('rect', 'Pit tyres frame', (47, 196, 244, 174), Color='#515355', **pit)
+draw('rect', 'Pit tyres inset', (48, 197, 242, 172), Color='#101112', **pit)
+draw('image', 'Pit tyres label', (129, 205, 80, 19), Image='legend-tyres-27-d8dadc', MaxColors=3, Block=2,
+     **pit)
+draw('rect', 'Pit tyres heading', (48, 234, 242, 1), Color='#515355', **pit)
+draw('rect', 'Pit tyres rows', (48, 302, 242, 1), Color='#515355', **pit)
+draw('rect', 'Pit tyres columns', (169, 235, 1, 134), Color='#515355', **pit)
+draw('value', 'Pit tyres FrontLeft temp', (51, 236, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureFrontLeft]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Background='#101112', Bind='ncalc:[TyreTemperatureFrontLeft]', UpdateHz=2, Samples=['188'],
+     PreviewText='34', **pit)
+draw('value', 'Pit tyres FrontLeft bar', (69, 269, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='FrontLeft'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.59', **pit)
+draw('value', 'Pit tyres FrontRight temp', (227, 236, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureFrontRight]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Align='right', Background='#101112', Bind='ncalc:[TyreTemperatureFrontRight]', UpdateHz=2,
+     Samples=['188'], PreviewText='34', **pit)
+draw('value', 'Pit tyres FrontRight bar', (174, 269, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='FrontRight'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.59', **pit)
+draw('value', 'Pit tyres RearLeft temp', (51, 336, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureRearLeft]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Background='#101112', Bind='ncalc:[TyreTemperatureRearLeft]', UpdateHz=2, Samples=['188'],
+     PreviewText='34', **pit)
+draw('value', 'Pit tyres RearLeft bar', (69, 303, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='RearLeft'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.59', **pit)
+draw('value', 'Pit tyres RearRight temp', (227, 336, 60, 32), Color='#22C0CB',
+     ColorBind='ncalc:[TyreTemperatureRearRight]',
+     ColorStops=[{'Value': 59.99, 'Color': '#22C0CB'}, {'Value': 60.0, 'Color': '#81D64A'}], Font=101,
+     Align='right', Background='#101112', Bind='ncalc:[TyreTemperatureRearRight]', UpdateHz=2,
+     Samples=['188'], PreviewText='34', **pit)
+draw('value', 'Pit tyres RearRight bar', (174, 303, 95, 32), Color='#22C0CB', Font=101, Align='center',
+     Background='#101112', Bind=d.formula('pressure.ncalc', corner='RearRight'), Format='0.00', UpdateHz=2,
+     Samples=['2.88'], PreviewText='1.59', **pit)
 
+# Speed, limit, RPM and gear
+draw('rect', 'Pit speed frame', (305, 50, 177, 155), Color='#515355', **pit)
+draw('rect', 'Pit speed shade 0', (306, 51, 175, 33), Color='#27292C', ColorBind='pitSpeedDelta',
+     ColorStops=[{'Value': 0.19999, 'Color': '#193E18'}, {'Value': 0.2, 'Color': '#60133B'}], **pit)
+draw('rect', 'Pit speed shade 1', (306, 84, 175, 76), Color='#27292C', ColorBind='pitSpeedDelta',
+     ColorStops=[{'Value': 0.19999, 'Color': '#205E21'}, {'Value': 0.2, 'Color': '#861956'}], **pit)
+draw('rect', 'Pit speed shade 2', (306, 160, 175, 44), Color='#27292C', ColorBind='pitSpeedDelta',
+     ColorStops=[{'Value': 0.19999, 'Color': '#236522'}, {'Value': 0.2, 'Color': '#961B62'}], **pit)
+draw('rect', 'Pit speed panel 3', (306, 51, 3, 153), Color='#27292C', ColorBind='pitSpeedDelta',
+     ColorStops=[{'Value': 0.19999, 'Color': '#173F17'}, {'Value': 0.2, 'Color': '#541035'}], **pit)
+draw('rect', 'Pit speed panel 4', (478, 51, 3, 153), Color='#27292C', ColorBind='pitSpeedDelta',
+     ColorStops=[{'Value': 0.19999, 'Color': '#173F17'}, {'Value': 0.2, 'Color': '#541035'}], **pit)
+draw('rect', 'Pit speed panel 5', (309, 51, 3, 153), Color='#27292C', ColorBind='pitSpeedDelta',
+     ColorStops=[{'Value': 0.19999, 'Color': '#1C501C'}, {'Value': 0.2, 'Color': '#631342'}], **pit)
+draw('rect', 'Pit speed panel 6', (475, 51, 3, 153), Color='#27292C', ColorBind='pitSpeedDelta',
+     ColorStops=[{'Value': 0.19999, 'Color': '#1C501C'}, {'Value': 0.2, 'Color': '#631342'}], **pit)
+draw('value', 'Pit speed', (316, 84, 155, 76), Font=122, Align='center', Bind='speed', UpdateHz=20,
+     Empty='0', Samples=['388'], PreviewText='0', **pit)
+draw('value', 'Pit limit', (316, 160, 155, 44), Font=96, Align='center', Bind='pitSpeedLimit', UpdateHz=10,
+     Samples=['188'], PreviewText='60', **pit)
+draw('value', 'Pit RPM', (316, 51, 155, 33), Font=101, Align='center', Bind='rpm', UpdateHz=20,
+     Samples=['18888'], PreviewText='5556', **pit)
+draw('box', 'Pit gear well', (305, 210, 177, 157), Color='#515355', Fill='#141516', Border=2, Radius=6,
+     **pit)
+draw('gradient', 'Pit gear light', (308, 212, 171, 16), Colors=['#434647', '#303234', '#242526', '#141516'],
+     **pit)
+draw('gradient', 'Pit gear base', (308, 360, 171, 5), Colors=['#141516', '#08090A'], **pit)
+draw('value', 'Pit gear', (315, 229, 157, 119), Font=117, Align='center', Background='#141516',
+     Bind='gearText', Format='text', Empty='N', Samples=['8', 'N', 'R'], PreviewText='N', **pit)
 
-def value(name, key, x, y, w, h, font, preview, samples=("88",), fmt="0", ink=WHITE, bg=PANEL, rate=10, **extra):
-    if rate:
-        extra.update(UpdateHz=rate)
-    if bg:
-        extra["Background"] = bg
-    d.value(name, key, fmt, list(samples), preview, x, y, w, h=h, font=font, color=ink, **extra)
+# Auxiliary controls and selectors in PIT
+draw('rect', 'Pit Telltales frame', (668, 109, 71, 160), Color='#515355', **pit)
+draw('rect', 'Pit Telltales inset', (669, 110, 69, 158), Color='#101112', **pit)
+draw('rect', 'Pit Auxiliaries frame', (497, 293, 244, 73), Color='#515355', **pit)
+draw('rect', 'Pit Auxiliaries inset', (498, 294, 242, 71), Color='#101112', **pit)
+draw('image', 'Pit Wiper idle', (516, 309, 36, 36), Image='wiper-idle', MaxColors=4, **pit)
+draw('image', 'Pit FAN label', (604, 315, 44, 16), Image='legend-fan-23-d8dadc', MaxColors=3, Block=2, **pit)
+draw('rect', 'Pit FAN inactive', (604, 347, 21, 6), Color='#D8DADC', **pit)
+draw('rect', 'Pit FAN inactive', (627, 347, 21, 6), Color='#D8DADC', **pit)
+draw('image', 'Pit A/C label', (685, 314, 40, 18), Image='legend-a-c-23-d8dadc', MaxColors=3, Block=2, **pit)
+draw('rect', 'Pit A/C inactive', (683, 347, 21, 6), Color='#D8DADC', **pit)
+draw('rect', 'Pit A/C inactive', (706, 347, 21, 6), Color='#D8DADC', **pit)
+draw('image', 'Pit Beam 0', (685, 118, 36, 36), Image='beam-on', MaxColors=4, **pit_beam)
+draw('image', 'Pit Wiper active', (516, 309, 36, 36), Image='wiper-on', MaxColors=4, **pit_wiper)
+draw('box', 'Pit TCLAT key', (3, 382, 75, 75), Color='#515355', Fill='#141516', Border=2, Radius=5, **pit)
+draw('rect', 'Pit TCLAT divider', (10, 411, 61, 1), Color='#95979A', **pit)
+draw('image', 'Pit TCLAT face', (5, 384, 71, 27), Image='key-tclat-75-29', MaxColors=2, Block=2, **pit)
+draw('value', 'Pit TCLAT', (7, 413, 67, 41), ColorBind='tcActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#FFFFFF'}, {'Value': 1.0, 'Color': '#EFAB25'}], Font=22,
+     Align='center', Background='#141516', Bind='tcLevel', Samples=['88'], PreviewText='4', **pit)
+draw('box', 'Pit ABS key', (80, 382, 76, 75), Color='#515355', Fill='#141516', Border=2, Radius=5, **pit)
+draw('rect', 'Pit ABS divider', (87, 411, 62, 1), Color='#95979A', **pit)
+draw('image', 'Pit ABS face', (82, 384, 72, 27), Image='key-abs-76-29', MaxColors=2, Block=2, **pit)
+draw('box', 'Pit ABS warning key', (80, 382, 76, 75), Color='#946015', Fill='#EFAB25', Border=2, Radius=5,
+     **pit_abs)
+draw('rect', 'Pit ABS warning divider', (87, 411, 62, 1), Color='#FFDE88', **pit_abs)
+draw('image', 'Pit ABS warning face', (82, 384, 72, 27), Image='key-abs-76-29-on', MaxColors=2, Block=2,
+     **pit_abs)
+draw('value', 'Pit ABS', (84, 413, 68, 41), Font=22, Align='center', Bind='absLevel', Samples=['88'],
+     PreviewText='4', **pit)
+draw('box', 'Pit APS key', (632, 382, 76, 75), Color='#515355', Fill='#141516', Border=2, Radius=5, **pit)
+draw('rect', 'Pit APS divider', (639, 411, 62, 1), Color='#95979A', **pit)
+draw('image', 'Pit APS face', (634, 384, 72, 27), Image='key-aps-76-29', MaxColors=2, Block=2, **pit)
+draw('value', 'Pit APS', (636, 413, 68, 41), Font=22, Align='center', Background='#141516',
+     Bind='prop:DataCorePlugin.GameRawData.Telemetry.dcThrottleShape', Samples=['88'], PreviewText='1',
+     **pit)
+draw('box', 'Pit TCGRIP key', (710, 382, 77, 75), Color='#515355', Fill='#141516', Border=2, Radius=5, **pit)
+draw('rect', 'Pit TCGRIP divider', (717, 411, 63, 1), Color='#95979A', **pit)
+draw('image', 'Pit TCGRIP face', (712, 384, 73, 27), Image='key-tcgrip-77-29', MaxColors=2, Block=2, **pit)
+draw('value', 'Pit TCGRIP', (714, 413, 69, 41), ColorBind='tcActive',
+     ColorStops=[{'Value': 0.0, 'Color': '#FFFFFF'}, {'Value': 1.0, 'Color': '#EFAB25'}], Font=22,
+     Align='center', Background='#141516', Bind='tcLevel', Samples=['88'], PreviewText='4', **pit)
+draw('box', 'Pit ID key', (286, 382, 74, 75), Color='#515355', Fill='#141516', Border=2, Radius=5, **pit)
+draw('image', 'Pit ID face', (288, 384, 70, 12), Image='key-74-14', MaxColors=2, Block=2, **pit)
+draw('value', 'Pit set', (288, 404, 70, 32), Font=101, Align='center', Background='#141516',
+     Bind='prop:DataCorePlugin.GameRawData.Telemetry.PlayerTireCompound', Format="'ID '0", UpdateHz=10,
+     Samples=['ID 0'], PreviewText='ID 0', **pit)
+d.badge("Pit badge", 395, 389, 57, "lamborghini", **pit)
+draw('box', 'Pit compound key', (431, 382, 74, 75), Color='#515355', Fill='#141516', Border=2, Radius=5,
+     **pit)
+draw('image', 'Pit compound face', (433, 384, 70, 12), Image='key-74-14', MaxColors=2, Block=2, **pit)
+draw('value', 'Pit compound', (433, 404, 70, 32), Font=101, Align='center', Background='#141516',
+     Bind=d.formula('qualifying-tyre.ncalc'), Format='text', UpdateHz=10, Samples=['WET'], PreviewText='DRY',
+     **pit)
 
-
-def badge(tag, cx, y, size, **when):
-    # Local users can supply a logo. The public file contains no third-party artwork.
-    img = d._logo("lamborghini", (size, size))
-    if img:
-        key, w, h = img
-        d.add(Type="image", Name=tag, X=cx-w//2, Y=y, W=w, H=h, Image=key, MaxColors=6,
-              Block=3 if size > 80 else 1, _variant="logo", **when)
-    return bool(img)
-
-
-def selectors(pit=False, **when):
-    # One physical TC selector controls the two indications in iRacing.
-    row = ((4,91), (97,90), (607,90), (700,87)) if not pit else ((4,76),(83,76),(631,76),(710,76))
-    for (x,w), (name,bind,pv,active) in zip(row, (
-            ("TCLAT","tcLevel","4","tcActive"), ("ABS","absLevel","4","absActive"),
-            ("APS","prop:"+RAW+"dcThrottleShape","1",None), ("TCGRIP","tcLevel","4","tcActive"))):
-        tag = ("Pit " if pit else "") + name
-        y, h = (2,77) if not pit else (384,73)
-        panel(tag,x,y,w,h,**when)
-        text(tag,name,x+1,y+1,w-2,25,107,MUTED,**when)
-        cue = stops(active,(0,WHITE),(1,AMBER)) if active else {}
-        value(tag,bind,x+3,y+26,w-6,h-27,110 if not pit else 22,pv,rate=0,**cue,**when)
-
-
-def pressure_grid(x, y, w, h, pit=False, **when):
-    tag = "Pit tyres" if pit else "Tyres"
-    panel(tag,x,y,w,h,**when)
-    m = x + w//2
-    text(tag,"TYRES",x+5,y+2,w-10,32 if not pit else 36,94,MUTED,**when)
-    if pit:
-        for dy in (39,106):
-            d.add(Type="rect",Name=tag+" row",X=x+1,Y=y+dy,W=w-2,H=1,Color=EDGE,**when)
-        d.add(Type="rect",Name=tag+" columns",X=m,Y=y+40,W=1,H=h-41,Color=EDGE,**when)
-    else:
-        d.add(Type="rect",Name=tag+" columns",X=m,Y=y+60,W=1,H=70,Color=EDGE,**when)
-    for i,corner in enumerate(("FrontLeft","FrontRight","RearLeft","RearRight")):
-        right, rear = i%2, i//2
-        w2 = w//2
-        xp = m+(4 if pit else 5) if right else x+(15 if pit else 21)
-        wp = w2 - (19 if pit else 26)
-        yp = y+(69+rear*37 if pit else 62+rear*40)
-        xt = x+w-69 if right else x+4
-        yt = y+h-33 if rear else y+(40 if pit else 30)
-        value(tag+" "+corner+" temp","ncalc:[TyreTemperature"+corner+"]",xt,yt,65,32,101,
-              "34" if pit else ("84","85","87","86")[i],["188"],ink=ICE,**when)
-        value(tag+" "+corner+" bar",pressure_bar(corner),xp,yp,wp,34 if pit else 40,101 if pit else 116,
-              "1.59" if pit else ("1.82","1.83","1.84","1.82")[i],["2.88"],"0.00",ICE,**when)
-
-
-def pair(tag,caption,bind,x,y,w,pv,fmt="0",sample="888",ink=WHITE,group=None,**when):
-    text(tag,caption,x+4,y,w//2+9,43,94,MUTED,group=group,**when)
-    value(tag,bind,x+w//2+18,y,w//2-24,43,116 if fmt != "text" else 22,pv,[sample],fmt,ink,**when)
-
-
-def bottom(name,cap,key,x,w,pv,wide,fmt="0",font=101,bg=PANEL,**when):
-    col = BLACK if bg==AMBER else WHITE
-    panel(name,x,383,w,75,bg,**when)
-    text(name,cap,x+1,385,w-2,25,107,BLACK if bg==AMBER else MUTED,**when)
-    cue = dict(PositiveColor=RED,NegativeColor=GREEN) if key=="delta" else {}
-    value(name,key,x+2,410,w-4,46,font,pv,[wide],fmt,col,bg,**cue,**when)
-
-
-# The FX Pro reserves 10 px at the left and 20 px on top. Coordinates below are
-# the reference 800 x 480 grid fitted to the remaining 790 x 460 drawing area.
-selectors()
-panel("Mode",307,2,176,38)
-text("Race mode","RACE1",310,4,170,34,101,WHITE,**race)
-text("Qualifying mode","QUALI",310,4,170,34,101,WHITE,**quali)
-badge("Mode badge",395,45,29)
-panel("Centre",277,82,235,295,CORE)
-value("Speed","speed",282,84,225,51,110,"182",["388"],bg=CORE,rate=30)
-value("Gear","gearText",282,140,225,173,84,"3",["8","N","R"],"text",bg=CORE,rate=0,empty="N")
-value("RPM","rpm",282,320,225,55,110,"6850",["18888"],bg=CORE,rate=30)
-pressure_grid(3,82,271,179)
-panel("Fuel",3,264,271,113,**race)
-pair("Previous fuel","FUEL OLD","fuelLastLap",3,270,271,"2.87","0.00","88.88",group="Fuel",**race)
-pair("Fuel level","FUEL STN","fuel",3,323,271,"47.2","0.0","188.8",group="Fuel",**race)
-finish_captions("Fuel")
-panel("Engine",515,82,272,201,**race)
-for i,(cap,key,pv,fmt,wide,fg) in enumerate((
-        ("TMOT","waterTemp","84","0","188",ICE), ("TINT","prop:"+RAW+"IntakeAirTemp","30","0","188",GREEN),
-        ("TOIL","oilTemp","92","0","188",ICE), ("POIL","prop:"+RAW+"OilPress","4.4","0.0","18.8",GREEN))):
-    pair(cap,cap,key,515,89+47*i,272,pv,fmt,wide,fg,group="Engine",**race)
-finish_captions("Engine")
-panel("Qualifying",515,82,272,179,**quali)
-for i,(cap,key,pv,fmt,wide) in enumerate((
-        ("BAL","brakeBias","58.1","0.0","88.8"),("LAP","lap","5","0","888"),
-        ("TYRE",TYRE,"DRY","text","WET"),("FUEL","fuel","12.4","0.0","188.8"))):
-    pair("Qualifying "+cap,cap,key,515,85+43*i,272,pv,fmt,wide,group="Qualifying",**quali)
-finish_captions("Qualifying")
-for x,cap,key,pv in ((515,"POS",POS,"3"),(606,"INC","prop:"+RAW+"PlayerCarMyIncidentCount","0"),
-                     (697,"LAPS","fuelRemainingLaps","16")):
-    panel(cap,x,289,89,88)
-    text(cap,cap,x+1,291,87,26,107)
-    value(cap,key,x+2,318,85,54,110,pv,["888"])
-
-bottom("Brake balance","BRKBAL","brakeBias",3,90,"58.1","88.8","0.0",116,**race)
-bottom("Compound","TYRE",TYRE,96,78,"DRY","WET","text",22,**race)
-bottom("Last","LAP OLD","lastLapTime",177,162,"1:37.08","88:88.88",r"time:m\:ss\.ff",116,**race)
-bottom("Delta","GAIN/LOSS","delta",342,123,"-0.12","+88.88","delta",22,**race)
-bottom("Predicted","LAP PRED","predictedLap",468,162,"1:36.86","88:88.88",r"time:m\:ss\.ff",116,**race)
-consumption = "prop:DataCorePlugin.Computed.Fuel_LitersPerLap"
-bottom("Consumption","CONS",consumption,633,88,"2.9","88.8","0.0",116,AMBER,**race)
-bottom("Lap","LAP","lap",724,63,"5","888","0",22,**race)
-for i,(cap,key,pv,wide,fmt) in enumerate((
-        ("LAP OLD","lastLapTime","1:37.085","88:88.888","laptime"),
-        ("GAIN/LOSS","delta","-0.123","+88.888","+0.000;-0.000;0.000"),
-        ("LAP PRED","predictedLap","1:36.862","88:88.888","laptime"))):
-    bottom("Qualifying "+cap,cap,key,3+262*i,259,pv,wide,fmt,116 if i!=1 else 98,**quali)
-
-# The pit page uses the session's limit, with neutral indication when unavailable.
-pit = dict(Visible=PIT,PreviewVisible=False)
-d.add(Type="rect",Name="Pit background",X=0,Y=0,W=790,H=460,Color=BLACK,**pit)
-d.add(Type="gradient",Name="Pit flag",X=636,Y=8,W=138,H=48,Colors=["#200F19","#AC205C"],**pit)
-text("Pit","PIT",638,9,134,46,96,WHITE,**pit)
-panel("Pit consumption",47,96,129,104,**pit)
-text("Pit use","FCONS",49,100,125,34,94,WHITE,**pit)
-d.add(Type="rect",Name="Consumption line",X=48,Y=138,W=127,H=1,Color=EDGE,**pit)
-value("Pit consumption",consumption,49,141,125,55,110,"0.0",["88.8"],"0.0",**pit)
-pressure_grid(47,203,241,175,True,**pit)
-# The pit background follows speed continuously. A separate excess overlay can
-# be switched off by the showcase while the car is already over the limit.
-d.add(Type="rect",Name="Pit speed frame",X=304,Y=51,W=183,H=156,Color=EDGE,**pit)
-# The public file also works on the standard plugin. Read its three values
-# together on the formula clock. The local Enhanced build reads a live sample.
-excess = f"ncalc:if(({LIMIT})>0,round(max(0,isnull([SpeedKmh],0)-({LIMIT})),0),'-')"
-for variant, speed, gap, limit, colour in (
-        ("text","ncalc:isnull([SpeedKmh],0)",excess,PIT_LIMIT,
-         stops(PIT_SPEED,(0,"#27292C"),(1,"#216A21"),(2,"#BB171A"))),
-        ("logo","speed","pitSpeedExcess","pitSpeedLimit",
-         stops("pitSpeeding",(0,"#216A21"),(1,"#BB171A")))):
-    show = dict(pit,_variant=variant)
-    d.add(Type="rect",Name="Pit speed panel",X=305,Y=52,W=181,H=154,Color="#27292C",**colour,**show)
-    value("Pit offset",gap,409,53,72,32,101,"0",["188"],bg=None,rate=20,align="right",**show)
-    value("Pit speed",speed,310,85,171,76,122,"0",["388"],empty="0",bg=None,rate=20,**show)
-    value("Pit limit",limit,310,161,171,45,96,"60",["188"],bg=None,**show)
-panel("Pit gear",304,211,183,167,CORE,**pit)
-d.add(Type="gradient",Name="Gear top",X=305,Y=212,W=181,H=22,Colors=["#2E3032",CORE],**pit)
-d.add(Type="gradient",Name="Gear base",X=305,Y=356,W=181,H=21,Colors=[CORE,"#08090A"],**pit)
-value("Pit gear","gearText",313,235,165,120,117,"N",["8","N","R"],"text",bg=CORE,
-      rate=0,empty="N",**pit)
-panel("Pit status",660,111,72,165,**pit)
-panel("Pit auxiliaries",504,304,248,74,**pit)
-for i,caption in enumerate(("WIPER","FAN","A/C")):
-    text("Pit "+caption,caption,505+i*82,309,81,27,107,WHITE,group="Auxiliary",**pit)
-    text("Pit "+caption+" unavailable","--",505+i*82,342,81,30,107,WHITE,group="Auxiliary",**pit)
-finish_captions("Auxiliary")
-selectors(True,**pit)
-panel("Pit ID",286,384,74,73,**pit)
-value("Pit set","prop:"+RAW+"PlayerTireCompound",288,404,70,32,101,"ID 0",["ID 0"],"'ID '0",**pit)
-badge("Pit badge",395,392,49,**pit)
-panel("Pit compound",431,384,74,73,**pit)
-value("Pit compound",TYRE,433,404,70,32,101,"DRY",["WET"],"text",**pit)
-
-# Ignition off is black. Keep only the marque lockup for the boot sequence.
-off = dict(Visible="ncalc:![EngineIgnitionOn]",PreviewVisible=False)
-boot = dict(Visible="ncalc:changed(2000, [EngineIgnitionOn]) and [EngineIgnitionOn]", PreviewVisible=False)
-for tag,state in (("Ignition off",off),("Startup",boot)):
-    d.add(Type="rect",Name=tag+" background",X=0,Y=0,W=790,H=460,Color=BLACK,**state)
-if badge("Startup crest",395,149,150,**boot):
-    for i,colour in enumerate(("#108842",WHITE,"#D12438")):
-        d.add(Type="rect",Name="Tricolore "+str(i),X=346+i*33,Y=144,W=33,H=2,Color=colour,
-              _variant="logo",**boot)
-    text("Brand","LAMBORGHINI",130,170,530,80,90,"#F3D077",_variant="text",**boot)
-else:
-    text("Brand","LAMBORGHINI",130,170,530,80,90,"#F3D077",**boot)
-text("Division","SQUADRA CORSE",245,300,300,27,107,"#F3D077",**boot)
-assert not caption_groups
+# Keep the power masks above every data field and popup.
+d.startup("LAMBORGHINI", "TEMERARIO GT3", logo="lamborghini", car="tem")
 d.save()

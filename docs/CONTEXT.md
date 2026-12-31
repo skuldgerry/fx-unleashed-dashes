@@ -6,7 +6,7 @@ What this project is, how it works and where it stands, so work can pick up in a
 ## Setup it was made on
 
 - A **Simagic FX Pro** (800x480 screen) on an Alpha Ultimate base, running the FX Unleashed custom firmware in
-  **Unleashed (USB) mode**, with the SimHub plugin (FX Unleashed 0.7.3, now **FX Unleashed Enhanced** on 0.7.6) on SimHub
+  **Unleashed (USB) mode**, with the SimHub plugin (FX Unleashed 0.7.3, now **FX Unleashed Enhanced** 0.8.12) on SimHub
   9.13.2. Other SimHub plugins alongside: Lovely, Control Mapper, DNRLEDs.
 - Target sim: **iRacing** (GT3). Assetto Corsa and Le Mans Ultimate are used too.
 - The screen's picture memory (RAM drive) is on.
@@ -32,7 +32,7 @@ Diagnosis (2026-10-11, static analysis plus SimHub's formula engine, then confir
   `isnull([P], neutral)`.
 - The same in the other LMU dashes: Ferrari 296 (50 elements hidden: tyre pressures and temperatures, warnings), Porsche
   911 (27: delta, tyre and energy warnings, pit arrows).
-- Also without data in iRacing: virtual energy, TC slip, wipers, headlights, wet track; `[SessionTypeName]='Qualify'` is
+- Other missing LMU properties include virtual energy, TC slip and wet track. The Temerario now uses iRacing high-beam and wiper inputs; `[SessionTypeName]='Qualify'` is
   never true (iRacing says "Lone Qualify" / "Open Qualify" / "Offline Testing").
 - `scripts/probe-binds.ps1` lists what gives null in a dash; `scripts/patch-iracing.ps1` writes the fixed copy to
   `out/iracing/`.
@@ -45,7 +45,7 @@ Diagnosis (2026-10-11, static analysis plus SimHub's formula engine, then confir
   `Pages`/`PageSets`.
 - Per-car key: `"Game | CarId"` (e.g. `IRacing | bmwm4gt3`). In USB mode each car has a list of dashes; the FX Pro shows
   the first. The plugin logs each car as `[FXProRpmSync] car {Game | CarId}: {source}; rev LEDs at ...`.
-- Limits: screen link ~25 KB/s; picture memory 384 KB (336 KB usable, 512 B per file).
+- Budget for the standard screen link is about 25 KB/s. Enhanced uses up to 320 KiB and 120 cached files by default, including overhead.
 - Tool: `fxdash` (C#, built with SimHub installed): `check`, `fit-bands`, `verify`, `render`, `import`, `tune`,
   `package`, `bindings`, `schema`. Four gates before a dash is done (`docs/reference/create-dash-SKILL.md`). With SimHub
   open the plugin serves the same checks at `http://127.0.0.1:8899/api` (`scripts/gates_api.py`), no `fxdash.exe` needed.
@@ -67,28 +67,29 @@ Diagnosis (2026-10-11, static analysis plus SimHub's formula engine, then confir
 | Aston Martin Vantage GT3 EVO | `amvantageevogt3` | `lmgt3-aston-martin-iracing` | converted (built-in) | no |
 | BMW M4 GT3 | `bmwm4gt3` | `bmw-m4-gt3-iracing` | from scratch, redone from a frame of the sim (the 2024 manual is out of date) | yes |
 | Audi R8 LMS EVO II | `audir8lmsevo2gt3` | `audi-r8-lms-gt3-iracing` | from scratch | no (render approved) |
-| Lamborghini Huracán GT3 EVO | `lamborghinievogt3` | `lamborghini-huracan-gt3-iracing` | from scratch (day page) | yes |
+| Lamborghini Huracán GT3 EVO | `lamborghinievogt3` | `lamborghini-huracan-gt3-iracing` | from scratch, Day / Night / Tyres / Gain-Loss | yes |
+| Lamborghini Temerario GT3 | `lamborghinitemerariogt3` | `lamborghini-temerario-gt3-iracing` | from scratch, RACE1 / QUALI / PIT | yes |
 | Corvette Z06 GT3.R | `chevyvettez06rgt3` | `corvette-z06-gt3r-iracing` | from scratch, drawn background | to confirm |
 | any other car | - | `gt-default` | from scratch, based on the Lovely Dashboard's layout | yes; the default dash |
 
 - Car ids come from the plugin's car light database, never invented.
-- **Converted**: `scripts/patch-iracing.ps1` swaps the LMU-only properties (see the diagnosis) and marks name and author
-  ("iRacing - <car>", "skuldgerry (iRacing) / original: Redadeg"). They live only in `out/iracing/` and in SimHub.
-- **From scratch**: one `scripts/make_<car>.py` each, common parts in `scripts/dashkit.py`. They write to `dashes/` (the
-  repository version, no third-party material) and, when a logo is in `reference/logos/`, also to `out/local/` (the
-  version with the logo, the one installed).
-- The from-scratch dashes show setting changes (TC, ABS, brake bias, throttle map where there is one) and a start-up
-  sequence with the logo (ignition off / "SYSTEM CHECK"). **Neither comes from iRacing's manuals**, which don't describe
-  them: they were asked for. `gt-default` has no start-up sequence (some games don't report the ignition).
-- Fonts chosen on the wheel: 94 for labels, 110 for numbers, 90 for the M4's speed.
-- Corvette: `check` warns that its background takes ~11 s to draw on a wheel without picture memory.
+- `scripts/patch-iracing.ps1` adapts the LMU properties for iRacing. Converted dashboards use `iRacing - <car>` for
+  the name and `Skuldgerry` for the author. The `Source` field credits the original creator. These dashboards stay
+  in `out/iracing/` and SimHub.
+- See [Build and verify](build.md) for generators, formula sources and offline checks. The public pack contains the
+  GT default and the five original dashboards only. Private conversions and brand graphics stay outside Git.
+- The GT3 dashboards enter standby in the garage and begin their own timed checks on ignition. The GT default
+  has no power screen because some games do not report ignition state.
+- The [Temerario](temerario-gt3.md) follows the in-car selector and the limiter switch. The
+  [Huracán](huracan-gt3.md) follows four pages and uses picture memory. The M4 has one shared adjustment popup,
+  a pressure fallback, a lap result card and a high-beam signal.
 
 ### Shift lights
 
 - Audit of the ten GT3s, measurements and plan: `docs/rev-lights-plan.md`.
-- Since FX Unleashed 0.7.6 the plugin reads iRacing cars' own shift lights from the sim's files (per gear, colour
-  stages, the blink, the pit limiter). That covers what was measured here by hand (the McLaren 720S's blue then red and
-  blue, the BMW M4's two white dots).
+- [Enhanced 0.8.12](https://github.com/skuldgerry/fx-unleashed-enhanced/releases/tag/v0.8.12) includes per-car
+  GT3 shift and limiter patterns. The optional ABS and side-light effects belong to a light preset, independently
+  of the dashboard selected for a car.
 - Measuring in the sim: `scripts/capture_shiftlights.py` records the screen (or only the light bar) with the rpm and gear
   of each frame; `scripts/watch_prop.py` logs every change of a SimHub property.
 - Headlight flash in iRacing: `dcHeadlightFlash` is only true for ~70 ms per press. The converted dashes' and the
@@ -99,8 +100,7 @@ Diagnosis (2026-10-11, static analysis plus SimHub's formula engine, then confir
 `.deps/`, `out/` and `reference/` (see `.gitignore`): the plugin's code, iRacing manuals, brand logos, dashes converted
 from other people's work, versions with logos, copies of Lovely Car Data.
 
-## To do
+## Further comparisons
 
-- Corvette: confirm on the wheel; panel highlights if the look is kept; the colour behind the numbers.
-- Lamborghini: the shift flash's blue a little darker; night and qualifying pages.
-- Aston Martin and Audi: not driven (cars not owned).
+- Compare the Audi R8 LMS EVO II and Corvette Z06 GT3.R with current cockpit pages and ignition behaviour.
+- Confirm tyre colour transitions and control indicators with live signals where available.

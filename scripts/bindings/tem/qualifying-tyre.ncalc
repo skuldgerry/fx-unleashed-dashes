@@ -1,0 +1,1 @@
+if(isnull([DataCorePlugin.GameRawData.Telemetry.PlayerTireCompound],-1)=0,'DRY',if(isnull([DataCorePlugin.GameRawData.Telemetry.PlayerTireCompound],-1)=1,'WET','-'))

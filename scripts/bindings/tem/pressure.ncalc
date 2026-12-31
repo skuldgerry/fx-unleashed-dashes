@@ -1,0 +1,1 @@
+if(isnull([TyrePressure@corner@],0)>0,if(isnull([TyrePressureUnit],'')='Psi',isnull([TyrePressure@corner@],0)*0.06894757,if(isnull([TyrePressureUnit],'')='Kpa' or isnull([TyrePressureUnit],'')='kPa',isnull([TyrePressure@corner@],0)/100,if(isnull([TyrePressureUnit],'')='Bar' or isnull([TyrePressureUnit],'')='bar',isnull([TyrePressure@corner@],0),'-'))),'-')

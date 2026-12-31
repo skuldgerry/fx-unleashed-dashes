@@ -59,6 +59,6 @@ d.banner("Pit limiter", "PIT", 206, 186, 208, 86, "#20A030", WHITE, "pitLimiter"
 
 # ---- setting-change popups (over the gear and the two TCs) and the start-up sequence
 d.popups(333, 4, 256, 178, ["TC", "ABS", "BB", "THR"])
-d.startup("AUDI", "R8 LMS GT3 EVO II", logo="audi")
+d.startup("AUDI", "R8 LMS GT3 EVO II", logo="audi", car="audi")
 
 d.save()
