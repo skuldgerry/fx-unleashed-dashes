@@ -1,0 +1,1 @@
+if(isnull([DataCorePlugin.GameRawData.Telemetry.@wheel@pressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.@wheel@pressure],0),if(isnull([TyrePressure@corner@],0)>0,if([TyrePressureUnit]='Psi',[TyrePressure@corner@]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressure@corner@]*100,[TyrePressure@corner@])),0))

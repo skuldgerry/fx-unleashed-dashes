@@ -1,58 +1,75 @@
-# Build and verify the dashboard pack
+# Build the FX Pro dashboards
 
-Use Python 3 with Pillow on Windows. Set `FXDASH_EXE` to the matching
+Use Windows, Python 3 and Pillow. Set `FXDASH_EXE` to the
 [Enhanced 0.8.12 build of fxdash](https://github.com/skuldgerry/fx-unleashed-enhanced/tree/v0.8.12/tools/fxdash).
-The command line needs the local SimHub assemblies. The checks run offline.
+The command line needs the local SimHub assemblies. The offline checks leave SimHub
+and the wheel untouched.
 
-From the repository root in PowerShell, regenerate the six dashboards and build the pack.
+## Rebuild both packs
+
+From the repository root in PowerShell, run the generators, then the packer.
 
 ```powershell
-python scripts/make_gt_default.py
-python scripts/make_audi_r8_gt3.py
-python scripts/make_bmw_m4_gt3.py
-python scripts/make_corvette_z06_gt3r.py
-python scripts/make_lamborghini_huracan_gt3.py
-python scripts/make_lamborghini_temerario_gt3.py
+Get-ChildItem -LiteralPath scripts -Filter 'make_*.py' -File | Sort-Object Name | ForEach-Object {
+    if ($_.Name -ne 'make_profile.py') {
+        python $_.FullName
+        if ($LASTEXITCODE) { throw "Generator failed for $($_.Name)" }
+    }
+}
 python scripts/pack_dashes.py --gate
 ```
 
-The packer writes individual `.fxdash.json` files and a flat ZIP to
-`out/release/dashes-1.1.0/`. It uses the plugin's local packaging command to enforce the same
-size and script checks as file import. It verifies the ZIP against each export. Running without
-`--gate` skips the longer screen simulations. Both forms leave SimHub and the wheel alone.
+The packer writes `out/release/dashes-1.2.0/`. It checks each export against the plugin’s
+file import rules, verifies the embedded images, source credits, page sets and expressions,
+then compares the contents of both archives with their expected files.
 
-## Edit a panel
+| Output | Contents |
+| --- | --- |
+| `all-dashes-1.2.0.zip` | All 12 Enhanced dashboards with a 60 Hz target |
+| `*.fxdash.json` | The same 12 dashboards for individual import |
+| `fx-unleashed-0.8.1-dashes-30hz-1.2.0.zip` | Seven 30 Hz copies with the shared M4 font set to 35 |
 
-- `scripts/dashkit.py` handles layout primitives, text widths, update rates and power screens.
-- The M4, Huracán and Temerario generators use `scripts/gt3.py` to combine geometry and native
-  instruments with small PNG faces from `scripts/faces/`. The images contain original captions,
-  icons and panel shapes. The live digits use the wheel's fonts.
-- Formula sources live in `scripts/bindings/`. The generators substitute the wheel position,
-  selected reading and ignition timing, then embed the expressions in the JSON file.
-  A formula can render successfully and still fail the plugin's import rules. Run the packer
-  before sharing any changes.
-- The public output contains text-only power screens. Optional badges under `reference/logos/`
-  are used only by the local copies under `out/local/`.
+Omit `--gate` to skip the longer Enhanced simulations. The packer still runs the file checks.
 
-## Release checks
+## Edit a dashboard
 
-The extended check covers layout, text bands, a simulated lap, the wheel demo and overlays.
-Inspect the contact sheets under `out/checks/`. The 800 × 480 display uses a 10 × 20 offset.
-The Huracán runs with `--ram` because its four pages rely on picture memory.
+- Change positions, formatting and modes in the corresponding `scripts/make_*.py` generator.
+  The car guides link to each generator. The active area is 790 × 460, with an offset of 10 × 20.
+- `scripts/dashkit.py` handles layout, refresh rates and power screens. `scripts/gt3.py`
+  combines the instrument artwork and formulas for dashboards with custom faces.
+- `scripts/faces/` holds the instrument graphics. `scripts/bindings/` holds JavaScript and
+  NCalc formulas. The generator embeds both in the dashboard. End users need only the JSON.
+- Keep the `Source` field when updating an adaptation. Optional local brand images
+  under `reference/logos/` belong in `out/local/`. Release files use text at startup.
 
-| Dashboard | Peak B/s with picture memory | Peak B/s without picture memory |
-| --- | ---: | ---: |
-| Audi R8 LMS | 5,910 | 3,660 |
-| BMW M4 | 4,174 | 2,228 |
-| Corvette Z06 | 6,265 | 12,226 |
-| GT default | 6,695 | 5,139 |
-| Huracán | 4,865 | Use the [1.0.0 layout](huracan-gt3.md#picture-memory) |
-| Temerario | 17,073 | 15,398 |
+## Check the exported ZIPs
 
-These figures come from the 300-second wheel demo with picture memory and the 120-second lap
-without it. The scenarios differ, so use each column to check its own link budget.
-The 1.0.0 Huracán peaked at 3,125 B/s in the 120-second lap.
+Run each plugin’s `fxdash.exe` against its own exports. Set `FXDASH_OFFICIAL` to the
+[0.8.1 build](https://github.com/fxunleashed/fx-unleashed/tree/v0.8.1/tools/fxdash) for the second command.
+Use an empty output folder for each run.
 
-Before publishing, check a clean import and an upgrade from the previous pack in a separate
-test folder. Confirm dashboard IDs, page selectors, covers on startup and signal priority in PIT.
-Do a cockpit comparison for new cars before describing them as verified on track.
+```powershell
+$release = 'out/release/dashes-1.2.0'
+function Test-DashboardArchive($tool, $file, $dest) {
+    Expand-Archive -LiteralPath (Join-Path $release $file) -DestinationPath $dest
+    Get-ChildItem -LiteralPath $dest -Filter '*.fxdash.json' -File | ForEach-Object {
+        $extra = @()
+        if ($_.Name -like '*huracan*') { $extra = @('--ram') }
+        $report = Join-Path $dest $_.BaseName
+        & $tool gate $_.FullName --pad 10,20 --out $report @extra
+        if ($LASTEXITCODE) { throw "Check failed for $($_.Name)" }
+    }
+}
+Test-DashboardArchive $env:FXDASH_EXE 'all-dashes-1.2.0.zip' 'out/test-enhanced'
+Test-DashboardArchive $env:FXDASH_OFFICIAL 'fx-unleashed-0.8.1-dashes-30hz-1.2.0.zip' 'out/test-official'
+```
+
+Check the sheet and report for each car. The simulations cover text fit, a lap, demo
+driving and overlays. The four-page Huracán requires picture memory. Use the
+[single-page alternative](huracan-gt3.md#picture-memory) when that feature is disabled.
+
+For a release, verify a fresh import and an upgrade from the previous pack in an isolated
+library. Check IDs, saved pages, duplicate handling, and the 30 Hz rate in the official
+plugin. Compare new layouts with the in-car display before listing them as cockpit replicas.
+
+[Catalogue](../README.md#catalogue) · [Compatibility](compatibility.md)

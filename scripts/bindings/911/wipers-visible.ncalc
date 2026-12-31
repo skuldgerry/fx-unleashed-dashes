@@ -1,0 +1,1 @@
+isnull([DataCorePlugin.GameRawData.Telemetry.dcToggleWindshieldWipers],false) or isnull([DataCorePlugin.GameRawData.Telemetry.dcTriggerWindshieldWipers],false)

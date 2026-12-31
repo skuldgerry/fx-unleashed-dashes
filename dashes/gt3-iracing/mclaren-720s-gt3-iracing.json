@@ -1,0 +1,3111 @@
+{
+  "FormatVersion": 2,
+  "Id": "mclaren-720s-gt3-iracing",
+  "Name": "iRacing - McLaren 720S GT3 EVO",
+  "Author": "Skuldgerry",
+  "Description": "RACE 1, RACE 2, QUALI and PIT. Automatic page selection with brake and tyre data and an amber bias alert.",
+  "Elements": [
+    {
+      "Type": "label",
+      "Name": "McLaren",
+      "X": 6,
+      "Y": 4,
+      "W": 211,
+      "H": 45,
+      "Text": "McLAREN",
+      "Font": 98,
+      "Align": "center",
+      "Color": "#F3F4F4",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "720S GT3 badge",
+      "X": 581,
+      "Y": 20,
+      "W": 198,
+      "H": 16,
+      "Image": "720s-gt3-badge",
+      "MaxColors": 4,
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "EVO badge",
+      "X": 736,
+      "Y": 39,
+      "W": 44,
+      "H": 14,
+      "Image": "evo-badge",
+      "MaxColors": 3,
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "Upper rules",
+      "X": 46,
+      "Y": 59,
+      "W": 697,
+      "H": 23,
+      "Image": "upper-rules",
+      "MaxColors": 6,
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "Lower rules",
+      "X": 46,
+      "Y": 382,
+      "W": 697,
+      "H": 22,
+      "Image": "lower-rules",
+      "MaxColors": 6,
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "Electronics strip",
+      "X": 227,
+      "Y": 7,
+      "W": 339,
+      "H": 43,
+      "Image": "electronics-strip",
+      "MaxColors": 6,
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "MAP",
+      "X": 215,
+      "Y": 22,
+      "W": 62,
+      "H": 32,
+      "Color": "#197FED",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "prop:DataCorePlugin.GameRawData.Telemetry.dcThrottleShape",
+      "UpdateHz": 10,
+      "Samples": [
+        "18"
+      ],
+      "PreviewText": "1",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "TC1",
+      "X": 288,
+      "Y": 22,
+      "W": 62,
+      "H": 32,
+      "Color": "#F4F4F4",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "tcLevel",
+      "UpdateHz": 10,
+      "Samples": [
+        "18"
+      ],
+      "PreviewText": "4",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "TC2",
+      "X": 363,
+      "Y": 22,
+      "W": 62,
+      "H": 32,
+      "Color": "#E5B8E5",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcTractionControl2],[TCLevel])",
+      "UpdateHz": 10,
+      "Samples": [
+        "18"
+      ],
+      "PreviewText": "4",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "ABS",
+      "X": 436,
+      "Y": 22,
+      "W": 62,
+      "H": 32,
+      "Color": "#EE252B",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "absLevel",
+      "UpdateHz": 10,
+      "Samples": [
+        "18"
+      ],
+      "PreviewText": "4",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "Lap counters",
+      "X": 10,
+      "Y": 80,
+      "W": 262,
+      "H": 169,
+      "Image": "lap-counters",
+      "MaxColors": 6,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Prediction",
+      "X": 15,
+      "Y": 100,
+      "W": 250,
+      "H": 57,
+      "Color": "#F4F4F4",
+      "Font": 106,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapBestLapTime],0)>0,round((isnull([DataCorePlugin.GameRawData.Telemetry.LapBestLapTime],0)+if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0))*100,0)/100.0,1.0)",
+      "Format": "time:mm\\:ss\\:ff",
+      "UpdateHz": 5,
+      "Empty": "00:01:00",
+      "Samples": [
+        "88:88:88"
+      ],
+      "PreviewText": "07:53:65",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Delta sign",
+      "X": 57,
+      "Y": 179,
+      "W": 35,
+      "H": 48,
+      "Color": "#29E42B",
+      "ColorBind": "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0)",
+      "ColorStops": [
+        {
+          "Value": -1.0,
+          "Color": "#29E42B"
+        },
+        {
+          "Value": -0.0001,
+          "Color": "#29E42B"
+        },
+        {
+          "Value": 0.0,
+          "Color": "#EE252B"
+        },
+        {
+          "Value": 1.0,
+          "Color": "#EE252B"
+        }
+      ],
+      "Font": 97,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0)<0,'-','+'),'')",
+      "Format": "text",
+      "UpdateHz": 10,
+      "Empty": "",
+      "Samples": [
+        "+",
+        "-"
+      ],
+      "PreviewText": "-",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Delta",
+      "X": 92,
+      "Y": 179,
+      "W": 123,
+      "H": 48,
+      "Color": "#29E42B",
+      "ColorBind": "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0)",
+      "ColorStops": [
+        {
+          "Value": -1.0,
+          "Color": "#29E42B"
+        },
+        {
+          "Value": -0.0001,
+          "Color": "#29E42B"
+        },
+        {
+          "Value": 0.0,
+          "Color": "#EE252B"
+        },
+        {
+          "Value": 1.0,
+          "Color": "#EE252B"
+        }
+      ],
+      "Font": 97,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:round(abs(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0))*100,0)/100.0",
+      "Format": "time:ss\\:ff",
+      "UpdateHz": 10,
+      "Empty": "00:00",
+      "Samples": [
+        "88:88"
+      ],
+      "PreviewText": "00:47",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Last lap",
+      "X": 2,
+      "Y": 252,
+      "W": 174,
+      "H": 36,
+      "Color": "#F4F4F4",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapLastLapTime],0)>0,round(isnull([DataCorePlugin.GameRawData.Telemetry.LapLastLapTime],0)*100,0)/100.0,1.0)",
+      "Format": "time:mm\\:ss\\:ff",
+      "UpdateHz": 10,
+      "Empty": "00:01:00",
+      "Samples": [
+        "88:88:88"
+      ],
+      "PreviewText": "07:53:65",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Laps",
+      "X": 180,
+      "Y": 252,
+      "W": 82,
+      "H": 36,
+      "Color": "#F4F4F4",
+      "Font": 60,
+      "Align": "right",
+      "Background": "#000000",
+      "Bind": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar lap=+($prop('DataCorePlugin.GameRawData.Telemetry.Lap'));\nvar running=+($prop('DataCorePlugin.GameRawData.Telemetry.LapCurrentLapTime'));\nif(!(Math.abs(lap)<Infinity)||lap<0){root.last=null;return 0;}\nif(root.last==null||now<root.when||now-root.when>3||lap<root.last||lap>root.last+1){root.shown=lap;root.wait=null;}\nelse if(lap>root.last)root.wait=now;\nif(root.wait!=null && ((running>0 && running<3)||now-root.wait>1.1)){root.shown=lap;root.wait=null;}\nroot.last=lap;root.when=now;return root.shown;",
+      "UpdateHz": 10,
+      "Empty": "0",
+      "Samples": [
+        "888"
+      ],
+      "PreviewText": "2",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "Lower readings",
+      "X": 25,
+      "Y": 305,
+      "W": 242,
+      "H": 40,
+      "Image": "lower-readings",
+      "MaxColors": 6,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Coolant",
+      "X": 12,
+      "Y": 346,
+      "W": 119,
+      "H": 40,
+      "Color": "#197FED",
+      "ColorBind": "waterTemp",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 79.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 80.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 140.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 98,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "waterTemp",
+      "UpdateHz": 4,
+      "Samples": [
+        "188"
+      ],
+      "PreviewText": "81",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Battery",
+      "X": 136,
+      "Y": 346,
+      "W": 137,
+      "H": 40,
+      "Color": "#F4F4F4",
+      "Font": 98,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "prop:DataCorePlugin.GameRawData.Telemetry.Voltage",
+      "Format": "0.0",
+      "UpdateHz": 2,
+      "Samples": [
+        "88.8"
+      ],
+      "PreviewText": "13.8",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "RACE 1 caption",
+      "X": 6,
+      "Y": 434,
+      "W": 87,
+      "H": 20,
+      "Image": "race-1-caption",
+      "MaxColors": 3,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "RPM",
+      "X": 300,
+      "Y": 87,
+      "W": 192,
+      "H": 42,
+      "Color": "#F4F4F4",
+      "Font": 8,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "rpm",
+      "UpdateHz": 30,
+      "Samples": [
+        "8888"
+      ],
+      "PreviewText": "7046",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Gear",
+      "X": 294,
+      "Y": 131,
+      "W": 202,
+      "H": 203,
+      "Color": "#F79F0C",
+      "Font": 30,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "gearText",
+      "Format": "text",
+      "Empty": "N",
+      "Samples": [
+        "N",
+        "R",
+        "6"
+      ],
+      "PreviewText": "5",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Speed",
+      "X": 300,
+      "Y": 335,
+      "W": 190,
+      "H": 43,
+      "Color": "#F4F4F4",
+      "Font": 8,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "speed",
+      "UpdateHz": 30,
+      "Samples": [
+        "388"
+      ],
+      "PreviewText": "268",
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "TYRE DATA caption",
+      "X": 556,
+      "Y": 80,
+      "W": 143,
+      "H": 20,
+      "Image": "tyre-data-caption",
+      "MaxColors": 3,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Pressure LF",
+      "X": 497,
+      "Y": 110,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Temperature LF",
+      "X": 497,
+      "Y": 142,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([TyreTemperatureFrontLeft],0)>0,[TyreTemperatureFrontLeft],isnull([DataCorePlugin.GameRawData.Telemetry.LFtempCM],'-'))",
+      "ColorStops": [
+        {
+          "Value": -50.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 49.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 50.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 200.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([TyreTemperatureFrontLeft],0)>0,[TyreTemperatureFrontLeft],isnull([DataCorePlugin.GameRawData.Telemetry.LFtempCM],'-'))",
+      "UpdateHz": 4,
+      "Samples": [
+        "188"
+      ],
+      "PreviewText": "72",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "rect",
+      "Name": "Tyre block LF",
+      "X": 591,
+      "Y": 114,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#2B840A"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#2B840A"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Pressure RF",
+      "X": 680,
+      "Y": 110,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Temperature RF",
+      "X": 680,
+      "Y": 142,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([TyreTemperatureFrontRight],0)>0,[TyreTemperatureFrontRight],isnull([DataCorePlugin.GameRawData.Telemetry.RFtempCM],'-'))",
+      "ColorStops": [
+        {
+          "Value": -50.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 49.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 50.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 200.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([TyreTemperatureFrontRight],0)>0,[TyreTemperatureFrontRight],isnull([DataCorePlugin.GameRawData.Telemetry.RFtempCM],'-'))",
+      "UpdateHz": 4,
+      "Samples": [
+        "188"
+      ],
+      "PreviewText": "72",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "rect",
+      "Name": "Tyre block RF",
+      "X": 642,
+      "Y": 114,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#2B840A"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#2B840A"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Pressure LR",
+      "X": 497,
+      "Y": 189,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Temperature LR",
+      "X": 497,
+      "Y": 221,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([TyreTemperatureRearLeft],0)>0,[TyreTemperatureRearLeft],isnull([DataCorePlugin.GameRawData.Telemetry.LRtempCM],'-'))",
+      "ColorStops": [
+        {
+          "Value": -50.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 49.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 50.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 200.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([TyreTemperatureRearLeft],0)>0,[TyreTemperatureRearLeft],isnull([DataCorePlugin.GameRawData.Telemetry.LRtempCM],'-'))",
+      "UpdateHz": 4,
+      "Samples": [
+        "188"
+      ],
+      "PreviewText": "72",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "rect",
+      "Name": "Tyre block LR",
+      "X": 591,
+      "Y": 193,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#2B840A"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#2B840A"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Pressure RR",
+      "X": 680,
+      "Y": 189,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Temperature RR",
+      "X": 680,
+      "Y": 221,
+      "W": 92,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([TyreTemperatureRearRight],0)>0,[TyreTemperatureRearRight],isnull([DataCorePlugin.GameRawData.Telemetry.RRtempCM],'-'))",
+      "ColorStops": [
+        {
+          "Value": -50.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 49.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 50.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 200.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([TyreTemperatureRearRight],0)>0,[TyreTemperatureRearRight],isnull([DataCorePlugin.GameRawData.Telemetry.RRtempCM],'-'))",
+      "UpdateHz": 4,
+      "Samples": [
+        "188"
+      ],
+      "PreviewText": "72",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "rect",
+      "Name": "Tyre block RR",
+      "X": 642,
+      "Y": 193,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#2B840A"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#2B840A"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "Fuel captions",
+      "X": 527,
+      "Y": 256,
+      "W": 213,
+      "H": 100,
+      "Image": "fuel-captions",
+      "MaxColors": 6,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Fuel used",
+      "X": 498,
+      "Y": 296,
+      "W": 119,
+      "H": 40,
+      "Color": "#F4F4F4",
+      "Font": 98,
+      "Align": "right",
+      "Background": "#000000",
+      "Bind": "js:var tm=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar level=$prop('DataCorePlugin.GameRawData.Telemetry.FuelLevel');\nvar active=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nif(tm==null||level==null||active===false||active===0)return '-';\nvar now=+(tm), fuel=+(level);\nif(!(Math.abs(fuel)<Infinity)||!(Math.abs(now)<Infinity)||now<0||fuel<0||fuel>1000)return '-';\nif(root.prev==null||now<root.when){root.used=0;root.prev=fuel;}\nvar dl=root.prev-fuel;\nif(dl>0 && dl<0.7 && now-root.when<3)root.used+=dl;\nroot.prev=fuel;root.when=now;\nreturn root.used;",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "188.8"
+      ],
+      "PreviewText": "14.1",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Fuel level",
+      "X": 618,
+      "Y": 296,
+      "W": 124,
+      "H": 40,
+      "Color": "#F4F4F4",
+      "Font": 98,
+      "Align": "right",
+      "Background": "#000000",
+      "Bind": "prop:DataCorePlugin.GameRawData.Telemetry.FuelLevel",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "188.8"
+      ],
+      "PreviewText": "39.6",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "value",
+      "Name": "Last lap fuel",
+      "X": 541,
+      "Y": 356,
+      "W": 187,
+      "H": 40,
+      "Color": "#F4F4F4",
+      "Font": 98,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "js:var tm=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar level=$prop('DataCorePlugin.GameRawData.Telemetry.FuelLevel');\nvar active=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nif(tm==null||level==null||active===false||active===0)return '-';\nvar now=+(tm), fuel=+(level);\nif(!(Math.abs(fuel)<Infinity)||!(Math.abs(now)<Infinity)||now<0||fuel<0||fuel>1000)return '-';\nvar n=$prop('DataCorePlugin.GameRawData.Telemetry.Lap');\nvar lap=+(n), measured=+($prop('DataCorePlugin.Computed.Fuel_LastLapConsumption'));\nif(n==null||!(Math.abs(lap)<Infinity)||lap<0)return '-';\nvar timer=+($prop('DataCorePlugin.GameRawData.Telemetry.LapCurrentLapTime'));\nvar result=+($prop('DataCorePlugin.GameRawData.Telemetry.LapLastLapTime'));\nvar reset=root.prev==null||now<root.when||now-root.when>=3||lap<root.lap||lap>root.lap+1;\nvar newTime=result>0 && result!==root.result;\nvar rolled=timer>=0 && root.timer>timer+1;\nif(reset||rolled||newTime||!(timer>0)||now>=root.publishBy)root.hold=false;\nvar wait=!reset && lap===root.lap+1 && root.lap>=1 && timer>2 && root.timer>0 && !newTime && !rolled;\nroot.timer=timer;root.result=result;\nif(root.prev==null||now<root.when){\n root.last=measured>0?measured:0;root.current=0;root.full=false;\n root.prev=fuel;root.lap=lap;root.when=now;\n}\nvar dl=root.prev-fuel;\nif(now-root.when>=3||dl>=0.7||lap<root.lap||lap>root.lap+1){\n root.current=0;root.full=false;\n}else if(dl>0){root.current+=dl;}\nif(lap>root.lap){\n if(wait){root.frozen=root.last;root.hold=true;root.publishBy=now+2;}\n if(root.full && lap===root.lap+1 && root.current>0.1)root.last=root.current;\n else if(measured>0)root.last=measured;\n root.full=true;root.current=0;\n}\nroot.prev=fuel;root.lap=lap;root.when=now;\nreturn root.hold ? root.frozen : root.last;",
+      "Format": "0.000",
+      "UpdateHz": 30,
+      "Empty": "0.000",
+      "Samples": [
+        "88.888"
+      ],
+      "PreviewText": "14.740",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "RACE 2 caption",
+      "X": 6,
+      "Y": 434,
+      "W": 87,
+      "H": 20,
+      "Image": "race-2-caption",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Brake temperature title",
+      "X": 495,
+      "Y": 80,
+      "W": 277,
+      "H": 20,
+      "Image": "brake-temperature-title",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Brake balance title",
+      "X": 520,
+      "Y": 255,
+      "W": 225,
+      "H": 20,
+      "Image": "brake-balance-title",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Brake balance",
+      "X": 499,
+      "Y": 276,
+      "W": 268,
+      "H": 58,
+      "Color": "#F4F4F4",
+      "Font": 106,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "brakeBias",
+      "Format": "0.0",
+      "UpdateHz": 10,
+      "Samples": [
+        "88.8"
+      ],
+      "PreviewText": "54.0",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Brake block FL",
+      "X": 591,
+      "Y": 114,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Brake temperature FL",
+      "X": 497,
+      "Y": 118,
+      "W": 92,
+      "H": 40,
+      "Color": "#197FED",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([BrakeTemperatureFrontLeft],0)>0,[BrakeTemperatureFrontLeft],'-')",
+      "UpdateHz": 4,
+      "Samples": [
+        "8888"
+      ],
+      "PreviewText": "-",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Brake block FR",
+      "X": 642,
+      "Y": 114,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Brake temperature FR",
+      "X": 680,
+      "Y": 118,
+      "W": 92,
+      "H": 40,
+      "Color": "#197FED",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([BrakeTemperatureFrontRight],0)>0,[BrakeTemperatureFrontRight],'-')",
+      "UpdateHz": 4,
+      "Samples": [
+        "8888"
+      ],
+      "PreviewText": "-",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Brake block RL",
+      "X": 591,
+      "Y": 193,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Brake temperature RL",
+      "X": 497,
+      "Y": 197,
+      "W": 92,
+      "H": 40,
+      "Color": "#197FED",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([BrakeTemperatureRearLeft],0)>0,[BrakeTemperatureRearLeft],'-')",
+      "UpdateHz": 4,
+      "Samples": [
+        "8888"
+      ],
+      "PreviewText": "-",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Brake block RR",
+      "X": 642,
+      "Y": 193,
+      "W": 25,
+      "H": 48,
+      "Color": "#197FED",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Brake temperature RR",
+      "X": 680,
+      "Y": 197,
+      "W": 92,
+      "H": 40,
+      "Color": "#197FED",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([BrakeTemperatureRearRight],0)>0,[BrakeTemperatureRearRight],'-')",
+      "UpdateHz": 4,
+      "Samples": [
+        "8888"
+      ],
+      "PreviewText": "-",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "QUALI caption",
+      "X": 6,
+      "Y": 434,
+      "W": 86,
+      "H": 20,
+      "Image": "quali-caption",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Quali last title",
+      "X": 37,
+      "Y": 235,
+      "W": 199,
+      "H": 20,
+      "Image": "quali-last-title",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Quali prediction title",
+      "X": 509,
+      "Y": 122,
+      "W": 262,
+      "H": 20,
+      "Image": "quali-prediction-title",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Quali prediction",
+      "X": 510,
+      "Y": 144,
+      "W": 260,
+      "H": 55,
+      "Color": "#F4F4F4",
+      "Font": 106,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapBestLapTime],0)>0,round((isnull([DataCorePlugin.GameRawData.Telemetry.LapBestLapTime],0)+if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0))*100,0)/100.0,1.0)",
+      "Format": "time:mm\\:ss\\:ff",
+      "UpdateHz": 5,
+      "Empty": "00:01:00",
+      "Samples": [
+        "88:88:88"
+      ],
+      "PreviewText": "07:53:65",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Quali last lap",
+      "X": 7,
+      "Y": 257,
+      "W": 260,
+      "H": 55,
+      "Color": "#F4F4F4",
+      "Font": 106,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapLastLapTime],0)>0,round(isnull([DataCorePlugin.GameRawData.Telemetry.LapLastLapTime],0)*100,0)/100.0,1.0)",
+      "Format": "time:mm\\:ss\\:ff",
+      "UpdateHz": 10,
+      "Empty": "00:01:00",
+      "Samples": [
+        "88:88:88"
+      ],
+      "PreviewText": "07:53:65",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Quali pressure FL",
+      "X": 565,
+      "Y": 199,
+      "W": 76,
+      "H": 36,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Quali FL",
+      "X": 531,
+      "Y": 209,
+      "W": 31,
+      "H": 17,
+      "Image": "quali-fl",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Quali pressure FR",
+      "X": 659,
+      "Y": 199,
+      "W": 76,
+      "H": 36,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Quali FR",
+      "X": 738,
+      "Y": 209,
+      "W": 31,
+      "H": 17,
+      "Image": "quali-fr",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Quali pressure RL",
+      "X": 565,
+      "Y": 241,
+      "W": 76,
+      "H": 36,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Quali RL",
+      "X": 531,
+      "Y": 251,
+      "W": 31,
+      "H": 17,
+      "Image": "quali-rl",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Quali pressure RR",
+      "X": 659,
+      "Y": 241,
+      "W": 76,
+      "H": 36,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#000000",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Quali RR",
+      "X": 738,
+      "Y": 251,
+      "W": 31,
+      "H": 17,
+      "Image": "quali-rr",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Quali ruler 0",
+      "X": 6,
+      "Y": 135,
+      "W": 133,
+      "H": 2,
+      "Color": "#325227",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Quali base 0",
+      "X": 6,
+      "Y": 169,
+      "W": 133,
+      "H": 2,
+      "Color": "#223A1C",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta gain 1",
+      "X": 121,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#142C10",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.07142857142857142,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.07132857142857142,
+          "Color": "#142C10"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#142C10"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta gain 2",
+      "X": 102,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#142C10",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.21428571428571427,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.21418571428571428,
+          "Color": "#142C10"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#142C10"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta gain 3",
+      "X": 83,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#142C10",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.35714285714285715,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.35704285714285716,
+          "Color": "#142C10"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#142C10"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta gain 4",
+      "X": 64,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#142C10",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.5,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.4999,
+          "Color": "#142C10"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#142C10"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta gain 5",
+      "X": 45,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#142C10",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.6428571428571429,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.6427571428571429,
+          "Color": "#142C10"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#142C10"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta gain 6",
+      "X": 26,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#142C10",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.7857142857142857,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.7856142857142857,
+          "Color": "#142C10"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#142C10"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta gain 7",
+      "X": 7,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#142C10",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.9285714285714286,
+          "Color": "#28CE26"
+        },
+        {
+          "Value": -0.9284714285714286,
+          "Color": "#142C10"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#142C10"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 0 0",
+      "X": 6,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#335D2B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 0 1",
+      "X": 33,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#335D2B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 0 2",
+      "X": 59,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#335D2B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 0 3",
+      "X": 86,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#335D2B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 0 4",
+      "X": 112,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#335D2B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 0 5",
+      "X": 139,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#335D2B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Quali ruler 1",
+      "X": 139,
+      "Y": 135,
+      "W": 133,
+      "H": 2,
+      "Color": "#562324",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Quali base 1",
+      "X": 139,
+      "Y": 169,
+      "W": 133,
+      "H": 2,
+      "Color": "#431E1B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta loss 1",
+      "X": 140,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#2C1011",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.07132857142857142,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.07142857142857142,
+          "Color": "#E21D1E"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#E21D1E"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta loss 2",
+      "X": 159,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#2C1011",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.21418571428571428,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.21428571428571427,
+          "Color": "#E21D1E"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#E21D1E"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta loss 3",
+      "X": 178,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#2C1011",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.35704285714285716,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.35714285714285715,
+          "Color": "#E21D1E"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#E21D1E"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta loss 4",
+      "X": 197,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#2C1011",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.4999,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.5,
+          "Color": "#E21D1E"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#E21D1E"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta loss 5",
+      "X": 216,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#2C1011",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.6427571428571429,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.6428571428571429,
+          "Color": "#E21D1E"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#E21D1E"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta loss 6",
+      "X": 235,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#2C1011",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.7856142857142857,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.7857142857142857,
+          "Color": "#E21D1E"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#E21D1E"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Delta loss 7",
+      "X": 254,
+      "Y": 142,
+      "W": 16,
+      "H": 23,
+      "Color": "#2C1011",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)",
+      "ColorStops": [
+        {
+          "Value": -10.0,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.9284714285714286,
+          "Color": "#2C1011"
+        },
+        {
+          "Value": 0.9285714285714286,
+          "Color": "#E21D1E"
+        },
+        {
+          "Value": 10.0,
+          "Color": "#E21D1E"
+        }
+      ],
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 1 0",
+      "X": 139,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#335D2B",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 1 1",
+      "X": 166,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#651F20",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 1 2",
+      "X": 192,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#651F20",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 1 3",
+      "X": 219,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#651F20",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 1 4",
+      "X": 245,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#651F20",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Tick 1 5",
+      "X": 272,
+      "Y": 121,
+      "W": 2,
+      "H": 14,
+      "Color": "#651F20",
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Scale -1",
+      "X": 0,
+      "Y": 106,
+      "W": 19,
+      "H": 14,
+      "Image": "scale-1",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Scale 0",
+      "X": 132,
+      "Y": 106,
+      "W": 14,
+      "H": 14,
+      "Image": "scale-0",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Scale 1",
+      "X": 266,
+      "Y": 106,
+      "W": 13,
+      "H": 14,
+      "Image": "scale-1-97",
+      "MaxColors": 5,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "ncalc:isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=2",
+        "ncalc:!(isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],0)=1)"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Dipped beam",
+      "X": 729,
+      "Y": 414,
+      "W": 49,
+      "H": 35,
+      "Image": "dipped-beam",
+      "MaxColors": 4,
+      "Block": 2,
+      "Visible": "ncalc:isnull([GameRunning],false)",
+      "PreviewVisible": true
+    },
+    {
+      "Type": "image",
+      "Name": "High beam",
+      "X": 678,
+      "Y": 416,
+      "W": 46,
+      "H": 33,
+      "Image": "high-beam",
+      "MaxColors": 3,
+      "Visible": [
+        "ncalc:isnull([GameRunning],false)",
+        "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar hit=!!$prop('DataCorePlugin.GameRawData.Telemetry.dcHeadlightFlash');\nif(now<root.prev||now-root.prev>2)root.start=null;\nif(hit && !root.on)root.start=now;\nroot.on=hit;root.prev=now;\nvar dt=now-root.start;\nreturn root.start!=null && dt>=0 && dt<1.34 && Math.floor((dt+.003)/.125)%2===0;"
+      ],
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Pit green",
+      "X": 0,
+      "Y": 0,
+      "W": 790,
+      "H": 460,
+      "Color": "#2B840A",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "label",
+      "Name": "Pit McLaren",
+      "X": 6,
+      "Y": 4,
+      "W": 211,
+      "H": 45,
+      "Text": "McLAREN",
+      "Font": 98,
+      "Align": "center",
+      "Color": "#F3F4F4",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Pit 720S GT3 badge",
+      "X": 581,
+      "Y": 20,
+      "W": 198,
+      "H": 16,
+      "Image": "pit-720s-gt3-badge",
+      "MaxColors": 4,
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit speed",
+      "X": 215,
+      "Y": 0,
+      "W": 362,
+      "H": 128,
+      "Color": "#F4F4F4",
+      "Font": 95,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "speed",
+      "Format": "0.00",
+      "UpdateHz": 30,
+      "Samples": [
+        "288.88"
+      ],
+      "PreviewText": "60.00",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Drop start",
+      "X": 35,
+      "Y": 55,
+      "W": 146,
+      "H": 89,
+      "Image": "drop-start",
+      "MaxColors": 6,
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "FUEL USED caption",
+      "X": 615,
+      "Y": 81,
+      "W": 137,
+      "H": 19,
+      "Image": "fuel-used-caption",
+      "MaxColors": 3,
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit fuel used",
+      "X": 594,
+      "Y": 111,
+      "W": 148,
+      "H": 40,
+      "Color": "#F4F4F4",
+      "Font": 98,
+      "Align": "right",
+      "Background": "#2B840A",
+      "Bind": "js:var tm=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar level=$prop('DataCorePlugin.GameRawData.Telemetry.FuelLevel');\nvar active=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nif(tm==null||level==null||active===false||active===0)return '-';\nvar now=+(tm), fuel=+(level);\nif(!(Math.abs(fuel)<Infinity)||!(Math.abs(now)<Infinity)||now<0||fuel<0||fuel>1000)return '-';\nif(root.prev==null||now<root.when){root.used=0;root.prev=fuel;}\nvar dl=root.prev-fuel;\nif(dl>0 && dl<0.7 && now-root.when<3)root.used+=dl;\nroot.prev=fuel;root.when=now;\nreturn root.used;",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "188.8"
+      ],
+      "PreviewText": "0.5",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit pressure LF",
+      "X": 305,
+      "Y": 145,
+      "W": 82,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LFpressure],0),if(isnull([TyrePressureFrontLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontLeft]*100,[TyrePressureFrontLeft])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Pit left",
+      "X": 273,
+      "Y": 150,
+      "W": 32,
+      "H": 60,
+      "Image": "pit-left",
+      "MaxColors": 6,
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit pressure RF",
+      "X": 397,
+      "Y": 145,
+      "W": 82,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RFpressure],0),if(isnull([TyrePressureFrontRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureFrontRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureFrontRight]*100,[TyrePressureFrontRight])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Pit right",
+      "X": 481,
+      "Y": 150,
+      "W": 32,
+      "H": 60,
+      "Image": "pit-right",
+      "MaxColors": 6,
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit pressure LR",
+      "X": 305,
+      "Y": 186,
+      "W": 82,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.LRpressure],0),if(isnull([TyrePressureRearLeft],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearLeft]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearLeft]*100,[TyrePressureRearLeft])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit pressure RR",
+      "X": 397,
+      "Y": 186,
+      "W": 82,
+      "H": 32,
+      "Color": "#197FED",
+      "ColorBind": "ncalc:if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 166.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 167.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 400.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 60,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "ncalc:if(if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))>0,if(isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.RRpressure],0),if(isnull([TyrePressureRearRight],0)>0,if([TyrePressureUnit]='Psi',[TyrePressureRearRight]*6.894757,if([TyrePressureUnit]='Bar',[TyrePressureRearRight]*100,[TyrePressureRearRight])),0))/6.894757,'-')",
+      "Format": "0.0",
+      "UpdateHz": 4,
+      "Samples": [
+        "38.8"
+      ],
+      "PreviewText": "24.3",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "Pit timing",
+      "X": 23,
+      "Y": 262,
+      "W": 739,
+      "H": 20,
+      "Image": "pit-timing",
+      "MaxColors": 6,
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit bias",
+      "X": 24,
+      "Y": 287,
+      "W": 236,
+      "H": 64,
+      "Color": "#F4F4F4",
+      "Font": 68,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "brakeBias",
+      "Format": "0.0",
+      "UpdateHz": 15,
+      "Samples": [
+        "88.8"
+      ],
+      "PreviewText": "54.2",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit gear",
+      "X": 294,
+      "Y": 231,
+      "W": 202,
+      "H": 203,
+      "Color": "#F4F4F4",
+      "Font": 30,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "gearText",
+      "Format": "text",
+      "Empty": "N",
+      "Samples": [
+        "N",
+        "R",
+        "6"
+      ],
+      "PreviewText": "1",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit lane clock",
+      "X": 546,
+      "Y": 287,
+      "W": 232,
+      "H": 64,
+      "Color": "#F4F4F4",
+      "Font": 68,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar lane=!!$prop('IsInPitLane');\nif(!lane||now<root.prev||now-root.prev>5)root.start=null;\nif(!lane && +($prop('SpeedKmh'))>15)root.arrived=true;\nif(lane && root.arrived && !root.lane && root.lane!=null)root.start=now;\nroot.lane=lane;root.prev=now;\nreturn root.start==null ? 1 : Math.max(0,now-root.start);",
+      "Format": "time:m\\:ss\\:f",
+      "UpdateHz": 10,
+      "Empty": "0:01:0",
+      "Samples": [
+        "8:88:8"
+      ],
+      "PreviewText": "0:01:0",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "COOLANT TEMP caption",
+      "X": 566,
+      "Y": 349,
+      "W": 197,
+      "H": 20,
+      "Image": "coolant-temp-caption",
+      "MaxColors": 3,
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "Pit coolant",
+      "X": 564,
+      "Y": 376,
+      "W": 193,
+      "H": 44,
+      "Color": "#197FED",
+      "ColorBind": "waterTemp",
+      "ColorStops": [
+        {
+          "Value": 0.0,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 79.999,
+          "Color": "#197FED"
+        },
+        {
+          "Value": 80.0,
+          "Color": "#F4F4F4"
+        },
+        {
+          "Value": 140.0,
+          "Color": "#F4F4F4"
+        }
+      ],
+      "Font": 96,
+      "Align": "center",
+      "Background": "#2B840A",
+      "Bind": "waterTemp",
+      "UpdateHz": 4,
+      "Samples": [
+        "188"
+      ],
+      "PreviewText": "78",
+      "Visible": "pitLimiter",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "TC1 MAP banner",
+      "X": 499,
+      "Y": 113,
+      "W": 273,
+      "H": 60,
+      "Image": "tc1-map-banner",
+      "MaxColors": 14,
+      "Visible": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar tc=+($prop('TCLevel')), ab=+($prop('ABSLevel')), pit=!!$prop('PitLimiterOn');\nif(!(Math.abs(now)<Infinity)||!(Math.abs(tc)<Infinity)||!(Math.abs(ab)<Infinity)||tc<0||ab<0){root.valid=false;root.mode=0;return false;}\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.dcBrakeBias');\nvar bias=+(raw==null?$prop('BrakeBias'):raw);\nvar bb=(Math.abs(bias)<Infinity)&&bias>0&&bias<100?bias:null;\nvar moved=bb!==null && root.bias!=null && Math.abs(bb-root.bias)>=0.045;\nroot.bias=bb;\nif(!root.valid || now<root.prev || now-root.prev>1 || !$prop('EngineIgnitionOn'))root.mode=0;\nelse if(tc!==root.tc || ab!==root.ab || moved){\n root.mode=moved?3:(ab!==root.ab?2:1);\n root.until=now+(pit?1.5:3.0);\n}\nroot.valid=true;root.tc=tc;root.ab=ab;root.prev=now;\nreturn root.mode===1 && now<root.until-.001;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "TC1 MAP level",
+      "X": 685,
+      "Y": 127,
+      "W": 56,
+      "H": 32,
+      "Color": "#F4F4F4",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#1B641E",
+      "Bind": "tcLevel",
+      "Samples": [
+        "18"
+      ],
+      "PreviewText": "4",
+      "Visible": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar tc=+($prop('TCLevel')), ab=+($prop('ABSLevel')), pit=!!$prop('PitLimiterOn');\nif(!(Math.abs(now)<Infinity)||!(Math.abs(tc)<Infinity)||!(Math.abs(ab)<Infinity)||tc<0||ab<0){root.valid=false;root.mode=0;return false;}\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.dcBrakeBias');\nvar bias=+(raw==null?$prop('BrakeBias'):raw);\nvar bb=(Math.abs(bias)<Infinity)&&bias>0&&bias<100?bias:null;\nvar moved=bb!==null && root.bias!=null && Math.abs(bb-root.bias)>=0.045;\nroot.bias=bb;\nif(!root.valid || now<root.prev || now-root.prev>1 || !$prop('EngineIgnitionOn'))root.mode=0;\nelse if(tc!==root.tc || ab!==root.ab || moved){\n root.mode=moved?3:(ab!==root.ab?2:1);\n root.until=now+(pit?1.5:3.0);\n}\nroot.valid=true;root.tc=tc;root.ab=ab;root.prev=now;\nreturn root.mode===1 && now<root.until-.001;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "ABS MAP banner",
+      "X": 499,
+      "Y": 118,
+      "W": 273,
+      "H": 111,
+      "Image": "abs-map-banner",
+      "MaxColors": 14,
+      "Visible": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar tc=+($prop('TCLevel')), ab=+($prop('ABSLevel')), pit=!!$prop('PitLimiterOn');\nif(!(Math.abs(now)<Infinity)||!(Math.abs(tc)<Infinity)||!(Math.abs(ab)<Infinity)||tc<0||ab<0){root.valid=false;root.mode=0;return false;}\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.dcBrakeBias');\nvar bias=+(raw==null?$prop('BrakeBias'):raw);\nvar bb=(Math.abs(bias)<Infinity)&&bias>0&&bias<100?bias:null;\nvar moved=bb!==null && root.bias!=null && Math.abs(bb-root.bias)>=0.045;\nroot.bias=bb;\nif(!root.valid || now<root.prev || now-root.prev>1 || !$prop('EngineIgnitionOn'))root.mode=0;\nelse if(tc!==root.tc || ab!==root.ab || moved){\n root.mode=moved?3:(ab!==root.ab?2:1);\n root.until=now+(pit?1.5:3.0);\n}\nroot.valid=true;root.tc=tc;root.ab=ab;root.prev=now;\nreturn root.mode===2 && now<root.until-.001;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "ABS MAP level",
+      "X": 685,
+      "Y": 157,
+      "W": 56,
+      "H": 32,
+      "Color": "#F4F4F4",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#1B641E",
+      "Bind": "absLevel",
+      "Samples": [
+        "18"
+      ],
+      "PreviewText": "4",
+      "Visible": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar tc=+($prop('TCLevel')), ab=+($prop('ABSLevel')), pit=!!$prop('PitLimiterOn');\nif(!(Math.abs(now)<Infinity)||!(Math.abs(tc)<Infinity)||!(Math.abs(ab)<Infinity)||tc<0||ab<0){root.valid=false;root.mode=0;return false;}\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.dcBrakeBias');\nvar bias=+(raw==null?$prop('BrakeBias'):raw);\nvar bb=(Math.abs(bias)<Infinity)&&bias>0&&bias<100?bias:null;\nvar moved=bb!==null && root.bias!=null && Math.abs(bb-root.bias)>=0.045;\nroot.bias=bb;\nif(!root.valid || now<root.prev || now-root.prev>1 || !$prop('EngineIgnitionOn'))root.mode=0;\nelse if(tc!==root.tc || ab!==root.ab || moved){\n root.mode=moved?3:(ab!==root.ab?2:1);\n root.until=now+(pit?1.5:3.0);\n}\nroot.valid=true;root.tc=tc;root.ab=ab;root.prev=now;\nreturn root.mode===2 && now<root.until-.001;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "image",
+      "Name": "BB banner",
+      "X": 499,
+      "Y": 113,
+      "W": 273,
+      "H": 60,
+      "Image": "bb-banner",
+      "MaxColors": 14,
+      "Visible": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar tc=+($prop('TCLevel')), ab=+($prop('ABSLevel')), pit=!!$prop('PitLimiterOn');\nif(!(Math.abs(now)<Infinity)||!(Math.abs(tc)<Infinity)||!(Math.abs(ab)<Infinity)||tc<0||ab<0){root.valid=false;root.mode=0;return false;}\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.dcBrakeBias');\nvar bias=+(raw==null?$prop('BrakeBias'):raw);\nvar bb=(Math.abs(bias)<Infinity)&&bias>0&&bias<100?bias:null;\nvar moved=bb!==null && root.bias!=null && Math.abs(bb-root.bias)>=0.045;\nroot.bias=bb;\nif(!root.valid || now<root.prev || now-root.prev>1 || !$prop('EngineIgnitionOn'))root.mode=0;\nelse if(tc!==root.tc || ab!==root.ab || moved){\n root.mode=moved?3:(ab!==root.ab?2:1);\n root.until=now+(pit?1.5:3.0);\n}\nroot.valid=true;root.tc=tc;root.ab=ab;root.prev=now;\nreturn root.mode===3 && now<root.until-.001;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "value",
+      "Name": "BB reading",
+      "X": 663,
+      "Y": 127,
+      "W": 100,
+      "H": 32,
+      "Color": "#F4F4F4",
+      "Font": 60,
+      "Align": "center",
+      "Background": "#A55203",
+      "Bind": "prop:DataCorePlugin.GameRawData.Telemetry.dcBrakeBias",
+      "Format": "0.0",
+      "Samples": [
+        "88.8"
+      ],
+      "PreviewText": "54.2",
+      "Visible": "js:var now=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime'));\nvar tc=+($prop('TCLevel')), ab=+($prop('ABSLevel')), pit=!!$prop('PitLimiterOn');\nif(!(Math.abs(now)<Infinity)||!(Math.abs(tc)<Infinity)||!(Math.abs(ab)<Infinity)||tc<0||ab<0){root.valid=false;root.mode=0;return false;}\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.dcBrakeBias');\nvar bias=+(raw==null?$prop('BrakeBias'):raw);\nvar bb=(Math.abs(bias)<Infinity)&&bias>0&&bias<100?bias:null;\nvar moved=bb!==null && root.bias!=null && Math.abs(bb-root.bias)>=0.045;\nroot.bias=bb;\nif(!root.valid || now<root.prev || now-root.prev>1 || !$prop('EngineIgnitionOn'))root.mode=0;\nelse if(tc!==root.tc || ab!==root.ab || moved){\n root.mode=moved?3:(ab!==root.ab?2:1);\n root.until=now+(pit?1.5:3.0);\n}\nroot.valid=true;root.tc=tc;root.ab=ab;root.prev=now;\nreturn root.mode===3 && now<root.until-.001;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Standby background",
+      "X": 0,
+      "Y": 0,
+      "W": 790,
+      "H": 460,
+      "Color": "#000000",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<4);",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "label",
+      "Name": "Standby brand",
+      "X": 10,
+      "Y": 84,
+      "W": 770,
+      "H": 112,
+      "Text": "McLAREN",
+      "Font": 47,
+      "Color": "#FFFFFF",
+      "Align": "center",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<4);",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "label",
+      "Name": "Standby model",
+      "X": 10,
+      "Y": 230,
+      "W": 770,
+      "H": 50,
+      "Text": "720S GT3 EVO",
+      "Font": 110,
+      "Color": "#FFFFFF",
+      "Align": "center",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<4);",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "label",
+      "Name": "Standby state",
+      "X": 10,
+      "Y": 320,
+      "W": 770,
+      "H": 32,
+      "Text": "STANDBY",
+      "Font": 94,
+      "Color": "#909090",
+      "Align": "center",
+      "Visible": "js:var track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn');\nvar game=$prop('CurrentGame')||'';\nvar outside=track===false || (track!=null && +(track)===0 && (game==='' || game==='IRacing' || game==='iRacing' || game==='iracing' || game==='IRACING'));\nreturn outside ||\n       (key!=null && +(key)===0 && Math.abs(+($prop('SpeedKmh')))<4);",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "rect",
+      "Name": "Startup background",
+      "X": 0,
+      "Y": 0,
+      "W": 790,
+      "H": 460,
+      "Color": "#000000",
+      "Visible": "js:// 720s\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<4;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+6:0;}\nvar r=$prop('DataCorePlugin.GameRawData.Telemetry.RPM');\nvar status=$prop('DataCorePlugin.GameRawData.Telemetry.EnterExitReset');\nvar litres=$prop('DataCorePlugin.GameRawData.Telemetry.FuelLevel');\nvar rpm=+(r==null?$prop('Rpms'):r);\nvar fuel=litres==null?NaN:+(litres);\nvar state=status==null?-1:+(status);\nvar reset=root.status===2 && (state===0 || state===1);\nvar starter=stopped && Math.abs(rpm-300)<20 && +($prop('EngineStarted'))===0;\nif(fresh){root.gain=-1;root.crank=-1;}\nelse{\n var refill=(Math.abs(fuel)<Infinity) && (Math.abs(root.fuel)<Infinity) && fuel>root.fuel+0.08;\n if(stopped && (reset || refill))root.gain=now;\n if(starter && !root.starter)root.crank=now;\n if(now>=root.end && starter && root.gain>=0 && root.crank>=0 &&\n    now-root.gain<0.4 && now-root.crank<0.4){\n   root.rolling=true;root.end=now+6;root.gain=-1;root.crank=-1;\n }\n}\nroot.status=state;root.fuel=fuel;root.starter=starter;\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "label",
+      "Name": "Startup brand",
+      "X": 10,
+      "Y": 84,
+      "W": 770,
+      "H": 112,
+      "Text": "McLAREN",
+      "Font": 47,
+      "Color": "#FFFFFF",
+      "Align": "center",
+      "Visible": "js:// 720s\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<4;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+6:0;}\nvar r=$prop('DataCorePlugin.GameRawData.Telemetry.RPM');\nvar status=$prop('DataCorePlugin.GameRawData.Telemetry.EnterExitReset');\nvar litres=$prop('DataCorePlugin.GameRawData.Telemetry.FuelLevel');\nvar rpm=+(r==null?$prop('Rpms'):r);\nvar fuel=litres==null?NaN:+(litres);\nvar state=status==null?-1:+(status);\nvar reset=root.status===2 && (state===0 || state===1);\nvar starter=stopped && Math.abs(rpm-300)<20 && +($prop('EngineStarted'))===0;\nif(fresh){root.gain=-1;root.crank=-1;}\nelse{\n var refill=(Math.abs(fuel)<Infinity) && (Math.abs(root.fuel)<Infinity) && fuel>root.fuel+0.08;\n if(stopped && (reset || refill))root.gain=now;\n if(starter && !root.starter)root.crank=now;\n if(now>=root.end && starter && root.gain>=0 && root.crank>=0 &&\n    now-root.gain<0.4 && now-root.crank<0.4){\n   root.rolling=true;root.end=now+6;root.gain=-1;root.crank=-1;\n }\n}\nroot.status=state;root.fuel=fuel;root.starter=starter;\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "label",
+      "Name": "Startup model",
+      "X": 10,
+      "Y": 230,
+      "W": 770,
+      "H": 50,
+      "Text": "720S GT3 EVO",
+      "Font": 110,
+      "Color": "#FFFFFF",
+      "Align": "center",
+      "Visible": "js:// 720s\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<4;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+6:0;}\nvar r=$prop('DataCorePlugin.GameRawData.Telemetry.RPM');\nvar status=$prop('DataCorePlugin.GameRawData.Telemetry.EnterExitReset');\nvar litres=$prop('DataCorePlugin.GameRawData.Telemetry.FuelLevel');\nvar rpm=+(r==null?$prop('Rpms'):r);\nvar fuel=litres==null?NaN:+(litres);\nvar state=status==null?-1:+(status);\nvar reset=root.status===2 && (state===0 || state===1);\nvar starter=stopped && Math.abs(rpm-300)<20 && +($prop('EngineStarted'))===0;\nif(fresh){root.gain=-1;root.crank=-1;}\nelse{\n var refill=(Math.abs(fuel)<Infinity) && (Math.abs(root.fuel)<Infinity) && fuel>root.fuel+0.08;\n if(stopped && (reset || refill))root.gain=now;\n if(starter && !root.starter)root.crank=now;\n if(now>=root.end && starter && root.gain>=0 && root.crank>=0 &&\n    now-root.gain<0.4 && now-root.crank<0.4){\n   root.rolling=true;root.end=now+6;root.gain=-1;root.crank=-1;\n }\n}\nroot.status=state;root.fuel=fuel;root.starter=starter;\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
+      "PreviewVisible": false
+    },
+    {
+      "Type": "label",
+      "Name": "Startup state",
+      "X": 10,
+      "Y": 320,
+      "W": 770,
+      "H": 32,
+      "Text": "SYSTEM CHECK",
+      "Font": 94,
+      "Color": "#30FF40",
+      "Align": "center",
+      "Visible": "js:// 720s\nvar raw=$prop('DataCorePlugin.GameRawData.Telemetry.SessionTime');\nvar track=$prop('DataCorePlugin.GameRawData.Telemetry.IsOnTrack');\nvar key=$prop('EngineIgnitionOn'),now=+(raw);\nvar stopped=Math.abs(+($prop('SpeedKmh')))<4;\nif(track!=null && +(track)===0){root.active=false;root.garage=true;root.end=0;return false;}\nif(key!=null && +(key)===0){root.active=false;root.keyOff=true;root.end=0;return false;}\nif(track==null || +(track)!==1 || +(key)!==1 || raw==null || !(Math.abs(now)<Infinity))return false;\nvar fresh=!root.active || now<root.last-0.25;\nif(fresh){root.rolling=false;root.start=now;root.end=stopped?now+6:0;}\nvar r=$prop('DataCorePlugin.GameRawData.Telemetry.RPM');\nvar status=$prop('DataCorePlugin.GameRawData.Telemetry.EnterExitReset');\nvar litres=$prop('DataCorePlugin.GameRawData.Telemetry.FuelLevel');\nvar rpm=+(r==null?$prop('Rpms'):r);\nvar fuel=litres==null?NaN:+(litres);\nvar state=status==null?-1:+(status);\nvar reset=root.status===2 && (state===0 || state===1);\nvar starter=stopped && Math.abs(rpm-300)<20 && +($prop('EngineStarted'))===0;\nif(fresh){root.gain=-1;root.crank=-1;}\nelse{\n var refill=(Math.abs(fuel)<Infinity) && (Math.abs(root.fuel)<Infinity) && fuel>root.fuel+0.08;\n if(stopped && (reset || refill))root.gain=now;\n if(starter && !root.starter)root.crank=now;\n if(now>=root.end && starter && root.gain>=0 && root.crank>=0 &&\n    now-root.gain<0.4 && now-root.crank<0.4){\n   root.rolling=true;root.end=now+6;root.gain=-1;root.crank=-1;\n }\n}\nroot.status=state;root.fuel=fuel;root.starter=starter;\nif(!stopped && !root.rolling)root.end=0;\nroot.active=true;root.last=now;root.garage=false;root.keyOff=false;\nvar show=now<root.end-0.001;\nreturn show;",
+      "PreviewVisible": false
+    }
+  ],
+  "Source": "iRacing version by Skuldgerry. Original LMU reference: Redadeg's SimHub dash \"LMGT3 McLaren 720S GT3 Evo\", https://lmu-dashboards.com",
+  "NativeBackground": true,
+  "FrameRate": 60,
+  "Images": {
+    "720s-gt3-badge": "iVBORw0KGgoAAAANSUhEUgAAAMYAAAAQCAIAAADCnpc4AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPnSURBVGhDtZkh16swDIaRdchKHBKHROKQSBwSh0TikEgcEodEziGRuEpc5X7APYee7XAzEtrC98ilDZC2edPMcUiKong/RNd1juNM0wQNViRJot6Qc951HTQb8nq9vp8cBMHr9YIjzDn6BLiuW9c1nGBFXde+70spocGcOI49z7vjSkrJOYdfe+TmA44IIVzXzfMcGmwpisJxnDzPt22DNis8z2OMNU0DDVZIKX3fhwHdSZJECAEnWLEsC2PskQPw1IHPsgx+8JH7D/hy/wQcEUJwztM0hQZbpmlyHKdtW2iwpSxLGM2dIAieCsL7/Q7DsCxL+Ks5Tx14tS7wm7/cf4Bi2zaVUeI4rrShdSFNU845dtbbtoXudsZxhEN3pJSe50VRBA0fuq6Dvkiw/cQYm+cZet+Zpgl6uSJNU8dxyrIEvxOJdl1XMFgRhuGpK4xlWaDrHfVKdyFKGSll0zSu68I5GhBbqu97x3H6voeGnXEcoa8d13WxLZjnOWNsXVdo2FEJ7BGqqoLedy4OtyHYcrzf7yiK4GhzsESr1uUWnPOmaU69qwd4ngfn6IG99KXkbduGrQ0WaFryVAKDvqwgPuqZw70TxzH0/qFtWzjaHCzR3j0VrutWVYUFaBzHIAjAlCAIYPbEwfLqpeRhtSEWaLVjMKu6tcGXwyFiiq3E7+HWUZ/f8CqITLyuK2MMTjiDcw6fd+BUHIQQcRxDR5owxsqyxC5Z8zz/plbOOZYDTPkLySOspmAllL7k6dTa6pb3n/cPWCY2kjys4jxlXdcsy7D3uYAxVhQFFv11XU+z94O3PFWWPS55YRhCgy3qFvKLpuRptpdUKf0LkWv1JS/LMjgZR0qpv1MhWZZh1asQAgsl3YaYtBmGQfV4Hpc8Nabve/hIBCwIRGNTX/KSJCHERVHX9XHKFyLX6kseY2wYBvjNH06lSXUfoCOaJEmwOEopq6oiPBJtCNVYMwWLtZ3kwdFXMMawIo9obGpK3hGsdfnXkkeAJVos8ufEcYwdL5VLsYgoCMkjoknwuOSZQvQ1sCoKWwnilodtwb+WPAIs0RKRh0RRRAjWMAw692rCQ9M0kQmMMULy2raFE3awHKkkT/U29cE2tJ3kCSHgVWqnrmtsCz4rea7rwi/EwXqnWLHxH0EQEAX/NE3YQQFgy2kBfcuzgG5smmIheRY8LnnEKmtyLXm+7w/DAOd9mOf5+8//JYTkmaIkkvirxBS1QZ9qakgpsZqMc/5gELCTbCd5Rte6U5ZloSTP8zxipwshtPLbAULyTFENNMbY/eX59sye2qCXBQBWy+ujbtNYfrKTvJsH/vuPLcE/ssYbTPusJ3MAAAAASUVORK5CYII=",
+    "evo-badge": "iVBORw0KGgoAAAANSUhEUgAAACwAAAAOCAIAAADbgmlrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAH1SURBVEhLhVWxisJAEE12C4OFciAoCArCHQgKgohwaCFYCAELDwtFCBgIGEhhaXelneV1lnaWdpZ2lnYp7VLmD45clpnZTbwM0zjZN/vmzeyoaS/sMGKhx//3dUvvVXT4eZ0zgBtcO09FhsOILZv601Hh4NLFYDT1K78toiuPE+RqNnTI8DMW8eOEncyMeqS7wW6LDFjo8XZJL+e1wBU/Hxbm2g8F/Dxlm05GPfdVGgkKO4xQ4aRtu3hy0xEy7PrIoFYQLAOX1woIhHjo8UEV9RNGi/NtXsypB6j5tjj5dLjxV8+6JWhd58zgGjRi15eKgfhxklYk7fF+yAZVnXq7hKzNBsqwH0a5vt5F5LZgxRweuK8ERQX4dHg5j3Fh43pG/0BzTcPhD9wo17iuxxI+rEg/g2sPS6DGdUTROM2Gn+8r9Vbq8XOIrV1CuieT9SrIIO7996egeDIlwSFOs6HBQMXIXV912guY/9DjsAN8WzD4eMN5pIJDPPR4r5KQgY6rb0stTJrBpcOxvE8nerTxgctMUFQEp+uLxtXPys5JteTTpwyWTRxPWgyMrW+nzSOd89DjlxlL+raLzJRVFrg4esUcvtuHJaWCtb1sJoo0OMJeOV01g6rEmDJQZiXVL7O0RmTCQo9TGZQ/AqUsukMVD1wpD7VflOnG3IKQdc8AAAAASUVORK5CYII=",
+    "upper-rules": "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",
+    "lower-rules": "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",
+    "electronics-strip": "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",
+    "lap-counters": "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",
+    "lower-readings": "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",
+    "race-1-caption": "iVBORw0KGgoAAAANSUhEUgAAAFcAAAAUCAIAAAB3Zjb5AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMQSURBVFhH7VgvbPJAFG/LuvUPSU0TglnFJ8BsYuKbISSIYZYln9jEBDMgJsCQJTUYsmSmpsmCOfMlk0hc5SRuElmJq5z90rzyuN5dSwmQfUv2yzNwd+/ufvfe795Vkn4AmI+Nz79l3uZjI3D1flu1DJkdk4ZjKx8vsZOIlDsNlW3m0KyXSFcLXD0i6+neR/psqPdaqsY5cGxlOTH5FaItJ2atqrDDstGsl6YDLSLlhWcmf/FO+Tl+/yoxjmg83x5j59Bf+c3A26PGT0Fb6JuOndpSs17iu9EWkfL5aSEWmvVS4Or02KQBfjzfHjMDKpbcaagLLz6E0DdzIiL04z6zYeL96iyTsqfrhC/S1Zh1O7bSa6lw5oGr003IQo7nIpgOkgNYeCYeRtIGP0Z/WBYAuO6scMAl1qrK+ygmgnQ1ttMKwNRyYvJhD3h9OAFvNOk4RbMuXkNBQJrfXR5JktRpqFuwUKsq0CEr4Uk3JnU+NiRJ6rdj1xEpZ20SIuvtMZOmq7Nkw3RS7IsF+iC3Y8Gx81jQVAkU7uk6Hl6x5JzOyEJOsJyfJtNVrP3HAo19soC+cNEQ80xiIzayIMTXs4C9hcoEejsbrvd8d3nEhzTiW7Lg2Inghb5Az4Txz+QIgx1ZENq2xQJAzMJyYgauThusGNQOdJUBXB+8FoJefrzEeslgRxYWHrtIsL2xILSIxCvOuiOhXuQFH3WeH7gjCwfPCO/+hO50c5Gk982FIArg1oEOQr2AOur1IeXzG7DA6wK8L+Zjg1cESZK8+6S8yTFeTTay4NhK4MYPikNUTTSKsoCn3W+zNGhqctpZiQqayofSRhZww4eommgUZQEL79A36RqmSL4gTdNBasPAjlA4AViw/0dVU62qwLXHqAY8RfKfj/DQjEjqRYDPBCF9FUsGxWU8fzELmP/009UyZKAmawgAi85ea51QliHjBRz6qWyiP3MwHCEL8MmDt+lAY6J1I1gW4DErLHLgfJjYhvERSQWtEJBQTDVdseQcZQ1cnT9wVKgc42/lfECNG5EVCz/4ByPO69EJyUvtAAAAAElFTkSuQmCC",
+    "tyre-data-caption": "iVBORw0KGgoAAAANSUhEUgAAAI8AAAAUCAIAAAA7oPlEAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQ9SURBVGhD7VktTCtBEG6v3KO9u+QMSVMDAlEMCAQYQoKghpAgQCDAPASiGEJSU9OQYGqakJozTZBIXCWyDomsrDtZ+3L9jmFv9ueWvKSFhC8rSO9mb3e/mW9mh0LhFz8Lo443HQTmMen79ZpzvL2Ev/c3SnyWD5TddMLob5l+fL4py3NOB8Go4w1blWbDDb1iZpYZhq2KbCKOs90lbqPCznopjritzQJE1GvOuOdj+4eb6u3rtimOOAp21tXmtN/u+TJ/Rnh7yGcrjoKtVafsFt67yYpHHY/P8oHu+TJMtlYd+hFWhjHp++L7llZXBy4zUeJiz5Vt2YA7cksBj5fpvqaD4LVd4Y9neLnNcS8Mpa8fbpbEd6phjvekuD/9Mx0E457PH8yA8JoOgmZDcVLVsAgvfrzMeAfO/en6M9qAali82HPhs+9d/kVY3Z/+Yb9/FcRWWVqyuIC3B60Llt3CpJ+8Q9GztmKiFmifJCep/K6Mp+tk5lHHw2Lujux2jW/IZ0fAisc9X1YPPJr0feYaOHdRG0XcHaW7YuEFq/aJ3br1ILb4gw/AQQ0eTT66tuLYr4rY4g8klN0CvLzZcCFOBvXKIJetes3B1Exet1YdXdiZ2arXUkMmEfbnYkYuW/sbqQopNYq8cNhKBDD3fAj2bNEKq2FxZz1djJwaFLBZDfiPo0DUehQXo44nB76ZrbWVb81W6KXyjjRJvqUrFgj2bKG+eLlN0yEqCasUYMNW2S1AXp9vUgJIK5T10o9m6+ogMY+jgJQffslyswxLtqphEa9d7KVuDkNd6ZCBDVviERxulmTyGMxs0VSLyltmtl7bGcenRDvp+7KKiLBkC7PF0WcxQu6rdP0MLNkSpa/ZSL1PVykZ2KrXHMwz7vHNmyt4y8vWf7JFByd+jqLheNu0Bku2oHusYIaLKE8sA3u2qKzAMAQBzn3S94etijiIjzhSnBSexlGS3uUxH7ZwGqLjA8g0Oi0BbNiiM2RhRPJrDt8vsCXeGeXIEGGIkjhKEoDyZvodlFCnCphTTGYybNhCvSaLqpzM1PgSW1QgmdsK2DMLdipMdMXVwtmiYlrOH6xQVMKGLeR7ZcGCzoiYLxX4Elsk62YX0HkoZT72O7BwtsRuk27oulA2bLFuk27o7uwJ5skWOa/SfLFsUbfpvcvTLQZ1w3W1VS5b6DbJ6ZwGzE1dqHmyJfax5LQ3N7aQ0qeDzGWfhFpOZgA1RXUrNLNF3SZDxx2E6bQnwZzZoj6WvOf5sBV6RURJHGVegBuZzwHBoXvHzJbuliki/505syX2sZS9YJ0QDVsVXXnCQHuWZ8C1Rt4CFREmFRIkVLkSM1uIG0PaE9VY24XC1drw7wMRpAbm24+5VVMNiyiNGJ25/3gzHyXhbDfVNN0YdTx2z6UC3ZThZ8DWlGpGTQP+YOYN+LTZy8mVLYPnF98I/wCYFJu2509B6AAAAABJRU5ErkJggg==",
+    "fuel-captions": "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",
+    "race-2-caption": "iVBORw0KGgoAAAANSUhEUgAAAFcAAAAUCAIAAAB3Zjb5AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANwSURBVFhH7VgtTOtQFO42urXdkpklywwTiGGGQIAhJIjNEBIEiAkwICb2zEJSU0NIZmpIyEzNkskn5yoncZOTyLnKWXL5utP29LbjUV7eE3w5pvenPfe75zv33CrKD4DXR2M9qTBbjcuuqdu9UrOW5xOisHslTLF7Jd4XRb2as3sl19RX4zJ9yDX1aV+7ONzhoxVlaQfD4rb1c4SLw51pX5tbOiYuRoZr6oOuqqmhQfEPMLs+lrgI1Ku58Mh6NcdHbNBpFzyHvzls077GpsTHhM254+OlmPY1mjK3dNf0uVhPKku7HDiMpvuzMDMCnXZhNhRzVuNy1ZAv7/5MBbuLkQio+EsIb89iY+eWzra91chbl0X4wOhGY6ddCDf+EW5OhHvrSWXQVWnBmiqiA/4EVGLczYlkAa1GHr3SiFUUBdRal0WsxDV1PuIDB7v+e5KWhOB/uY0EOaac7sunfAYvt0Ktr48G71CUh3Ph8GK06UphgfyT9pIcWo088SUVxfXxznpSeXsu844NnDsRt4zE7CzQJvEORTndL+D9/vOXWRh0fTngEaIYdCUjEZlLO5EFpNjfvyJSz86CdVl0Ta5BoNMWLKzGG5e+zAKyLjENUcwtiSi2siBFdhZS8HQlvA14T2GhXs0hscePiWbNl0Cr4R+lJIr44fq/sUBZMwiTJBaqRg6EeY5E7Ty7fACieDjnOszCgtRYHv08NNWPAu4nmpa2KJPIqMbwHPn5x+QAJIkiCwtvzxHHYE9XnOjPoNXIY59W4zKP7jjTZLOhHo+CcPCTHNLbs7DwXYp4OC9C3XNLtih8jG04yuqkKhV7zuQAgGwWI/+WhWYtT6EdV6sPdLO8cHEoTnjPkaQ6WmqKMYK2snBzorqmzrj7FhYOdvO4tixGxtFe8qukLFA4sDM8HPYoy5kR62FRbGXhL1VNzZpPwWyoJ10CfCSxgHBYTyoHu5FwgBxSloQSPbyxR3t+ocbyBQFFHrtQZWcBdZ3nVCLXRymSWEgKB9RRKVkaR1GYpqrh1x3SiyDdMphos7OAEEvZsAApLFA4kKK27mp4VWEd0sURfy7IKMUsRgbbMbS/PorfAXGTnt8MYMFzhNakFuwKlMPPzw0Qq1QCpN8dCQgilu3uz1SIJW7OnRY/vdL/R8yGW3ygO2WKec7mNvWDdx2g7ubCgRSmAAAAAElFTkSuQmCC",
+    "brake-temperature-title": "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",
+    "brake-balance-title": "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",
+    "quali-caption": "iVBORw0KGgoAAAANSUhEUgAAAFYAAAAUCAIAAACYpF3HAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJESURBVFhH7ZcvjOJAFMYXCqV/JsGQnAOxBrOIE4fZkJxYzGYTBAjEKk4gOHPZBFNDSGpqMDVjmiBPnkOuxFWuRNZV1l7mXnk7PKZld1PV2y/PTGemM+83H0Pf1dWnUHc32nZu7JbmfmUlAcPYr6zd0tzOjUm/Ruf806CrxZzFnA26Gu2TtBjWk4AdNvaXZoX2nWo91mHpyLd/fK/T7lN1WtXIt5OAZW1PKW/aSAIWulbabloVTDt0RcLOSMeQoexXVqdVJa97vBW5JQF7vM3bLp8ZMOz8DbJ67SrmnwSCbD6yQVeD8c5Ip33Z2i1NmJW2cXM5IO9u0pV2S5N0FYvg908xLOYMV/SmDTpIUjEIDhvBO/JtMo7oxUuPhTwvEAFaANJGHDlGKAYBNF68NyF4nXZUgQhIzoSIUqVCoEz4ohFKhUCZrZKLrPIgyEn12RHbzTJCeRAoLQB6+FrLolMeBDkWAMGHiRJQSRCABd4S54yKQRBz0ThsPohg0k+Nuhh+BAFa4M8vc9DVsiJ01UYoBsF2nm6u16bng+q1q0Bqvzp+Vx/Vab3mQLpQTasCOZx/gKEFclbPuRGKQdBrp5VGzBmfGXKBAMFnBgyIfFu5UTzh0LXWYzrdmzbQQeTHcvEWkKW8ERDBs3NS2pBYDOuGtDJFACcJFRF0kIi5KA3WY/38NkJN+rXt3MBUSYSuxWfGt2taSoIBI/9y+Qh1CjhRPnCEeDHkJfAPCJ+o5YzSovVdHiubPikIPd3rYL+n+/+YQrn1Fz2HhkVttHzaAAAAAElFTkSuQmCC",
+    "quali-last-title": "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",
+    "quali-prediction-title": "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",
+    "quali-fl": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAARCAIAAACqxuAeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACISURBVDhPY2CgNThYw/l9Pg8e9GIqt7okE1y9rxHL9/k8DyZw83MxohiEFUCMeDCBuyaADReSF0GYXhPABtGCLIgTQJTOSuZAl8ABRk3HBQaf6bgQWnIk03Q8KVKcHyVdk2M6bUNm1HRMQLbp3ZHsmEkAgmJtWKGq388izfQSb6jp+BG6NqoDAFq/xC8+YkFLAAAAAElFTkSuQmCC",
+    "quali-fr": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAARCAIAAACqxuAeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEgSURBVDhPY2CgNTjZyPV9Pg8u9H4Wj50GM1xxdyQ7pprv83kutHHtLOeclcyhJ8eEYjpcuiaADStSl0Ro2FnO+X0+z4up3GhqNhVxvpjKDTGqJoAN3XQUIdwAYvrOck50CTCA+wzhAyqaLs7PCDEt1oYVKkRF0+GmDUHTfY1YIKa56sKSGVraQkPIyRFu+oU2LjsNZmQUas7SHcn+YAIo2aDYDTEFV4pES78Q03EhiCEcsFABAYgESSFzshHF7SmOrFg9CgJkmI4Z7rOSOb7P53kwgZufixFFgiqm83MxQgJ9VjIHigRVTGdgYHDVZYYYFWrOghCllunI4SPODwuf97NAppd4E2X6piKQ6ZuKsJvOz8V4oxsUPqtyUcOHFgAAnfMAUkNYNooAAAAASUVORK5CYII=",
+    "quali-rl": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAARCAIAAACqxuAeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEWSURBVDhPY2CgNTjZyPV9Pg8m2lnOubOcM8WRlZ+LEU2LmTLz+1k8N7q50cSxAIhZJxu5agLY4Kg7kh1u641ubnkRJmQtsTasEClkQewAoq4mgA1dgoGBg5XhwQTu7/N5VuVyIItTx3QGBobuSHaI85EFqWZ6TQDbkDUdErcnG7mQBUk2fVEGh50GMzLKcWNdlcsBkfU1YkHWQrLpWNH7WTyT49jRkiM5ps9KRnE7xNUX2rg4WNHVk2M6WriL8zNCUnpzCJb4oNR0ZCPsNJhxSaGJYwG4TGdgYNhUxAlJjmjhQx3TxfkZX0wFhc/kOHZkcbjpyEUTMkpxhDnn/SyQuhJvLKYzMDCEmrNghg9cEA9CMYUWAAAsieh37uuxkgAAAABJRU5ErkJggg==",
+    "quali-rr": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAARCAIAAACqxuAeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGOSURBVDhPxZQvbMJAFMaPlv6jTTAkywwIxFAIBDMLyQymIamZQKxmk2CaJjU1GEwNSYOpqUfWVU7ikEgkDllLymuvd7cryQTZl2fu9fWX716+HEKP1n7VymKDqWOgp54W2kqvIzDzn2/S7/lLZKSetluqs1GTmobPiaP5loxrt1TPWx1+G/dFct635Cw2ThudnA9t5bAuXIa2wtInAwoBCm0li439qkU2gR59qWQTNO6LLI09E8LTZPMOHSEEN3BNuTjfofc6wl/pqadlseFb/05fTPN4nLc62bxDf2o3LlFO+36XihbQXVOeDERcs1EzmCsQm8rITUBPPY2cnwxE15Qh3MdAV0t4QecWIEg0pnPrtNEXU6lCY/piKmEXH69NaDJJBwE9cSjvsG7OugDEeAzmRdIpIzdx9z7sCrBx9q5cervVOG3ypVfJLcWlY0OHNW2IS0cIwX4ukcE8NXV0VUJgiEpBHR2HN3E0sllHJw0Nu6Uh/r5uenkWIJTky+eatXSEUOLkhn58ytBDdAWzfxeD9G8/LQAAAABJRU5ErkJggg==",
+    "scale-1": "iVBORw0KGgoAAAANSUhEUgAAABMAAAAOCAIAAABCerDeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABxSURBVDhPY2CgNWDlYRExElKJUNAv1tTN10CXxgoE1PjUYhSNqnUMyrW1MlSNqnWMqnXQFWEFioGy8r4yglr8TCyMwnqCJOhEBtTTKawnKGknhoZ45bnRtGHRqRQqpxajiIYk7cTQtGHRSTwY1UkKAACa2yUP4kLNggAAAABJRU5ErkJggg==",
+    "scale-0": "iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAIAAACQKrqGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADESURBVChTY2AgFXCKc8h5SqnFKOrkqBtV6xhV6+jma6jFKCoGyvIp8yDUCWrxG1XrGJRry/vKiJkJ88pz88pzi5kJy3lK6RdrGlXriFuJQpVqpqgYVevIuEoidMOAmJmwUbWOfrEmlA+xkVeeG00dAwMDGz8bRBbKH6ZKdfM1jKp1xMyE0dQxMDBwS3NBghzKl3YUh0SPgBofGz8bRJCVh4VPmUc9QcmoWkcxUBahW9JODGI2GtIv1pRxlWRiYUQoJQYAAPXHNqzkwYQCAAAAAElFTkSuQmCC",
+    "scale-1-97": "iVBORw0KGgoAAAANSUhEUgAAAA0AAAAOCAIAAAB7HQGFAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABaSURBVChTY2AgDyiyczjxCcSJiBdKSE+UV56moFIvLQeV0+LkihQWLZWUmaagAkGFEtK9ckpwLlRdr5xSoYR0iJCIBQ+fDBs7RLBQQhpdHVYwqg47oLY6NAAA8lgucj5B/nkAAAAASUVORK5CYII=",
+    "dipped-beam": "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",
+    "high-beam": "iVBORw0KGgoAAAANSUhEUgAAAC4AAAAhCAIAAAApjQ61AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAI8SURBVFhH7Ze9S8NAGMavsR8R0ya1aRpBpINChw4ODkILFhwK7aAi+IGCgoOCQwaFDBmcOrp1koKDm25ujm5uHd0cs/k/SHzL2/QuXK+5igg+PEN7d+9zvzZ3vSshf125Zqdw8jzW2sa13r7NNtzZ1cNEMkOnUGLr+caqhZvPsc7v3eNr2/ONrW7SXKEJUGw931AliDJ//ES12J6v1Z3ob4it5xuqBFHMsxe2MUA8elRUfcooltOnE0c1Yyyly7Vcs1O6eg/nmOevETQxJI6CUlTd2OqGafL7D/SgGIqBAppbvwjTzK1fDPvYPcI3VsVDoWhsz1c0a9ARZhQxVMmgEELy+w8YqNWdQSs7Gd9QJYmiaJbt+ZBQunoftLKT8Q1VkiiEEL19i5npco3uFpc8ilppIUq24dLd4pJHUVQdUeaPHoMmdo/wDUHyKIQQ/NEzz16C9+xq4BtSpoJSvHwbCWEn4xtSpoKCJ9Tvo1hOH0LM81e6T1zyKIlkBj8eLsE4kkdJl2uIkmt2giZ2j/ANQfIo2YaLKGqlFTSxq4FvCJJESSQzuJODExEuLuxkfEOWJIpWdzBweGthJ+MbqmRQUotreBYu3Hym7Co9YiLFRknZ1ZL7gRzGbo8eManioWSWN8McltMfud6ye4RvrJoIRa20wtel4JriftCPJtwtYqhCFNvzWVy0sXtXOHkOrwxwBIc8Ct+F04hhxcu3CI6fRskf0A9leJOdlgRRjO3gj8/3k+rNVnfolH+N1xfz9K/bWbkCbQAAAABJRU5ErkJggg==",
+    "pit-720s-gt3-badge": "iVBORw0KGgoAAAANSUhEUgAAAMYAAAAQCAIAAADCnpc4AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASDSURBVGhDtVnBSzpPFO/scU8ePQpChz3kKU96CS/RoUN4ES91qtNeAg8JbUgsCAaBgaAQFRgFQpiHvnZICKSgUPCLIUEmuODBP+ALvl+Lv5l9z5lx+/A5OTtvdt+8eZ83z6VQxkfwoLo38QgXz2ehjK/RqbEDStg534A3jFiBi+czdlgSzb9/nE9eP11p/v3DPiGPWZsMw1n/ycMhO0EJJw+Ha/llezxiB+SRKsdjueAipuzxKGIFlvgPdrjgArPoD3vhrH//ZpsdUMVBdS+U8e3fbH/bX+yYEmK5oG5qhcdjdkAJ9ni0ll/mXRrK+HbON/rDHjtBCe+fL7qpeXIAvDrwRiVJhdTiCzhY/ATMoj/sRazA7uUWO6CKRqcWyvhKT3l2QBVHdwbvT0iBXjlhMplsFlaP7gz2V3l4deBhX9CQWnwBwLf9BRklVY5b9bQgaV3YvdyKWAHsrJee8rxBq56+f7tlH53CHo9iuWCiGGUHfnDxfMZbI4jFk25qrY8ma32KRqfG26G5e7kVyviO7gzmdyLRdgdt3o5VT28WVl1NYXz/fGFNTwGvhIaUIIlSxh6PCo/H4ayfnzWXREhdt0qhjO+6VWIHprh/u+WtQfmCheD+zbZuat1Bmx2YAhKYJ7Tqadb6FHC4+efViG3HZDJJFKP887LEEi3sy0IhFbEChcdjV+uwQCwX5GeJEHvpuZL3bX9he4M5mpY8SGC8NQUSHwWH2xOmynHW+g9KT3n+eVliiXb2VKiEVDjrt+ppzEH3b7frpyvMlPXTFT5/YsTy6lzJMypJ/m0JR0PEYKNwa+NfDyMWzcROzB5uoIj68O4FEpm4O2jrpsZP4RmxAvyKDl3FoT/spcpxx4JcSOmmdnRnYJes1keTT60RK4DlAFn8huQRo7LASihxyROpteGWxy9BZGIpycMqTld0B22jkmTeRzSkdFM7qO5h3u8O2q7Z28NbHpRlnkveZmGVHVAF3EJ4CkqeYHsJSmmeRK4VlzyjkmQn47DHI9dIFQopo5LEqtf+sIe5km5DNDo1QVZfr6DH47nkwTPXrRK/qCsxJxCNTXHJ2znfIMQFcPJwyC9BZ2JxydNNrfp6xX810FWaoPvA2JkTUjvnG5gf7fHIqqd5iw6JNgQ01mSJ+VpN8vjnaeqmhhV5RGNTUPJmibUuf1vyCGKJ1tXzaEilynHseEEuxTwCJCSP8CZBzyVPlkRfA6uisJ0gbnlYCP625BHEEi3meZeQShSjhGBVX69E7tWEhcLjcaIYFaduaoTklZ7y/JREMYrlSJA86G2KEwtoNcnrD3v8ZQoavFgIeit54ayf/0aMWO8UKzb+F1LrpytEwd/o1LCDwhDbTgXQtzwF0I1NWShIngI8lzxilwXhKnnA/0JqLb9cfb1i5/2g9dF0/vmfS0LyZAESSfxVIgsIUK+aGvZ4hNVkESvgoROwk6wmeVLXOle8f764Sh5wKZYLEpHeH/aw/IaRkDxZQANNN7XFt8fpmXkVoHMLAKyWFwfcprH8pCZ5Cx545x9bgv8ASga3S0vInHYAAAAASUVORK5CYII=",
+    "drop-start": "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",
+    "fuel-used-caption": "iVBORw0KGgoAAAANSUhEUgAAAIkAAAATCAIAAAAru7m7AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANwSURBVFhH7VkxSyNBFLZOmcrSUghYpNDqrGIjacTCQtKIzVlpleZgCwOJSFgQEhASCESQKCgnBCRuEZPChUBQiBhQEoIQE8hCivcDDu8dz8mbyWXdC5cg+/iqmfdmvplvZ+bN7Iwv4nExnZjxRTzVpgnD7fH1nrxDmYDV74klDLqhAYBuaGIhRvF2BTu4Dov+pXoBAEKZgNy+TYQyAcacQcmTYm9qV6V6gTh3rHapXrisZteOF2X/8MUWH8+g7Z5tkvPS4ezz2xP3+G3VplmqF3RDWzqcRed3bbAOGci4qV3JPGSKiFwlDQC5SlrJHruXsZ/fE/2RffhiS27fJpzx9EU8qXL8z1QBPL89Ib2O1aZC9hmRzABgvtzKQyvVC6I2K0fz6NzqNpgbddGx2itH8wPa2JkLZ2MeGcUwKW02Ut8wKldJsyWydryIIQCwmlgQq1Cb57cnuRcZpI1yV9g+Cba6DQDA9eBq81G4n98DAKvfW9bn5JBlfQ7b/PHzu1g+Rm2otY7VdrUZ4ImF5sut7I/Ag5lta+PVBk9KZO5q81GIh81fMgglXG0+h5E9KnnunK7bnwrCF9Fm53Q9lAkwyJv7pLSh9B3zqMtqVje0UCbgj3nlFgh0QmyfBOXRUUKMcKiN0jpWW2zd2ZgpSmnyBE1QG0yWbmpXjGS1aeqGxjI0BOXQSmNXKIfayBk3Xm7GqI1y3WAuL2Ky2iCW9blQJqAbWq6Sfny9x9asfo9dxUauG7YrONTGzlw4G/PIKIZp0IZh5Wietjt29fki543sr8QUauOLePwxLxJzc2hbfIZhZI9KnsliFADyD+eyPwKXDouaFm0oy5QPCYSS/ciZYvh3bZzxRG1a3Ybsj0BiqXJcLByvNuJcfU6b1cQCOieLUbl27XgRa9mB+f+1ccaTFN0+CcpRw24/49UGnx6qTfPT2ogvta1uI1dJ64amG1qyGKUfDY+v9+xCQNqkynH0Z2BEURt8MFdCvhLJwF0LZy17l7DD0x/zmi+3VEtR2bsEUsIXHRaF2lj9XrIYlanqhibmDqRN/uGcueUfzumvBE7IuzZYZFMbf8y7n9/D51JmVr+XKsflids92+Sug5a9S4j+lLMOs2EfnQgHPDF1TpXjyr9NHautjDq4DnPXQRNzB3owHWaleoFG966Ni+nEL6ilzpQMZ4SrAAAAAElFTkSuQmCC",
+    "pit-left": "iVBORw0KGgoAAAANSUhEUgAAACAAAAA8CAIAAACIDC9DAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHYSURBVFhH7Zi/a8JAFICdMzp1dBQCHRzs5qRL6SKOxUW61KlOWQoOBrQUEQQFQUGwILZgqSAUdfDHoCCIBaVCxSJCGsGAw/0BxT5Jj0Q9bc+h9h7f9O69+0JOw90ZeJHbKwZe5FrDGiLFzbOAt5V7BYRQphnTz7hCoM7SGtbqg9JKAkUf3vb28YoQqg9K+hnXCrapVmECIv9TsCHi1SAdgf7nD1w/XVIQbFOtwgREDkUgK1K8GoxU/CuBD/BCoMxnuwr6ky481uZYCvYKExBhAiJMQIQJiDABESYgwgREDkPQeW9pd0xf0Z9064NSshG2RUz6zkwzts1ZfCGA6ZT5THPuUE3KfObNujSdUEDcD34LIhW/ftidtsMuUVakk9sjfIiOgBc5b9YFBRd3Z3iemsARNUOBkPfg+b8jOI0dQ8HV/TmepyaIV4NQ4ExY8fzOgsdOxp224wh5T66dkhUJIVTuFTSdOwvWxXg6ChR9lpDxt4Jyr4A/fq6dgrwjata3/USgWQNLyDiejuDV6dsoCHiRE/IeGNL8xQAKAvVCsj/pUliDlQJnwrpulI6AF7lkIwwfVM1qg0BWJP0RHICr1oUADuLrBLaICc71xZcHPA93s5tjKdgrn5or8+0H7hRmAAAAAElFTkSuQmCC",
+    "pit-right": "iVBORw0KGgoAAAANSUhEUgAAACAAAAA8CAIAAACIDC9DAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKeSURBVFhH7Zi/S+NgGMedM3Zy7CgEOnTQyU7nUrIcHRyOWyRLO51Tl4KDgVakBIQUDiIcJFC0cKVCQKpDrx0MCMGChwXFIkKt0ECH/AFy98jbt8+bX+XSgzvy8p3yPF8/vj/7Pu8KL3FL1QovcdbQdHybdqUQw8bh6tge4YzfzRqa3UFb7VUzcnIOAGF7OukO2q6qdcrEsHW0BvlPr490jvnwg5Ds6UTUBQw4uT5mO8iKAIrfd1AoXUmIuvDz+cZxnLE92jhcjRgA2jd2IQE6ET0AJfyDgKySgoQvp5+WAlB7VUj4+HV9DuDVmpbmClB71c/fPtAqtfJNS7OnE8dxLm7PIH8GGNsjdgd0B235cs8V4NXuX+5KrXy6ksCARYdIu1Lof//i9gy2GL2N/wiA5iAjJ2Fw0N+JDMBL3MF5EULb6ib5GCUgXUnAOWENzQjmgAXwEifqAkQPzovwJWIAL3FGvwGzvXW09g6AyaEPfR9l5CQAYKOyyshJ+MEw+o13wFIVAwIVAwIVAwIVAwIVAwIVAwIVAwL1fwBcC3EoF4x+g77JEvlYmpYGtc0MAGFUWN+/3BEnuWgSuVqeXh+JZd/YxQD2rplVUifXxxDNKikW4GppWhq+m3pl02VFqZUPA6Bvx4V6LhjASxyMFarUwlhwneyfvUQATB2a5zCWUIBtdROiMKBhAKTIwY8hbGFd65Shs3TNRQOQRdQFtVdFlhnAq3UHbVhwLMC12dNJrVOGx6I5AF1Yi7oAq5PsF1cAbSnUc64L2nMO5Ms92KtocGgAssAzCLJ4AtKVBCwGtEB9AKT8o5ecJ4A8jrHPDwtZ/ADk1EQvOj4W0m9SFAcACvUcROkTeCHLLwDMvldhDZW7NTTpj/4WeEP9S4X4G3Iip1oVZ4xeAAAAAElFTkSuQmCC",
+    "pit-timing": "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",
+    "coolant-temp-caption": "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",
+    "tc1-map-banner": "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",
+    "abs-map-banner": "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",
+    "bb-banner": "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"
+  }
+}

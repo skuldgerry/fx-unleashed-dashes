@@ -1,0 +1,1 @@
+if(isnull([DataCorePlugin.GameRawData.Telemetry.dcBrakeBias],isnull([BrakeBias],50.0))>0,-1*(isnull([DataCorePlugin.GameRawData.Telemetry.dcBrakeBias],isnull([BrakeBias],50.0))-50.0),0.0)

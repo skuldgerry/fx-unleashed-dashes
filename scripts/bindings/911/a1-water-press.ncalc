@@ -1,0 +1,1 @@
+if(isnull([DataCorePlugin.GameRawData.Telemetry.WaterPress],0)>0,[DataCorePlugin.GameRawData.Telemetry.WaterPress],'-')

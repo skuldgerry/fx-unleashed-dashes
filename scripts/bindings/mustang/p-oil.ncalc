@@ -1,0 +1,1 @@
+if(isnull([DataCorePlugin.GameRawData.Telemetry.OilPress],-1)>=0,[DataCorePlugin.GameRawData.Telemetry.OilPress]*14.7,[OilPressure])

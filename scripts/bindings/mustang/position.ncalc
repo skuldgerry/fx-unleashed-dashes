@@ -1,0 +1,1 @@
+if(isnull([DataCorePlugin.GameRawData.Telemetry.PlayerCarPosition],0)>0,isnull([DataCorePlugin.GameRawData.Telemetry.PlayerCarPosition],0),'-')

@@ -36,10 +36,17 @@ class Panel(Dash):
     def __init__(self, car, ident, name, description, *, native=False, pages=None, wide=False):
         super().__init__("gt3-iracing", ident, name, description)
         self.car = car
+        self.source_credit = None
+        self.page_sets = []
         self.native_background = native
         self.wide_tiles = wide
         self.pages = pages or []
         self.explicit_rates = True
+
+    def power(self, brand, model, stop_speed=3):
+        """Show the model in the garage and play this car's ignition sequence at rest."""
+        off = "js:" + source("standby.js").replace("STOP_SPEED", str(stop_speed))
+        self.startup(brand, model, signals=(off, self.formula("ignition.js")))
 
     def formula(self, name, **values):
         # Layouts can share one formula between corners. Keep the substitutions explicit.

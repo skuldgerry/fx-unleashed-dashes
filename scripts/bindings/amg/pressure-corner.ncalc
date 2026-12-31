@@ -1,0 +1,1 @@
+if(isnull([TyrePressure@corner@],0)>0,if(isnull([TyrePressureUnit],'Psi')='Kpa' or isnull([TyrePressureUnit],'Psi')='kPa',format([TyrePressure@corner@],'0'),if(isnull([TyrePressureUnit],'Psi')='Psi',format([TyrePressure@corner@],'0.0'),format([TyrePressure@corner@],'0.00'))),'-')

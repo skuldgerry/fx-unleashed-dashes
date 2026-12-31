@@ -1,0 +1,1 @@
+isnull([Fuel],99)<10 and (isnull([Fuel],0)>0 or isnull([DataCorePlugin.GameRawData.Telemetry.IsOnTrack],false))

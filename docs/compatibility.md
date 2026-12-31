@@ -1,74 +1,58 @@
-# Which plugin should I use?
+# Plugin compatibility
 
-For all six dashboards, use [Enhanced 0.8.12](https://github.com/skuldgerry/fx-unleashed-enhanced/releases/tag/v0.8.12)
-with [pack 1.1.0](https://github.com/skuldgerry/fx-unleashed-dashes/releases/tag/dashes-v1.1.0).
-You can also use five of the six with [official FX Unleashed 0.8.1](https://github.com/fxunleashed/fx-unleashed/releases/tag/v0.8.1)
-at a lower update rate. The Temerario relies on Enhanced for several live readings.
+**[FX Unleashed Enhanced 0.8.12](https://github.com/skuldgerry/fx-unleashed-enhanced#install)** supports all 12 dashboards at up to 60 Hz.
+Import the [full ZIP](https://github.com/skuldgerry/fx-unleashed-dashes/releases/download/dashes-v1.2.0/all-dashes-1.2.0.zip) directly or select individual files from the
+[car list](../README.md#catalogue).
+
+**[Official FX Unleashed 0.8.1](https://github.com/fxunleashed/fx-unleashed/releases/tag/v0.8.1)** supports seven dashboards
+at 30 Hz. Use the [30 Hz download](https://github.com/skuldgerry/fx-unleashed-dashes/releases/download/dashes-v1.2.0/fx-unleashed-0.8.1-dashes-30hz-1.2.0.zip) for this version.
 
 ## Using the official plugin
 
-1. Download individual `.fxdash.json` files or extract the dash ZIP. The official
-   [file importer](https://github.com/fxunleashed/fx-unleashed/blob/v0.8.1/Ui/DashShareUi.cs)
-   accepts multiple JSON files together.
-2. Keep the downloads intact. In a **copy** of each file, use a plain text editor to change
-   `"FrameRate": 60` to `"FrameRate": 30`. The plugin can step down to 30 under sustained
-   load. Setting the rate on the copy starts the dashboard at 30.
-3. **BMW M4 only.** In the `Driver setting` popup, change the single `"ValueFont": 117` to
-   `"ValueFont": 35`. Font 117 lacks a decimal point. The official renderer shares one font
-   across TC, ABS and BB. Font 35 has the decimal point and uses smaller digits. The permanent
-   brake bias box is unaffected. Enhanced honours a separate font for BB in the original file.
-4. Save the copy as UTF-8. Use **Dashes → Import a file…** and assign the imported copy.
-   Keep the original download for Enhanced, which can read the ZIP directly.
+1. Extract the 30 Hz ZIP. It contains seven `.fxdash.json` files.
+2. Open **Dashes → Import a file…** in SimHub and select the files for your cars.
+3. Assign each screen to its car. If you have another copy with the same ID, the importer
+   can give the new file a suffix such as `-2`. Check the assignment after importing.
 
-The four-page Huracán needs picture memory with either plugin. With picture memory disabled,
-use the [one-page Huracán](https://github.com/skuldgerry/fx-unleashed-dashes/releases/download/dashes-v1.0.0/lamborghini-huracan-gt3-iracing.fxdash.json).
+The M4 uses a shared font for TC, ABS and brake bias on the official plugin. The 30 Hz
+version already includes the decimal point fix. On either plugin, the four-page
+[Huracán requires picture memory](huracan-gt3.md#picture-memory).
 
-## What the tests cover
+## Car support
 
-We compiled both versions from their release tags and imported the six public files in isolated folders. We checked dashboard
-IDs, element counts and the saved update rate. We then used each version's `fxdash gate` tool
-for layout, text fit, simulated driving and overlays. The 30 Hz column uses copies with only
-`FrameRate` changed. A second M4 copy with the shared font set to 35 also passed.
+| Dashboard | Official 0.8.1 | What to expect |
+| --- | --- | --- |
+| [Audi R8 LMS GT3 EVO II](r8-gt3.md) | 30 Hz | Single-page display with a green limiter alert. |
+| [BMW M4 GT3](m4-gt3.md) | 30 Hz | Shared adjustment font includes the BB decimal point. |
+| [Chevrolet Corvette Z06 GT3.R](z06-gt3r.md) | 30 Hz | Race page with fixed metric labels. |
+| [Ford Mustang GT3](mustang-gt3.md) | 30 Hz | Range uses current-session data. Enhanced can also use saved fuel history. |
+| [Lamborghini Huracán GT3 EVO](huracan-gt3.md) | 30 Hz | Enable picture memory for all four pages. |
+| [McLaren 720S GT3 EVO](720s-gt3.md) | 30 Hz | Race and qualifying pages follow the car’s selector. |
+| [GT default](default-dash.md) | 30 Hz | Standard SimHub readings and adjustment popups. |
+| [Aston Martin Vantage GT3 EVO](vantage-gt3.md) | Use Enhanced | Pit speed colour needs the difference between actual speed and the limit. |
+| [Ferrari 296 GT3](296-gt3.md) | Use Enhanced | The limiter colours and the TC, ABS and directional bias ribbon need Enhanced. |
+| [Lamborghini Temerario GT3](temerario-gt3.md) | Use Enhanced | PIT, signed delta, prediction, high beams and wiper signals need Enhanced. |
+| [Mercedes-AMG GT3](amg-gt3.md) | Use Enhanced | The over-limit alert needs the live overspeed signal. |
+| [Porsche 911 GT3 R (992)](911-gt3-r.md) | Use Enhanced | The PIT comparison, fallback lap prediction and headlight routing need Enhanced. |
 
-| Dashboard | Enhanced at 60 Hz | Official at 60 Hz | Official at 30 Hz |
-| --- | :---: | :---: | :---: |
-| Audi R8 LMS GT3 EVO II | Pass | Late updates | Pass |
-| BMW M4 GT3 | Pass | Late updates | Pass |
-| Corvette Z06 GT3.R | Pass | Late updates | Pass |
-| GT default | Pass | Late updates | Pass |
-| Huracán GT3 EVO, picture memory on | Pass | Late updates | Pass |
-| Temerario GT3 | Pass | Missing signals and late updates | Timing passed, signals missing |
+The five dashboards marked **Use Enhanced** can open on 0.8.1 with missing signals.
+Lowering the refresh rate cannot restore these features. The [iRacing light profiles](https://github.com/skuldgerry/fx-unleashed-enhanced#iracing-gt3-rev-lights)
+belong to Enhanced and work independently of the selected dashboard.
 
-A pass means the dashboard met that version's simulation limits across the tested scenarios.
-It does not guarantee a fixed LCD refresh rate. Actual updates depend on the input data, screen
-changes and the link to the wheel. We ran the tests outside the live SimHub installation. See the [build guide](build.md) to reproduce them with the relevant tool.
+## Updating or switching plugins
 
-### Why the Temerario needs Enhanced
+- **From pack 1.1.0 to 1.2.0 on Enhanced**, import the full ZIP. An unchanged installation
+  keeps its six dashboards and adds the new six. Custom copies can appear separately.
+- **Changing plugins**, back up your settings first. Both versions use `User.FXProRpmSync.dll`.
+  Follow the [plugin installation guide](https://github.com/skuldgerry/fx-unleashed-enhanced#install) and assign the dashboards for that version.
+- **[Profile 1.1.0](https://github.com/skuldgerry/fx-unleashed-dashes/releases/tag/profile-v1.1.0)** is an older settings backup.
+  Restoring it replaces settings. For a dashboard update, use **Dashes → Import a file…**.
 
-| Display | Signals missing from official 0.8.1 |
-| --- | --- |
-| PIT limit and speed warning | `pitSpeedLimit`, `pitSpeedDelta` |
-| Signed gain/loss and predicted lap | `temerarioDeltaSign`, `temerarioGainLoss`, `temerarioPredictedLap` |
-| Headlight and wiper indicators | `temerarioHighBeam`, `temerarioWiper` |
+## What the rates mean
 
-Changing the update rate cannot supply these signals. [Enhanced](https://github.com/skuldgerry/fx-unleashed-enhanced#install)
-also handles short flashes, start-up overlays and separate sampling rates for individual readings.
+The rate is an update target. RPM and gear can change rapidly, while temperatures and fuel
+generally change more slowly. Enhanced can schedule these fields separately. The official
+renderer can fall behind at 60 Hz, so its pack uses 30 Hz. The screen also depends on the
+game’s telemetry, the number of fields changing together and the USB link.
 
-### Local iRacing builds
-
-The [local dashboard catalogue](../README.md#local-iracing-builds) describes private adaptations.
-Only the six public dashboards went through the import and timing tests above. Reviewing the other
-layouts against the official binding list showed these differences.
-
-| Car | What needs Enhanced |
-| --- | --- |
-| Ferrari 296 | The shared TC, ABS and BB alert, bias direction and PIT speed comparison |
-| Mercedes-AMG | The live PIT overspeed signal |
-| Porsche 911 GT3 R (992) | High-beam routing, PIT speed comparison and fallback lap prediction |
-| Mustang | The optional fuel-history estimate before the first timed lap |
-| McLaren 720S and Aston Martin | No missing built-in signals found. Full operation on the official plugin is unverified. |
-
-The dedicated [iRacing rev lights and side effects](https://github.com/skuldgerry/fx-unleashed-enhanced#iracing-gt3-rev-lights)
-are plugin features. They work with other dashboard files too.
-
-[Back to the dashboard catalogue](../README.md#catalogue)
+[Build and verification](build.md) · [Back to the catalogue](../README.md#catalogue)

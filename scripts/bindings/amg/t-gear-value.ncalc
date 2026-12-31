@@ -1,0 +1,1 @@
+if(isnull([GearboxTemperature],0)>0,[GearboxTemperature],if(isnull([DataCorePlugin.GameRawData.Telemetry.GearboxOilTemp],0)>0,[DataCorePlugin.GameRawData.Telemetry.GearboxOilTemp],'-'))

@@ -1,23 +1,21 @@
-# Plan
+# Cockpit comparisons
 
-The detailed state is in `docs/CONTEXT.md`. Here only the fronts and what is left.
+[Dashboard IDs and references](CONTEXT.md) · [Current releases](https://github.com/skuldgerry/fx-unleashed-dashes/releases/tag/dashes-v1.2.0) · [Shift light coverage](https://github.com/skuldgerry/fx-unleashed-enhanced#iracing-gt3-rev-lights)
 
-## Fronts
-1. **iRacing GT3 dashes**: eleven cars with a dash (six converted from LMU, five from scratch). Left: driving the ones not
-   driven yet.
-2. **Default dash**: `gt-default` (based on the Lovely Dashboard), done and in use.
-3. **Shift lights**: `docs/rev-lights-plan.md`. Covered by the plugin since 0.7.6 for iRacing (the sim's own data).
-4. **The plugin itself**: now **FX Unleashed Enhanced**, a separate repository (see `docs/PLUGIN-FORK.md`).
+## Manual-based layouts
 
-## Steps
-- [x] Diagnose the AMG (LMU) dash's gear bug in iRacing
-- [x] Convert the Mercedes, 296, 911 and Mustang; driven
-- [x] Convert the Aston Martin and the McLaren; McLaren brought to its iRacing display
-- [x] M4, Audi, Lamborghini and Corvette from scratch
-- [x] A default dash after the Lovely Dashboard's layout
-- [x] Dashes per car and the default dash set in the plugin
-- [x] Audit the ten GT3s' shift lights; measure the M4 and the McLaren in the sim
-- [x] Plugin changes: settings backup, a clearer lights editor, play on the wheel, alerts on one button (FX Unleashed Enhanced)
-- [ ] Drive the Corvette and the Lamborghini in detail
-- [ ] Confirm whether the Ferrari 296's shift flash blinks
-- [ ] GT Pro Hub: waiting for a way to talk to it (see `docs/PLUGIN-FORK.md`)
+- **Audi R8 LMS GT3 EVO II** — compare the day and night pages, limiter colours and
+  temperature warnings with the current cockpit.
+- **Chevrolet Corvette Z06 GT3.R** — check Race, Race Basic, PIT and wheel-lock warnings.
+  Compare panel shading and label placement.
+- **Aston Martin Vantage GT3 EVO** — measure the speed windows, tyre pressure colours
+  and lap-result timing. Check switch and steering data.
+
+## In-car checks
+
+- Confirm sixth-gear shift commands on the Ferrari 296, Mustang, Temerario and 720S.
+  Keep a separate record of commands, cockpit indications and physical lamps.
+- Check flags, live brake and tyre data, and reset behaviour when the corresponding
+  signals are available.
+- For each new car, compare garage, ignition, race, qualifying, limiter and lap-result
+  views. Check TC, ABS and brake bias changes separately.

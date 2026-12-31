@@ -1,0 +1,1 @@
+var t=+($prop('DataCorePlugin.GameRawData.Telemetry.SessionTime')), f=!!$prop('DataCorePlugin.GameRawData.Telemetry.dcHeadlightFlash'); if(f && !root.was)root.at=t;root.was=f;var a=t-root.at;return a>=0 && a<0.92 && (a+0.001)%0.25<0.11;

@@ -170,7 +170,7 @@ class Dash:
                 self.value(f"{key} popup value", bind, fmt, samples, samples[0], x + 6 + half, y + (h - NUM_H) // 2,
                            half, Background=fill, **v)
 
-    def startup(self, brand, model, logo=None, *, car=None):
+    def startup(self, brand, model, logo=None, *, car=None, signals=None):
         """The start-up sequence, as in the converted dashes: the whole screen with the car while the ignition is off,
         and during the model-specific ignition sequence.
         logo = the name of a file in reference/logos/<logo>.png (outside git: logos are other people's marks).
@@ -184,6 +184,8 @@ class Dash:
         if car:
             from gt3 import ignition
             off, boot = ignition(car)
+        if signals:
+            off, boot = signals
         for key, cond, line, color in (
                 ("Standby", off, "STANDBY", GREY),
                 ("Startup", boot, "SYSTEM CHECK", "#30FF40")):
@@ -234,8 +236,12 @@ class Dash:
         els = [{k: v for k, v in e.items() if k != "_variant"} for e in self.els if e.get("_variant") != other]
         d = {"FormatVersion": 2, "Id": self.out.stem, "Name": self.name, "Author": AUTHOR,
              "Description": self.description, "Elements": els}
+        if getattr(self, "source_credit", None):
+            d["Source"] = self.source_credit
         if self.pages:
             d.update(FormatVersion=3, Pages=self.pages, PagedBindings=True)
+        if getattr(self, "page_sets", None):
+            d.update(FormatVersion=4, PageSets=self.page_sets)
         if self.wide_tiles:
             d["WideTiles"] = True
         if self.native_background:

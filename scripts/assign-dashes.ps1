@@ -16,14 +16,16 @@ $ErrorActionPreference = 'Stop'
 
 $settings = 'C:\Program Files (x86)\SimHub\PluginsData\Common\FXProRpmSyncPlugin.GeneralSettings.json'
 $dashDir = 'C:\Program Files (x86)\SimHub\PluginsData\Common\FXProRpmSync\Dashes'
+# Display name, current dashboard ID and (where applicable) the legacy conversion ID.
+# Prefer the current dashboard for empty assignments. Preserve any existing selection.
 $cars = [ordered]@{
-    'mercedesamgevogt3' = @('Mercedes-AMG GT3 2020', 'lmgt3-mercedes-amg-gt3-iracing')
-    'ferrari296gt3'     = @('Ferrari 296 GT3', 'lmgt3-ferrari-296-iracing')
-    'porsche992rgt3'    = @('Porsche 911 GT3 R (992)', 'lmgt3-porsche-911-gt3-r-iracing')
-    'fordmustanggt3'    = @('Ford Mustang GT3', 'lmgt3-mustang-iracing')
+    'mercedesamgevogt3' = @('Mercedes-AMG GT3 2020', 'mercedes-amg-gt3-iracing', 'lmgt3-mercedes-amg-gt3-iracing')
+    'ferrari296gt3'     = @('Ferrari 296 GT3', 'ferrari-296-gt3-iracing', 'lmgt3-ferrari-296-iracing')
+    'porsche992rgt3'    = @('Porsche 911 GT3 R (992)', 'porsche-911-gt3-r-iracing', 'lmgt3-porsche-911-gt3-r-iracing')
+    'fordmustanggt3'    = @('Ford Mustang GT3', 'ford-mustang-gt3-iracing', 'lmgt3-mustang-iracing')
     'bmwm4gt3'          = @('BMW M4 GT3', 'bmw-m4-gt3-iracing')
-    'amvantageevogt3'   = @('Aston Martin Vantage GT3 EVO', 'lmgt3-aston-martin-iracing')
-    'mclaren720sgt3'    = @('McLaren 720S GT3', 'lmgt3-mclaren-720s-iracing')
+    'amvantageevogt3'   = @('Aston Martin Vantage GT3 EVO', 'aston-martin-vantage-gt3-iracing', 'lmgt3-aston-martin-iracing')
+    'mclaren720sgt3'    = @('McLaren 720S GT3', 'mclaren-720s-gt3-iracing', 'lmgt3-mclaren-720s-iracing')
     'audir8lmsevo2gt3'  = @('Audi R8 LMS EVO II GT3', 'audi-r8-lms-gt3-iracing')
     'lamborghinievogt3' = @('Lamborghini Huracan GT3 EVO', 'lamborghini-huracan-gt3-iracing')
     'lamborghinitemerariogt3' = @('Lamborghini Temerario GT3', 'lamborghini-temerario-gt3-iracing')
@@ -38,7 +40,11 @@ $j = Get-Content $settings -Raw -Encoding UTF8 | ConvertFrom-Json
 $map = $j.Usb.CarDashes
 $changed = $false
 foreach ($id in $cars.Keys) {
-    $name, $dash = $cars[$id]
+    $name, $dash, $legacy = $cars[$id]
+    if ($legacy -and -not (Test-Path -LiteralPath "$dashDir\$dash.json") -and
+            (Test-Path -LiteralPath "$dashDir\$legacy.json")) {
+        $dash = $legacy
+    }
     $key = "IRacing | $id"
     if (-not (Test-Path "$dashDir\$dash.json")) { "  dash $dash missing: $name left as it is"; continue }
     $have = $map.PSObject.Properties[$key]
@@ -55,7 +61,7 @@ if ($Default) {
     $list = @($j.Usb.DefaultDashes | Where-Object { $_ -and $_ -ne $ref })
     if (@($j.Usb.DefaultDashes)[0] -ne $ref) {
         $j.Usb.DefaultDashes = @($ref) + $list
-        $j.Usb.DefaultCurrent = 0
+        $j.Usb | Add-Member -NotePropertyName DefaultCurrent -NotePropertyValue 0 -Force
         "  default: $Default (before: $($list -join ', '))"
         $changed = $true
     } else { "  default: already $Default" }

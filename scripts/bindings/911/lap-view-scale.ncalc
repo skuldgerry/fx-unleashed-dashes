@@ -1,0 +1,1 @@
+if(isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap_OK],false),-1*isnull([DataCorePlugin.GameRawData.Telemetry.LapDeltaToSessionOptimalLap],0),0)

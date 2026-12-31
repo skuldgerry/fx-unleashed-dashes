@@ -1,0 +1,1 @@
+([Gear]=1 and [Rpms]>=7650) or ([Gear]=2 and [Rpms]>=7380) or ([Gear]=3 and [Rpms]>=7200) or ([Gear]=4 and [Rpms]>=7150) or ([Gear]=5 and [Rpms]>=7130) or ([Gear]=6 and [Rpms]>=7500)

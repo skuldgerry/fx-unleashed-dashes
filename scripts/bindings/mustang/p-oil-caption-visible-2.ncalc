@@ -1,0 +1,1 @@
+!((isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],1)=0 or isnull([DataCorePlugin.GameRawData.Telemetry.dcDashPage],1)=2) and isnull([PitLimiterOn],false)=false)

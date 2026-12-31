@@ -1,0 +1,1 @@
+if(isnull((if([TyrePressureUnit]='Psi',[TyrePressure@corner@],if([TyrePressureUnit]='Bar',[TyrePressure@corner@]*14.503774,[TyrePressure@corner@]/6.894757))),0)>0 and (if([TyrePressureUnit]='Psi',[TyrePressure@corner@],if([TyrePressureUnit]='Bar',[TyrePressure@corner@]*14.503774,[TyrePressure@corner@]/6.894757)))<24.5,1,0)
